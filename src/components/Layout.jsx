@@ -24,7 +24,7 @@ export default function Layout({ children }) {
           <span className="pts"><b>{points}</b> pts</span>
         </div>
       </header>
-      <main className={`wrap${/^\/module\/[^/]+\/[^/]+/.test(pathname) || pathname === '/about' ? ' narrow' : ''}`}>{children}</main>
+      <main className={`wrap${/^\/module\/[^/]+\/[^/]+/.test(pathname) ? ' wide' : pathname === '/about' ? ' narrow' : ''}`}>{children}</main>
       <footer className="foot">
         Everything on this site runs inside your browser against simulated machines. Only test systems you own or have written permission to test.
       </footer>

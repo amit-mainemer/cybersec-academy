@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { modules } from '../data/index.js'
 import { useProgress, lessonKey, pointsFor } from '../lib/progress.js'
 import { KIND_ICON, KIND_LABEL, Segs } from '../components/Icons.jsx'
+import HeroTerminal from '../components/HeroTerminal.jsx'
+import { moduleVideo } from '../data/videos.js'
 
 const PHASES = [
   { key: 'Beginner', name: 'Foundations' },
@@ -24,6 +26,7 @@ export default function Home() {
   const labs = ready.reduce((s, m) => s + m.lessons.filter((l) => l.challenge).length, 0)
   const solved = Object.keys(progress.solved).length
   const points = Object.keys(progress.solved).reduce((s, k) => s + pointsFor(progress, k), 0)
+  const upNext = ready.find((m) => m.lessons.some((l) => l.challenge && !progress.solved[lessonKey(m, l)]))
 
   return (
     <>
@@ -39,13 +42,14 @@ export default function Home() {
             <Link className="btn ghost big" to="/about">How the labs work</Link>
           </div>
         </div>
-        <div className="stats" aria-label="Course stats">
-          <div className="stat"><b>{ready.length}<small>/{modules.length}</small></b><span>Modules live</span></div>
-          <div className="stat"><b>{labs}</b><span>Hands-on labs</span></div>
-          <div className="stat hot"><b>{solved}</b><span>Labs solved</span></div>
-          <div className="stat hot"><b>{points}</b><span>Points</span></div>
-        </div>
+        <HeroTerminal />
       </section>
+      <div className="stats" aria-label="Course stats">
+        <div className="stat"><b>{ready.length}<small>/{modules.length}</small></b><span>Modules live</span></div>
+        <div className="stat"><b>{labs}</b><span>Hands-on labs</span></div>
+        <div className="stat hot"><b>{solved}</b><span>Labs solved</span></div>
+        <div className="stat hot"><b>{points}</b><span>Points</span></div>
+      </div>
 
       {PHASES.map((ph, pi) => {
         const ms = modules.filter((m) => phaseOf(m) === ph)
@@ -57,7 +61,7 @@ export default function Home() {
               <h2 id={`ph-${pi}`}>{ph.name}</h2>
             </div>
             <ol className="road">
-              {ms.map((m) => <RoadItem key={m.id} m={m} progress={progress} />)}
+              {ms.map((m) => <RoadItem key={m.id} m={m} progress={progress} next={m === upNext} />)}
             </ol>
           </section>
         )
@@ -66,7 +70,7 @@ export default function Home() {
   )
 }
 
-function RoadItem({ m, progress }) {
+function RoadItem({ m, progress, next }) {
   const withLab = m.lessons.filter((l) => l.challenge)
   const done = withLab.filter((l) => progress.solved[lessonKey(m, l)]).length
   const ready = m.status === 'ready'
@@ -74,19 +78,21 @@ function RoadItem({ m, progress }) {
   const kinds = {}
   withLab.forEach((l) => { kinds[l.challenge.type] = (kinds[l.challenge.type] || 0) + 1 })
   const num = String(m.num).padStart(2, '0')
+  const video = moduleVideo(m.id)
   return (
-    <li className={`road-item ${state}`}>
+    <li className={`road-item ${state}${next ? ' next' : ''}`}>
       <span className="road-node" aria-hidden="true" />
       <Link to={`/module/${m.id}`} className="road-card">
         <span className="road-num" aria-hidden="true">{num}</span>
         <div className="road-top">
           <h3><span className="n">{num}</span>{m.title}</h3>
-          {ready ? <span className="road-go" aria-hidden="true">→</span> : <span className="tag-soon">In prep</span>}
+          {next ? <span className="tag-next">{done ? 'Continue' : 'Up next'} →</span> : ready ? <span className="road-go" aria-hidden="true">→</span> : <span className="tag-soon">In prep</span>}
         </div>
         <p>{m.summary}</p>
         <div className="road-meta">
           <span>{m.level}</span>
           <span>{m.lessons.length} lessons</span>
+          {video && <span className="vid-chip" title="Module kickoff video">▶ {video.length}</span>}
           {ready && (
             <span className="kinds">
               {Object.entries(kinds).map(([k, n]) => { const I = KIND_ICON[k]; return <span key={k} title={`${n} ${KIND_LABEL[k]} labs`}><I />{n}</span> })}
