@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.834
+Welcome to Module Eight: Linux Privilege Escalation.
+
+2
+00:00:04.164 --> 00:00:08.957
+You have a shell as a nobody, and this module will teach you how to become root.
+
+3
+00:00:09.757 --> 00:00:11.605
+January, twenty twenty-two.
+
+4
+00:00:11.935 --> 00:00:17.197
+The Qualys research team discloses a bug in a small program called pkexec.
+
+5
+00:00:17.997 --> 00:00:23.387
+Pkexec is part of polkit, and it ships on every major Linux distribution.
+
+6
+00:00:23.717 --> 00:00:28.446
+It is installed SUID root by default, so it always runs as root.
+
+7
+00:00:29.246 --> 00:00:32.951
+The bug was a memory-corruption flaw in how it handled input.
+
+8
+00:00:33.281 --> 00:00:38.137
+A program running as root trusted data that an ordinary user controlled.
+
+9
+00:00:38.937 --> 00:00:40.743
+The result was simple and brutal.
+
+10
+00:00:41.073 --> 00:00:45.780
+Any local user could become root on default installs of Ubuntu,
+
+11
+00:00:45.830 --> 00:00:47.743
+Debian, Fedora and CentOS.
+
+12
+00:00:48.543 --> 00:00:50.307
+And this was not a new bug.
+
+13
+00:00:50.637 --> 00:00:55.195
+It had been there since pkexec's first version in May two thousand nine,
+
+14
+00:00:55.245 --> 00:00:56.603
+for over twelve years.
+
+15
+00:00:57.403 --> 00:01:02.558
+Distributions shipped patches at disclosure, and the bug got a name: PwnKit.
+
+16
+00:01:02.888 --> 00:01:08.022
+Its root cause fits in one line: one SUID program trusted its input.
+
+17
+00:01:08.822 --> 00:01:10.116
+Here is the lesson.
+
+18
+00:01:10.446 --> 00:01:13.135
+Local low access is one bug from root,
+
+19
+00:01:13.185 --> 00:01:16.668
+so a foothold is never just a low-privilege user.
+
+20
+00:01:17.468 --> 00:01:21.727
+That climb from user to root is exactly what this module teaches.
+
+21
+00:01:22.057 --> 00:01:27.042
+Most escalations are not zero-days, but misconfigurations in plain sight.
+
+22
+00:01:27.842 --> 00:01:32.293
+You will start with local enumeration, the habit that finds every path.
+
+23
+00:01:32.623 --> 00:01:36.968
+Your first challenge will be to find three escalation paths on one box.
+
+24
+00:01:37.768 --> 00:01:41.281
+Next, you will study SUID binaries and sudo rules.
+
+25
+00:01:41.611 --> 00:01:47.491
+You will escalate through a binary that sudo allows, the way GTFOBins documents.
+
+26
+00:01:48.291 --> 00:01:52.465
+Then you will learn Linux capabilities, root's powers split into pieces.
+
+27
+00:01:52.795 --> 00:01:57.375
+One file capability will be enough to read a file only root should see.
+
+28
+00:01:58.175 --> 00:02:02.242
+You will hunt cron jobs, writable scripts and a writable PATH.
+
+29
+00:02:02.572 --> 00:02:06.106
+When root runs a script you can edit, root runs your code.
+
+30
+00:02:06.906 --> 00:02:11.997
+Finally, you will look at NFS shares, the docker group and container escapes.
+
+31
+00:02:12.327 --> 00:02:16.181
+Membership in the docker group will take you straight to root on the host.
+
+32
+00:02:16.981 --> 00:02:20.110
+The labs for this module are being built right now.
+
+33
+00:02:20.440 --> 00:02:24.078
+Each lesson will end with a challenge on a simulated box:
+
+34
+00:02:24.128 --> 00:02:26.342
+climb to root and capture the flag.
+
+35
+00:02:27.142 --> 00:02:32.937
+PwnKit sat on servers for twelve years because one program trusted its input.
+
+36
+00:02:33.267 --> 00:02:36.780
+Now learn to find the next one first. Open lesson one.

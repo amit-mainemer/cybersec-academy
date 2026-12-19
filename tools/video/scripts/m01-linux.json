@@ -1,0 +1,107 @@
+{
+  "module": "m01-linux",
+  "title": "Module 1 kickoff \u2014 Linux Foundations for Attackers",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module One: Linux Foundations for Attackers.",
+        "Before you can break into a system, you need to move around it like you own it."
+      ]
+    },
+    {
+      "lines": [
+        "September, twenty twenty-two.",
+        "A teenager gets inside Uber's internal network, and within hours he can reach almost everything."
+      ]
+    },
+    {
+      "lines": [
+        "There was no clever exploit at the start.",
+        "He had a contractor's password, flooded them with login prompts, and messaged them posing as IT until one was approved."
+      ]
+    },
+    {
+      "lines": [
+        "Once inside, he did what every attacker does first.",
+        "He looked around: what is on this network, and what can I read?"
+      ]
+    },
+    {
+      "lines": [
+        "On a shared drive, he found a script.",
+        "Inside it, in plain text, were admin credentials for the company's privileged access system."
+      ]
+    },
+    {
+      "lines": [
+        "From there, the keys to everything followed.",
+        "Cloud consoles, internal tools, and Slack, where he announced the breach himself."
+      ]
+    },
+    {
+      "lines": [
+        "No zero-day, and no exotic malware.",
+        "Just a secret left in a file that the wrong person could read."
+      ]
+    },
+    {
+      "lines": [
+        "This is what most real intrusions look like.",
+        "Get a foothold, look around, find something readable that should not be, and climb."
+      ]
+    },
+    {
+      "lines": [
+        "That loop is exactly what this module teaches, on Linux, where most of your servers live.",
+        "You will learn to see a machine the way an attacker does."
+      ]
+    },
+    {
+      "lines": [
+        "Lesson one sets the rules: the attack lifecycle, what a capture-the-flag challenge is, and the legal line.",
+        "You only ever test systems you own, or have written permission to test."
+      ]
+    },
+    {
+      "lines": [
+        "Next, you will move around a filesystem and uncover hidden files.",
+        "Dotfiles, backups and old configs are where secrets like to hide."
+      ]
+    },
+    {
+      "lines": [
+        "You will read Linux permissions the way an attacker does.",
+        "One wrong bit on one file can hand a password to every user on the box."
+      ]
+    },
+    {
+      "lines": [
+        "You will search a whole machine in seconds with find and grep.",
+        "Then you will dig through processes, environment variables and shell history, which leak more than you would think."
+      ]
+    },
+    {
+      "lines": [
+        "Finally, you get your first taste of privilege escalation.",
+        "A careless sudo rule or a SUID binary can turn an ordinary user into root."
+      ],
+      "say": {
+        "1": "A careless sudo rule, or an S-U-I-D binary, can turn an ordinary user into root."
+      }
+    },
+    {
+      "lines": [
+        "Every lesson ends with a challenge in a simulated terminal, right in your browser.",
+        "Find the flag, submit it, and earn your points."
+      ]
+    },
+    {
+      "lines": [
+        "As a backend engineer, you already set these permissions every day.",
+        "Now let's see what happens when they are wrong. Open lesson one."
+      ]
+    }
+  ]
+}

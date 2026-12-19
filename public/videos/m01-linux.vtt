@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.090
+Welcome to Module One: Linux Foundations for Attackers.
+
+2
+00:00:04.420 --> 00:00:08.871
+Before you can break into a system, you need to move around it like you own it.
+
+3
+00:00:09.671 --> 00:00:11.328
+September, twenty twenty-two.
+
+4
+00:00:11.658 --> 00:00:14.817
+A teenager gets inside Uber's internal network,
+
+5
+00:00:14.867 --> 00:00:18.093
+and within hours he can reach almost everything.
+
+6
+00:00:18.893 --> 00:00:21.275
+There was no clever exploit at the start.
+
+7
+00:00:21.605 --> 00:00:25.813
+He had a contractor's password, flooded them with login prompts,
+
+8
+00:00:25.863 --> 00:00:29.406
+and messaged them posing as IT until one was approved.
+
+9
+00:00:30.206 --> 00:00:33.420
+Once inside, he did what every attacker does first.
+
+10
+00:00:33.750 --> 00:00:37.348
+He looked around: what is on this network, and what can I read?
+
+11
+00:00:38.148 --> 00:00:40.445
+On a shared drive, he found a script.
+
+12
+00:00:40.775 --> 00:00:42.342
+Inside it, in plain text,
+
+13
+00:00:42.392 --> 00:00:46.613
+were admin credentials for the company's privileged access system.
+
+14
+00:00:47.413 --> 00:00:49.752
+From there, the keys to everything followed.
+
+15
+00:00:50.082 --> 00:00:54.939
+Cloud consoles, internal tools, and Slack, where he announced the breach himself.
+
+16
+00:00:55.739 --> 00:00:58.334
+No zero-day, and no exotic malware.
+
+17
+00:00:58.664 --> 00:01:02.454
+Just a secret left in a file that the wrong person could read.
+
+18
+00:01:03.254 --> 00:01:05.892
+This is what most real intrusions look like.
+
+19
+00:01:06.222 --> 00:01:11.015
+Get a foothold, look around, find something readable that should not be, and climb.
+
+20
+00:01:11.815 --> 00:01:14.698
+That loop is exactly what this module teaches,
+
+21
+00:01:14.748 --> 00:01:17.375
+on Linux, where most of your servers live.
+
+22
+00:01:17.705 --> 00:01:20.834
+You will learn to see a machine the way an attacker does.
+
+23
+00:01:21.634 --> 00:01:24.832
+Lesson one sets the rules: the attack lifecycle,
+
+24
+00:01:24.882 --> 00:01:28.688
+what a capture-the-flag challenge is, and the legal line.
+
+25
+00:01:29.018 --> 00:01:33.320
+You only ever test systems you own, or have written permission to test.
+
+26
+00:01:34.120 --> 00:01:38.251
+Next, you will move around a filesystem and uncover hidden files.
+
+27
+00:01:38.581 --> 00:01:42.713
+Dotfiles, backups and old configs are where secrets like to hide.
+
+28
+00:01:43.513 --> 00:01:46.769
+You will read Linux permissions the way an attacker does.
+
+29
+00:01:47.099 --> 00:01:51.700
+One wrong bit on one file can hand a password to every user on the box.
+
+30
+00:01:52.500 --> 00:01:55.863
+You will search a whole machine in seconds with find and grep.
+
+31
+00:01:56.193 --> 00:01:58.272
+Then you will dig through processes,
+
+32
+00:01:58.322 --> 00:02:02.885
+environment variables and shell history, which leak more than you would think.
+
+33
+00:02:03.685 --> 00:02:07.005
+Finally, you get your first taste of privilege escalation.
+
+34
+00:02:07.335 --> 00:02:13.493
+A careless sudo rule or a SUID binary can turn an ordinary user into root.
+
+35
+00:02:14.293 --> 00:02:19.299
+Every lesson ends with a challenge in a simulated terminal, right in your browser.
+
+36
+00:02:19.629 --> 00:02:22.310
+Find the flag, submit it, and earn your points.
+
+37
+00:02:23.110 --> 00:02:27.135
+As a backend engineer, you already set these permissions every day.
+
+38
+00:02:27.465 --> 00:02:31.041
+Now let's see what happens when they are wrong. Open lesson one.

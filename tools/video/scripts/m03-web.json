@@ -1,0 +1,128 @@
+{
+  "module": "m03-web",
+  "title": "Module 3 kickoff — Web Vulnerabilities: The OWASP Core",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Three: Web Vulnerabilities, the OWASP Core.",
+        "These are the bugs that hide in code that looks exactly like yours."
+      ],
+      "say": {
+        "0": "Welcome to Module Three: Web Vulnerabilities, the oh-wasp Core."
+      }
+    },
+    {
+      "lines": [
+        "October, twenty fifteen.",
+        "TalkTalk, a major UK telecom company, learns that attackers have reached its customer data."
+      ],
+      "say": {
+        "1": "TalkTalk, a major U K telecom company, learns that attackers have reached its customer data."
+      }
+    },
+    {
+      "lines": [
+        "The way in was not its main website.",
+        "It was a set of old web pages TalkTalk had inherited when it bought Tiscali's UK business."
+      ],
+      "say": {
+        "1": "It was a set of old web pages TalkTalk had inherited when it bought Tiscali's U K business."
+      }
+    },
+    {
+      "lines": [
+        "Those legacy pages had a classic bug: SQL injection.",
+        "User input went straight into a database query, so the attacker could rewrite the query itself."
+      ],
+      "say": {
+        "0": "Those legacy pages had a classic bug: sequel injection."
+      }
+    },
+    {
+      "lines": [
+        "Through that bug, attackers accessed the personal data of about one hundred fifty-seven thousand customers.",
+        "That included about fifteen thousand six hundred bank account numbers and sort codes."
+      ]
+    },
+    {
+      "lines": [
+        "Those arrested included teenagers.",
+        "The UK's Information Commissioner's Office fined TalkTalk four hundred thousand pounds, a record for that office at the time."
+      ],
+      "say": {
+        "1": "The U K's Information Commissioner's Office fined TalkTalk four hundred thousand pounds, a record for that office at the time."
+      }
+    },
+    {
+      "lines": [
+        "The regulator said the attack was preventable.",
+        "SQL injection had been publicly documented since the late nineteen nineties."
+      ],
+      "say": {
+        "1": "Sequel injection had been publicly documented since the late nineteen nineties."
+      }
+    },
+    {
+      "lines": [
+        "The root cause in one line: untrusted input was treated as code.",
+        "An old, well-known bug class, in legacy code that was still online."
+      ]
+    },
+    {
+      "lines": [
+        "That is what this module teaches: the core web bugs, from the attacker's side.",
+        "You will exploit each one yourself, so you can spot it in your own code."
+      ]
+    },
+    {
+      "lines": [
+        "Lesson one explains the web's security model: origins, cookies and the same-origin policy.",
+        "Every attack in this module is a way around those rules."
+      ]
+    },
+    {
+      "lines": [
+        "Then comes SQL injection, twice.",
+        "First you bypass a login with a single quote, then you use UNION to pull data out of other tables."
+      ],
+      "say": {
+        "0": "Then comes sequel injection, twice."
+      }
+    },
+    {
+      "lines": [
+        "Next, cross-site scripting.",
+        "Reflected XSS runs your script in a victim's browser, and stored XSS shows why blacklist filters fail."
+      ],
+      "say": {
+        "1": "Reflected X S S runs your script in a victim's browser, and stored X S S shows why blacklist filters fail."
+      }
+    },
+    {
+      "lines": [
+        "Then path traversal.",
+        "A few dot-dot-slashes in a file parameter can read files the server never meant to share."
+      ]
+    },
+    {
+      "lines": [
+        "Finally, cross-site request forgery.",
+        "You will make a logged-in user's browser send a request they never chose to send."
+      ]
+    },
+    {
+      "lines": [
+        "Each lesson ends with a challenge: a quick quiz first, then real attacks in a simulated browser.",
+        "Find the flag, submit it, and earn your points."
+      ]
+    },
+    {
+      "lines": [
+        "As a backend engineer, you already build login forms, search boxes and file downloads.",
+        "Now let's break them, before someone else does. Open lesson one."
+      ]
+    }
+  ]
+}

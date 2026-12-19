@@ -1,0 +1,117 @@
+{
+  "module": "m05-authn",
+  "title": "Module 5 kickoff \u2014 Authentication, Sessions and Access Control",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Five: Authentication, Sessions and Access Control.",
+        "Every request your server answers raises two questions: who are you, and is this yours?"
+      ]
+    },
+    {
+      "lines": [
+        "September, twenty twenty-two.",
+        "Optus, one of Australia's biggest telecoms, learns that its customer data is in an attacker's hands."
+      ]
+    },
+    {
+      "lines": [
+        "There was no stolen password and no phishing email.",
+        "An API endpoint was simply reachable from the internet, and it did not ask who was calling."
+      ]
+    },
+    {
+      "lines": [
+        "Customer records sat behind sequential identifiers.",
+        "Ask for one record, add one to the number, and the next customer comes back."
+      ]
+    },
+    {
+      "lines": [
+        "So the attacker just kept counting.",
+        "Names, dates of birth, phone numbers and email addresses, and for many, passport or driver's licence numbers."
+      ]
+    },
+    {
+      "lines": [
+        "In the end, data on almost ten million current and former customers was taken.",
+        "The attacker posted a ransom demand, and then withdrew it."
+      ]
+    },
+    {
+      "lines": [
+        "The server never checked who was asking.",
+        "And it never checked whether the record belonged to them."
+      ]
+    },
+    {
+      "lines": [
+        "Those are the two checks behind almost every access bug.",
+        "Authentication says who you are, and authorization says what you may touch."
+      ]
+    },
+    {
+      "lines": [
+        "That is exactly what this module teaches.",
+        "You will attack logins, sessions and permission checks, so you can build ones that hold."
+      ]
+    },
+    {
+      "lines": [
+        "First, sessions, cookies and JWTs, and how a server decides to trust a token.",
+        "You will forge a token that tells the server not to check its signature at all."
+      ],
+      "say": {
+        "0": "First, sessions, cookies and J W Ts, and how a server decides to trust a token."
+      }
+    },
+    {
+      "lines": [
+        "Next, broken authentication and password resets.",
+        "When reset tokens count upward, you can guess the one meant for someone else."
+      ]
+    },
+    {
+      "lines": [
+        "Then deeper JWT attacks: weak secrets and key confusion.",
+        "You will crack a signing secret offline, and mint any token you like."
+      ],
+      "say": {
+        "0": "Then deeper J W T attacks: weak secrets and key confusion."
+      }
+    },
+    {
+      "lines": [
+        "Then IDOR, the Optus bug itself, where you read someone else's invoice by changing one number.",
+        "After that, OAuth pitfalls, where a loose redirect hands you another user's login code."
+      ],
+      "say": {
+        "0": "Then eye-door, the Optus bug itself, where you read someone else's invoice by changing one number.",
+        "1": "After that, oh-auth pitfalls, where a loose redirect hands you another user's login code."
+      }
+    },
+    {
+      "lines": [
+        "Finally, MFA and rate-limit bypasses.",
+        "You will skip a two-factor page that the server never actually enforces."
+      ],
+      "say": {
+        "0": "Finally, M F A and rate-limit bypasses."
+      }
+    },
+    {
+      "lines": [
+        "Every lesson ends with a lab, in a simulated terminal or a vulnerable web app right in your browser.",
+        "Break the check, grab the flag, and earn your points."
+      ]
+    },
+    {
+      "lines": [
+        "You already write login code and API handlers like these every day.",
+        "Now ask the question Optus missed: is this record theirs? Open lesson one."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.389
+Welcome to Module Six: Server-Side App Security in Depth.
+
+2
+00:00:04.719 --> 00:00:09.767
+This is where small trust decisions inside your backend turn into full compromise.
+
+3
+00:00:10.567 --> 00:00:12.053
+March, twenty twelve.
+
+4
+00:00:12.383 --> 00:00:15.337
+A security researcher named Egor Homakov is
+
+5
+00:00:15.387 --> 00:00:18.200
+worried about a default in Ruby on Rails.
+
+6
+00:00:19.000 --> 00:00:21.927
+Rails let a form set any attribute on a model,
+
+7
+00:00:21.977 --> 00:00:24.710
+not just the fields the developer intended.
+
+8
+00:00:25.040 --> 00:00:29.278
+It was called mass assignment, and his warnings were initially dismissed.
+
+9
+00:00:30.078 --> 00:00:33.719
+So he went looking for proof on a famous Rails app: GitHub.
+
+10
+00:00:34.049 --> 00:00:38.607
+Its form for updating a public SSH key had exactly this flaw.
+
+11
+00:00:39.407 --> 00:00:41.860
+By adding a field the form never showed,
+
+12
+00:00:41.910 --> 00:00:44.989
+he attached his own key to the Rails organization.
+
+13
+00:00:45.319 --> 00:00:47.829
+The server saved whatever fields it was sent.
+
+14
+00:00:48.629 --> 00:00:52.163
+Then he pushed a commit straight to the Rails repository itself.
+
+15
+00:00:52.493 --> 00:00:55.536
+Anyone could see it, which was exactly the point.
+
+16
+00:00:56.336 --> 00:00:58.487
+GitHub fixed the bug the same day,
+
+17
+00:00:58.537 --> 00:01:01.982
+briefly suspended his account, and then reinstated it.
+
+18
+00:01:02.312 --> 00:01:07.275
+Rails soon moved to strong parameters, where you list the fields a request may set.
+
+19
+00:01:08.075 --> 00:01:10.095
+The root cause fits in one line.
+
+20
+00:01:10.425 --> 00:01:13.553
+The server trusted which fields the client chose to send.
+
+21
+00:01:14.353 --> 00:01:16.465
+That is what this module teaches:
+
+22
+00:01:16.515 --> 00:01:19.871
+the server-side bugs that hide in ordinary features.
+
+23
+00:01:20.201 --> 00:01:25.698
+Uploads, imports, caches, merges and checkouts, each with its own way to go wrong.
+
+24
+00:01:26.498 --> 00:01:31.141
+You will start with file uploads, and get a web shell past an extension filter.
+
+25
+00:01:31.471 --> 00:01:37.032
+Then insecure deserialization, where a crafted object turns into code execution.
+
+26
+00:01:37.832 --> 00:01:40.534
+Next comes XML external entities.
+
+27
+00:01:40.864 --> 00:01:45.721
+You will read etc passwd through an innocent-looking XML import.
+
+28
+00:01:46.521 --> 00:01:48.753
+Then request smuggling and cache poisoning.
+
+29
+00:01:49.083 --> 00:01:53.364
+You will poison one cached page so that every visitor gets your version.
+
+30
+00:01:54.164 --> 00:01:57.832
+You will also revisit the GitHub bug: mass assignment,
+
+31
+00:01:57.882 --> 00:02:01.069
+and its JavaScript cousin, prototype pollution.
+
+32
+00:02:01.399 --> 00:02:05.103
+One JSON merge, and a privilege flag quietly flips.
+
+33
+00:02:05.903 --> 00:02:10.547
+Finally, race conditions, where checking and using happen at different moments.
+
+34
+00:02:10.877 --> 00:02:15.477
+Send two requests at once, and a one-time coupon gets redeemed twice.
+
+35
+00:02:16.277 --> 00:02:19.406
+The labs for this module are being built right now.
+
+36
+00:02:19.736 --> 00:02:24.667
+Each lesson will end with a challenge against a deliberately vulnerable app:
+
+37
+00:02:24.717 --> 00:02:26.961
+exploit the flaw, capture the flag.
+
+38
+00:02:27.761 --> 00:02:32.852
+You already write upload handlers, JSON merges and checkout flows like these.
+
+39
+00:02:33.182 --> 00:02:36.353
+Learn where they trust too much, starting with lesson one.

@@ -1,0 +1,117 @@
+{
+  "module": "m06-appsec",
+  "title": "Module 6 kickoff \u2014 Server-Side App Security in Depth",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Six: Server-Side App Security in Depth.",
+        "This is where small trust decisions inside your backend turn into full compromise."
+      ]
+    },
+    {
+      "lines": [
+        "March, twenty twelve.",
+        "A security researcher named Egor Homakov is worried about a default in Ruby on Rails."
+      ]
+    },
+    {
+      "lines": [
+        "Rails let a form set any attribute on a model, not just the fields the developer intended.",
+        "It was called mass assignment, and his warnings were initially dismissed."
+      ]
+    },
+    {
+      "lines": [
+        "So he went looking for proof on a famous Rails app: GitHub.",
+        "Its form for updating a public SSH key had exactly this flaw."
+      ],
+      "say": {
+        "1": "Its form for updating a public S S H key had exactly this flaw."
+      }
+    },
+    {
+      "lines": [
+        "By adding a field the form never showed, he attached his own key to the Rails organization.",
+        "The server saved whatever fields it was sent."
+      ]
+    },
+    {
+      "lines": [
+        "Then he pushed a commit straight to the Rails repository itself.",
+        "Anyone could see it, which was exactly the point."
+      ]
+    },
+    {
+      "lines": [
+        "GitHub fixed the bug the same day, briefly suspended his account, and then reinstated it.",
+        "Rails soon moved to strong parameters, where you list the fields a request may set."
+      ]
+    },
+    {
+      "lines": [
+        "The root cause fits in one line.",
+        "The server trusted which fields the client chose to send."
+      ]
+    },
+    {
+      "lines": [
+        "That is what this module teaches: the server-side bugs that hide in ordinary features.",
+        "Uploads, imports, caches, merges and checkouts, each with its own way to go wrong."
+      ]
+    },
+    {
+      "lines": [
+        "You will start with file uploads, and get a web shell past an extension filter.",
+        "Then insecure deserialization, where a crafted object turns into code execution."
+      ]
+    },
+    {
+      "lines": [
+        "Next comes XML external entities.",
+        "You will read etc passwd through an innocent-looking XML import."
+      ],
+      "say": {
+        "0": "Next comes X M L external entities.",
+        "1": "You will read etc slash passwd through an innocent-looking X M L import."
+      }
+    },
+    {
+      "lines": [
+        "Then request smuggling and cache poisoning.",
+        "You will poison one cached page so that every visitor gets your version."
+      ]
+    },
+    {
+      "lines": [
+        "You will also revisit the GitHub bug: mass assignment, and its JavaScript cousin, prototype pollution.",
+        "One JSON merge, and a privilege flag quietly flips."
+      ],
+      "say": {
+        "1": "One jason merge, and a privilege flag quietly flips."
+      }
+    },
+    {
+      "lines": [
+        "Finally, race conditions, where checking and using happen at different moments.",
+        "Send two requests at once, and a one-time coupon gets redeemed twice."
+      ]
+    },
+    {
+      "lines": [
+        "The labs for this module are being built right now.",
+        "Each lesson will end with a challenge against a deliberately vulnerable app: exploit the flaw, capture the flag."
+      ]
+    },
+    {
+      "lines": [
+        "You already write upload handlers, JSON merges and checkout flows like these.",
+        "Learn where they trust too much, starting with lesson one."
+      ],
+      "say": {
+        "0": "You already write upload handlers, jason merges and checkout flows like these."
+      }
+    }
+  ]
+}

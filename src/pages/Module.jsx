@@ -3,6 +3,7 @@ import { modules } from '../data/index.js'
 import { useProgress, lessonKey } from '../lib/progress.js'
 import Markdown from '../components/Markdown.jsx'
 import { KIND_ICON, KIND_LABEL, CheckIcon, Segs } from '../components/Icons.jsx'
+import ModuleVideo from '../components/ModuleVideo.jsx'
 
 export default function Module() {
   const { moduleId } = useParams()
@@ -12,6 +13,8 @@ export default function Module() {
   const ready = m.status === 'ready'
   const withLab = m.lessons.filter((l) => l.challenge)
   const done = withLab.filter((l) => progress.solved[lessonKey(m, l)]).length
+  const target = m.lessons.find((l) => l.challenge && !progress.solved[lessonKey(m, l)]) || m.lessons[0]
+  const ti = m.lessons.indexOf(target)
   return (
     <>
       <p className="crumbs"><Link to="/">Roadmap</Link><span>/</span>Module {m.num}</p>
@@ -23,7 +26,15 @@ export default function Module() {
         {ready && withLab.length > 0 && (
           <div className="mod-progress"><Segs total={withLab.length} done={done} /><span>{done} of {withLab.length} challenges solved</span></div>
         )}
+        {ready && (
+          <div className="mod-cta">
+            <Link className="btn big" to={`/module/${m.id}/${target.id}`}>
+              {done === 0 ? 'Start the module' : done === withLab.length ? 'Review from the start' : `Continue with ${m.num}.${ti + 1}`} →
+            </Link>
+          </div>
+        )}
       </header>
+      <ModuleVideo key={m.id} mod={m} />
       {m.intro && <Markdown text={m.intro} />}
       {!ready && <div className="notice">This module is outlined but not written yet. The lesson list below is the plan.</div>}
       <ol className="lessons">

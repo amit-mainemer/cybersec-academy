@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.773
+Welcome to Module Nine: Operating System Internals for Attackers.
+
+2
+00:00:05.103 --> 00:00:08.957
+This is where you stop using the machine and start seeing how it works.
+
+3
+00:00:09.757 --> 00:00:12.096
+March 29, 2024.
+
+4
+00:00:12.426 --> 00:00:16.069
+An engineer named Andres Freund notices that SSH
+
+5
+00:00:16.119 --> 00:00:19.608
+logins on a Debian testing machine feel wrong.
+
+6
+00:00:20.408 --> 00:00:25.137
+They use more CPU than they should, and they take about half a second longer.
+
+7
+00:00:25.467 --> 00:00:28.361
+Most people would shrug that off. He went digging.
+
+8
+00:00:29.161 --> 00:00:34.081
+He found a backdoor in xz, a compression library used all over Linux.
+
+9
+00:00:34.411 --> 00:00:37.988
+It had been planted by a maintainer persona called Jia Tan.
+
+10
+00:00:38.788 --> 00:00:43.389
+Jia Tan had contributed for about two years and earned maintainer trust.
+
+11
+00:00:43.719 --> 00:00:51.605
+The malicious code was hidden in the release tarballs of versions 5.6.0 and 5.6.1.
+
+12
+00:00:52.405 --> 00:00:58.883
+On some distributions, sshd loads liblzma indirectly, through libsystemd.
+
+13
+00:00:59.213 --> 00:01:03.673
+The backdoor used the dynamic linker's IFUNC mechanism
+
+14
+00:01:03.723 --> 00:01:08.016
+to hook a function sshd uses for RSA authentication.
+
+15
+00:01:08.816 --> 00:01:13.481
+Whoever held one specific private key could then run commands on the server.
+
+16
+00:01:13.811 --> 00:01:16.800
+It reached Fedora pre-releases and Debian testing,
+
+17
+00:01:16.850 --> 00:01:19.414
+but was caught before most stable releases.
+
+18
+00:01:20.214 --> 00:01:21.551
+Notice who caught it.
+
+19
+00:01:21.881 --> 00:01:24.017
+Someone who understood processes,
+
+20
+00:01:24.067 --> 00:01:28.124
+dynamic linking and performance at the operating-system level.
+
+21
+00:01:28.924 --> 00:01:31.882
+That level is exactly what this module teaches.
+
+22
+00:01:32.212 --> 00:01:35.165
+Under every exploit sit the same few ideas:
+
+23
+00:01:35.215 --> 00:01:38.029
+syscalls, memory, binaries and the stack.
+
+24
+00:01:38.829 --> 00:01:42.384
+You will start at the boundary between user space and the kernel.
+
+25
+00:01:42.714 --> 00:01:46.931
+You will trace a program's syscalls and spot the one that leaks a secret.
+
+26
+00:01:47.731 --> 00:01:51.670
+Next come processes, virtual memory and the proc filesystem.
+
+27
+00:01:52.000 --> 00:01:56.409
+You will recover a secret from a process's memory map and environment.
+
+28
+00:01:57.209 --> 00:02:00.593
+Then you will open up the ELF format and how linking works.
+
+29
+00:02:00.923 --> 00:02:05.481
+Reading a binary's symbols and strings, you will find a hidden backdoor check.
+
+30
+00:02:06.281 --> 00:02:08.770
+You will learn the stack and calling conventions.
+
+31
+00:02:09.100 --> 00:02:12.933
+You will predict exactly which bytes overwrite the return address.
+
+32
+00:02:13.733 --> 00:02:18.973
+Finally, you will meet modern mitigations like stack canaries and ASLR.
+
+33
+00:02:19.303 --> 00:02:23.051
+You will match each mitigation to the attack it was built to stop.
+
+34
+00:02:23.851 --> 00:02:26.979
+The labs for this module are being built right now.
+
+35
+00:02:27.309 --> 00:02:29.754
+Each lesson will end with a challenge:
+
+36
+00:02:29.804 --> 00:02:33.169
+inspect a process or a binary and pull out the flag.
+
+37
+00:02:33.969 --> 00:02:38.292
+The xz backdoor was caught by an engineer who noticed half a second.
+
+38
+00:02:38.622 --> 00:02:41.324
+Learn to see what he saw. Open lesson one.

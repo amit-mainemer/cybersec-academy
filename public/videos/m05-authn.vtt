@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.965
+Welcome to Module Five: Authentication, Sessions and Access Control.
+
+2
+00:00:05.295 --> 00:00:08.901
+Every request your server answers raises two questions:
+
+3
+00:00:08.951 --> 00:00:10.962
+who are you, and is this yours?
+
+4
+00:00:11.762 --> 00:00:13.419
+September, twenty twenty-two.
+
+5
+00:00:13.749 --> 00:00:16.590
+Optus, one of Australia's biggest telecoms,
+
+6
+00:00:16.640 --> 00:00:20.355
+learns that its customer data is in an attacker's hands.
+
+7
+00:00:21.155 --> 00:00:24.177
+There was no stolen password and no phishing email.
+
+8
+00:00:24.507 --> 00:00:28.042
+An API endpoint was simply reachable from the internet,
+
+9
+00:00:28.092 --> 00:00:30.323
+and it did not ask who was calling.
+
+10
+00:00:31.123 --> 00:00:34.679
+Customer records sat behind sequential identifiers.
+
+11
+00:00:35.009 --> 00:00:39.545
+Ask for one record, add one to the number, and the next customer comes back.
+
+12
+00:00:40.345 --> 00:00:42.429
+So the attacker just kept counting.
+
+13
+00:00:42.759 --> 00:00:46.571
+Names, dates of birth, phone numbers and email addresses,
+
+14
+00:00:46.621 --> 00:00:50.026
+and for many, passport or driver's licence numbers.
+
+15
+00:00:50.826 --> 00:00:55.683
+In the end, data on almost ten million current and former customers was taken.
+
+16
+00:00:56.013 --> 00:00:59.461
+The attacker posted a ransom demand, and then withdrew it.
+
+17
+00:01:00.261 --> 00:01:02.409
+The server never checked who was asking.
+
+18
+00:01:02.739 --> 00:01:05.547
+And it never checked whether the record belonged to them.
+
+19
+00:01:06.347 --> 00:01:09.625
+Those are the two checks behind almost every access bug.
+
+20
+00:01:09.955 --> 00:01:14.599
+Authentication says who you are, and authorization says what you may touch.
+
+21
+00:01:15.399 --> 00:01:17.909
+That is exactly what this module teaches.
+
+22
+00:01:18.239 --> 00:01:21.412
+You will attack logins, sessions and permission checks,
+
+23
+00:01:21.462 --> 00:01:23.287
+so you can build ones that hold.
+
+24
+00:01:24.087 --> 00:01:30.352
+First, sessions, cookies and JWTs, and how a server decides to trust a token.
+
+25
+00:01:30.682 --> 00:01:35.368
+You will forge a token that tells the server not to check its signature at all.
+
+26
+00:01:36.168 --> 00:01:39.425
+Next, broken authentication and password resets.
+
+27
+00:01:39.755 --> 00:01:44.227
+When reset tokens count upward, you can guess the one meant for someone else.
+
+28
+00:01:45.027 --> 00:01:49.500
+Then deeper JWT attacks: weak secrets and key confusion.
+
+29
+00:01:49.830 --> 00:01:54.004
+You will crack a signing secret offline, and mint any token you like.
+
+30
+00:01:54.804 --> 00:01:56.890
+Then IDOR, the Optus bug itself,
+
+31
+00:01:56.940 --> 00:02:00.962
+where you read someone else's invoice by changing one number.
+
+32
+00:02:01.292 --> 00:02:03.064
+After that, OAuth pitfalls,
+
+33
+00:02:03.114 --> 00:02:07.045
+where a loose redirect hands you another user's login code.
+
+34
+00:02:07.845 --> 00:02:10.632
+Finally, MFA and rate-limit bypasses.
+
+35
+00:02:10.962 --> 00:02:15.392
+You will skip a two-factor page that the server never actually enforces.
+
+36
+00:02:16.192 --> 00:02:18.123
+Every lesson ends with a lab,
+
+37
+00:02:18.173 --> 00:02:22.905
+in a simulated terminal or a vulnerable web app right in your browser.
+
+38
+00:02:23.235 --> 00:02:26.107
+Break the check, grab the flag, and earn your points.
+
+39
+00:02:26.907 --> 00:02:31.529
+You already write login code and API handlers like these every day.
+
+40
+00:02:31.859 --> 00:02:36.673
+Now ask the question Optus missed: is this record theirs? Open lesson one.

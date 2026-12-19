@@ -1,0 +1,116 @@
+{
+  "module": "m02-recon",
+  "title": "Module 2 kickoff — Networking and Reconnaissance",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Two: Networking and Reconnaissance.",
+        "Before you attack anything, you need to know what is out there, and what it runs."
+      ]
+    },
+    {
+      "lines": [
+        "March, twenty seventeen.",
+        "Apache discloses a critical flaw in its Struts web framework, and releases a fix."
+      ]
+    },
+    {
+      "lines": [
+        "Equifax has a portal running that exact software.",
+        "It is their online dispute portal, open to the internet, and it never gets the patch."
+      ]
+    },
+    {
+      "lines": [
+        "In mid-May, attackers get in through that one unpatched portal.",
+        "From there they move deeper into the network, and nobody notices."
+      ]
+    },
+    {
+      "lines": [
+        "Why did nobody notice?",
+        "A device meant to inspect outgoing traffic had an expired certificate, so encrypted data left the network unchecked."
+      ]
+    },
+    {
+      "lines": [
+        "They stayed hidden for about seventy-six days, until July twenty-ninth.",
+        "Personal data of about one hundred forty-seven million people was exposed."
+      ]
+    },
+    {
+      "lines": [
+        "This is not unusual.",
+        "When a big flaw goes public, attackers scan the whole internet for vulnerable versions, often within days."
+      ]
+    },
+    {
+      "lines": [
+        "The root cause in one line: the attackers knew what Equifax exposed, and Equifax did not.",
+        "The defender lost the recon battle before the fight started."
+      ]
+    },
+    {
+      "lines": [
+        "That is exactly what this module teaches: reconnaissance, the attacker's first move.",
+        "You will learn to map a target the way attackers map the internet."
+      ]
+    },
+    {
+      "lines": [
+        "Lesson one covers TCP/IP, ports and services, from an attacker's point of view.",
+        "Every open port is a door, and every banner tells you what is behind it."
+      ],
+      "say": {
+        "0": "Lesson one covers T C P, I P, ports and services, from an attacker's point of view."
+      }
+    },
+    {
+      "lines": [
+        "Next, you will scan hosts with nmap.",
+        "You will find open ports, identify services, and read their exact versions."
+      ],
+      "say": {
+        "0": "Next, you will scan hosts with N map."
+      }
+    },
+    {
+      "lines": [
+        "Then comes DNS reconnaissance.",
+        "Subdomains, mail servers and old records reveal more of a company than its home page."
+      ],
+      "say": {
+        "0": "Then comes D N S reconnaissance."
+      }
+    },
+    {
+      "lines": [
+        "You will speak HTTP by hand with curl, and read headers that leak versions.",
+        "Then you will enumerate a web app from the browser, finding hidden paths, comments and endpoints."
+      ],
+      "say": {
+        "0": "You will speak H T T P by hand with curl, and read headers that leak versions."
+      }
+    },
+    {
+      "lines": [
+        "Finally, recon after the foothold.",
+        "Once you are on one machine, you will map the internal network and pivot to hosts the internet cannot see."
+      ]
+    },
+    {
+      "lines": [
+        "Each lesson ends with a challenge: a quick quiz, a simulated terminal, or a simulated browser.",
+        "Find the flag, submit it, and earn your points."
+      ]
+    },
+    {
+      "lines": [
+        "As a backend engineer, you already deploy services and open ports every day.",
+        "Now let's see them the way an attacker does. Open lesson one."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 9 kickoff slides</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+
+<!-- 1 · title -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">Module 09 · Kickoff</span><h1>OS internals<br>for <em>attackers</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#chip" x="1080" y="360" width="440" height="440"/>
+    <use href="sprites.svg#magnifier" x="1420" y="560" width="300" height="300" style="--body:#3ee08f"/>
+    <use href="sprites.svg#sparkle" x="1700" y="300" width="70" height="70" style="--body:#3ee08f"/>
+  </svg>
+  <pre class="term sm" style="left:120px; top:470px; width:760px"><span class="p">$</span> cat /proc/self/maps | head -3
+<span class="d">55d0c000-55d0e000 r--p  /usr/bin/cat</span>
+<span class="d">55d0e000-55d13000 r-xp  /usr/bin/cat</span>
+<span class="d">7f3a1000-7f3c7000 r--p  libc.so.6</span></pre>
+</section>
+
+<!-- 2 · March 2024 -->
+<section class="slide t-blue">
+  <div class="cap"><span class="eyebrow">A real backdoor · March 29, 2024</span><h1>SSH logins <em>feel wrong</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#person-desk" x="200" y="460" width="440" height="377"/>
+    <use href="sprites.svg#question" x="680" y="400" width="140" height="140"/>
+    <use href="sprites.svg#server" x="1260" y="400" width="240" height="336"/>
+    <use href="sprites.svg#terminal" x="1500" y="560" width="300" height="208"/>
+  </svg>
+  <div class="lbl blue" style="left:420px; top:900px">Andres Freund · engineer</div>
+  <div class="lbl" style="left:1440px; top:850px">Debian testing machine</div>
+</section>
+
+<!-- 3 · CPU + half a second -->
+<section class="slide t-amber">
+  <div class="cap"><span class="eyebrow">The clue</span><h1>Half a second <em>too slow</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#chart-line" x="140" y="420" width="420" height="315"/>
+    <use href="sprites.svg#clock" x="1340" y="380" width="300" height="300" style="--body:#f6b44b"/>
+    <use href="sprites.svg#magnifier" x="1580" y="620" width="200" height="200" style="--body:#f6b44b"/>
+  </svg>
+  <div class="lbl amber" style="left:350px; top:800px">more CPU than expected</div>
+  <div class="stat" style="left:950px; top:600px"><b>~0.5 s</b><span>slower SSH logins</span></div>
+</section>
+
+<!-- 4 · xz / Jia Tan -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">What he found</span><h1>A backdoor <em>in xz</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#book" x="180" y="440" width="380" height="291"/>
+    <use href="sprites.svg#bug" x="440" y="620" width="180" height="180"/>
+    <use href="sprites.svg#hacker" x="1260" y="360" width="300" height="450"/>
+  </svg>
+  <div class="lbl red lg" style="left:370px; top:870px">xz / liblzma</div>
+  <div class="lbl" style="left:900px; top:520px">compression, used all over Linux</div>
+  <div class="lbl red" style="left:1410px; top:880px">"Jia Tan"</div>
+</section>
+
+<!-- 5 · trust + tarballs -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">How it got in</span><h1>Two years of <em>trust</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#thumbs-up" x="200" y="420" width="240" height="240"/>
+    <use href="sprites.svg#hourglass" x="480" y="440" width="140" height="204"/>
+    <use href="sprites.svg#folder" x="1160" y="430" width="320" height="245"/>
+    <use href="sprites.svg#warn" x="1440" y="380" width="170" height="150"/>
+  </svg>
+  <div class="stat" style="left:410px; top:840px"><b style="font-size:120px">~2 yrs</b><span>of contributions</span></div>
+  <div class="lbl red" style="left:1320px; top:760px">xz-5.6.0.tar.gz</div>
+  <div class="lbl red" style="left:1320px; top:840px">xz-5.6.1.tar.gz</div>
+  <div class="lbl sm" style="left:1320px; top:920px">release tarballs only</div>
+</section>
+
+<!-- 6 · technical chain -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">What went wrong technically</span><h1>A hook via <em>the dynamic linker</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#arrow" x="360" y="562" width="150" height="45" style="--body:#ff6b6b"/>
+    <use href="sprites.svg#arrow" x="885" y="562" width="150" height="45" style="--body:#ff6b6b"/>
+    <use href="sprites.svg#arrow" x="1325" y="562" width="150" height="45" style="--body:#ff6b6b"/>
+  </svg>
+  <div class="lbl lg" style="left:240px; top:585px">sshd</div>
+  <div class="lbl lg" style="left:705px; top:585px">libsystemd</div>
+  <div class="lbl red lg" style="left:1180px; top:585px">liblzma</div>
+  <div class="lbl red lg" style="left:1660px; top:585px">IFUNC hook</div>
+  <pre class="term sm" style="left:420px; top:720px; width:1080px"><span class="d"># sshd → RSA authentication</span>
+RSA_public_decrypt()  <span class="r">→ hijacked by the backdoor</span></pre>
+</section>
+
+<!-- 7 · impact -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">The impact</span><h1>One key, <em>any command</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#key" x="160" y="520" width="340" height="180"/>
+    <use href="sprites.svg#arrow" x="520" y="580" width="240" height="72" style="--body:#ff6b6b"/>
+    <use href="sprites.svg#server" x="800" y="420" width="200" height="280"/>
+    <use href="sprites.svg#shield" x="1440" y="400" width="260" height="300" style="--body:#3ee08f"/>
+  </svg>
+  <div class="lbl red" style="left:330px; top:760px">one specific private key</div>
+  <div class="lbl red" style="left:900px; top:760px">run commands</div>
+  <div class="lbl amber sm" style="left:1570px; top:770px">Fedora pre-releases · Debian testing</div>
+  <div class="lbl green" style="left:1570px; top:850px">caught before most stable releases</div>
+</section>
+
+<!-- 8 · who caught it -->
+<section class="slide t-blue">
+  <div class="cap"><span class="eyebrow">The lesson</span><h1>Caught by someone who <em>knew the OS</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#brain" x="780" y="400" width="360" height="312"/>
+    <use href="sprites.svg#gear" x="400" y="440" width="180" height="180"/>
+    <use href="sprites.svg#puzzle" x="1340" y="440" width="180" height="180"/>
+    <use href="sprites.svg#chart-line" x="860" y="760" width="200" height="150"/>
+  </svg>
+  <div class="lbl blue" style="left:490px; top:680px">processes</div>
+  <div class="lbl blue" style="left:1430px; top:680px">dynamic linking</div>
+  <div class="lbl blue" style="left:1240px; top:870px">performance</div>
+</section>
+
+<!-- 9 · this module -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">This module</span><h1>Under every exploit: <em>the OS</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <rect x="360" y="820" width="1200" height="90" rx="12" fill="#2c3a4b"/>
+    <rect x="360" y="710" width="1200" height="90" rx="12" fill="#1f2a37"/>
+    <rect x="360" y="600" width="1200" height="90" rx="12" fill="#1a2430"/>
+    <rect x="360" y="490" width="1200" height="90" rx="12" fill="#151d27"/>
+    <rect x="360" y="380" width="1200" height="90" rx="12" fill="none" stroke="#3ee08f" stroke-width="4" stroke-dasharray="16 12"/>
+  </svg>
+  <div class="lbl green lg" style="left:960px; top:425px">your exploit</div>
+  <div class="lbl" style="left:960px; top:535px">the stack</div>
+  <div class="lbl" style="left:960px; top:645px">binaries &amp; linking</div>
+  <div class="lbl" style="left:960px; top:755px">memory</div>
+  <div class="lbl solid" style="left:960px; top:865px">syscalls · kernel</div>
+</section>
+
+<!-- 10 · lesson 9.1 -->
+<section class="slide t-amber">
+  <div class="cap"><span class="eyebrow">Lesson 9.1</span><h1>Syscalls &amp; <em>the kernel boundary</em></h1></div>
+  <pre class="term sm" style="left:120px; top:390px; width:1000px"><span class="p">$</span> strace -e trace=openat,read,write ./app
+openat(AT_FDCWD, "/etc/app.conf", O_RDONLY) = 3
+read(3, "user=svc\n", 4096) = 9
+<span class="hl">write(1, "token=FLAG{...}\n", 16) = 16</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <line x1="1240" y1="640" x2="1800" y2="640" stroke="#f6b44b" stroke-width="6" stroke-dasharray="20 14"/>
+    <use href="sprites.svg#terminal" x="1380" y="400" width="260" height="180"/>
+    <use href="sprites.svg#chip" x="1420" y="680" width="180" height="180"/>
+  </svg>
+  <div class="lbl amber sm" style="left:1300px; top:600px">user space</div>
+  <div class="lbl amber sm" style="left:1300px; top:680px">kernel</div>
+</section>
+
+<!-- 11 · lesson 9.2 -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">Lesson 9.2</span><h1>Processes, memory <em>&amp; /proc</em></h1></div>
+  <pre class="term sm" style="left:120px; top:390px; width:1040px"><span class="p">$</span> cat /proc/1337/maps | grep heap
+<span class="d">5583a000-5585b000 rw-p  [heap]</span>
+<span class="p">$</span> tr '\0' '\n' &lt; /proc/1337/environ
+PATH=/usr/bin
+<span class="a">API_SECRET=FLAG{...}</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#gear" x="1300" y="400" width="200" height="200"/>
+    <use href="sprites.svg#database" x="1520" y="560" width="200" height="227"/>
+  </svg>
+  <div class="lbl green" style="left:1400px; top:850px">a process's secrets</div>
+</section>
+
+<!-- 12 · lesson 9.3 -->
+<section class="slide t-blue">
+  <div class="cap"><span class="eyebrow">Lesson 9.3</span><h1>ELF format <em>&amp; linking</em></h1></div>
+  <pre class="term sm" style="left:120px; top:390px; width:1000px"><span class="p">$</span> nm -D ./login | grep -i check
+0000000000401a2c T <span class="b">check_password</span>
+0000000000401b10 T <span class="hl">check_magic_user</span>
+<span class="p">$</span> strings ./login | grep -i debug
+<span class="a">debug_backdoor_42</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#doc" x="1300" y="400" width="260" height="320"/>
+    <use href="sprites.svg#magnifier" x="1480" y="580" width="220" height="220" style="--body:#7cc8ff"/>
+  </svg>
+  <div class="lbl red" style="left:1430px; top:870px">hidden backdoor check</div>
+</section>
+
+<!-- 13 · lesson 9.4 -->
+<section class="slide t-violet">
+  <div class="cap"><span class="eyebrow">Lesson 9.4</span><h1>The stack &amp; <em>calling conventions</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <rect x="1080" y="380" width="560" height="100" rx="8" fill="#1f2a37"/>
+    <rect x="1080" y="490" width="560" height="100" rx="8" fill="#a78bfa" fill-opacity=".85"/>
+    <rect x="1080" y="600" width="560" height="100" rx="8" fill="#2c3a4b"/>
+    <rect x="1080" y="710" width="560" height="200" rx="8" fill="#ff6b6b" fill-opacity=".35" stroke="#ff6b6b" stroke-width="3"/>
+    <line x1="1720" y1="900" x2="1720" y2="560" stroke="#ff6b6b" stroke-width="10" stroke-linecap="round"/>
+    <polygon points="1690,570 1750,570 1720,520" fill="#ff6b6b"/>
+  </svg>
+  <div class="lbl sm" style="left:1360px; top:430px">caller's frame</div>
+  <div class="lbl solid" style="left:1360px; top:540px">return address</div>
+  <div class="lbl sm" style="left:1360px; top:650px">saved rbp</div>
+  <div class="lbl red" style="left:1360px; top:810px">char buf[64]</div>
+  <pre class="term sm" style="left:120px; top:400px; width:820px"><span class="d">void greet(char *name) {</span>
+    char buf[64];
+    <span class="hl">strcpy(buf, name);</span>  <span class="d">// no bounds</span>
+<span class="d">}</span>
+<span class="d">// byte 72+ of name → </span><span class="r">return address</span></pre>
+</section>
+
+<!-- 14 · lesson 9.5 -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">Lesson 9.5</span><h1>Modern <em>mitigations</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#shield" x="200" y="400" width="200" height="231" style="--body:#3ee08f"/>
+    <use href="sprites.svg#shield" x="620" y="400" width="200" height="231" style="--body:#7cc8ff"/>
+    <use href="sprites.svg#shield" x="1040" y="400" width="200" height="231" style="--body:#f6b44b"/>
+    <use href="sprites.svg#shield" x="1460" y="400" width="200" height="231" style="--body:#a78bfa"/>
+  </svg>
+  <div class="lbl green" style="left:300px; top:690px">stack canary</div>
+  <div class="lbl blue" style="left:720px; top:690px">ASLR</div>
+  <div class="lbl amber" style="left:1140px; top:690px">NX</div>
+  <div class="lbl violet" style="left:1560px; top:690px">RELRO</div>
+  <div class="lbl sm" style="left:300px; top:790px">stack overflow</div>
+  <div class="lbl sm" style="left:720px; top:790px">hard-coded addresses</div>
+  <div class="lbl sm" style="left:1140px; top:790px">shellcode on the stack</div>
+  <div class="lbl sm" style="left:1560px; top:790px">GOT overwrite</div>
+  <div class="lbl solid" style="left:960px; top:900px">match each one to the attack it stops</div>
+</section>
+
+<!-- 15 · labs coming -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">Labs · in the works</span><h1>Inspect it, <em>pull out the flag</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#terminal" x="140" y="380" width="700" height="485"/>
+    <use href="sprites.svg#wrench" x="980" y="440" width="200" height="200"/>
+    <use href="sprites.svg#flag" x="1340" y="400" width="240" height="320" style="--body:#3ee08f"/>
+  </svg>
+  <div class="lbl amber" style="left:1080px; top:720px">being built</div>
+  <div class="lbl green lg" style="left:1460px; top:820px">FLAG{...}</div>
+</section>
+
+<!-- 16 · outro -->
+<section class="slide t-ops">
+  <div class="cap center" style="top:300px"><span class="eyebrow">Caught by half a second</span><h1>Learn to see<br>what <em>he saw</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#hacker" x="840" y="660" width="240" height="360"/>
+  </svg>
+  <div class="lbl solid lg" style="left:960px; top:640px">→ Open lesson 9.1</div>
+</section>
+
+</body>
+</html>

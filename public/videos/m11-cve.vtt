@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:06.757
+Welcome to Module Eleven: Vulnerability Research, CVEs, N-days and 0-days.
+
+2
+00:00:07.087 --> 00:00:11.026
+Here you learn to read an advisory and find exactly what broke.
+
+3
+00:00:11.826 --> 00:00:13.781
+April seventh, twenty fourteen.
+
+4
+00:00:14.111 --> 00:00:20.205
+A bug in OpenSSL's TLS code is made public, and it has a name: Heartbleed.
+
+5
+00:00:21.005 --> 00:00:24.070
+TLS has a small feature called the heartbeat.
+
+6
+00:00:24.400 --> 00:00:27.742
+A client says: here are N bytes, send them back to me.
+
+7
+00:00:28.542 --> 00:00:31.841
+OpenSSL trusted the length the client claimed.
+
+8
+00:00:32.171 --> 00:00:35.407
+It never checked it against the data that was actually sent.
+
+9
+00:00:36.207 --> 00:00:41.447
+So a client could send a tiny request and ask for up to sixty-four kilobytes back.
+
+10
+00:00:41.777 --> 00:00:45.129
+The server replied with whatever was next in memory:
+
+11
+00:00:45.179 --> 00:00:48.597
+possibly private keys, session cookies and passwords.
+
+12
+00:00:49.397 --> 00:00:51.373
+And it left no trace in the logs.
+
+13
+00:00:51.703 --> 00:00:54.146
+The bug was introduced at the end of twenty
+
+14
+00:00:54.196 --> 00:00:56.581
+eleven and shipped in March twenty twelve.
+
+15
+00:00:57.381 --> 00:01:00.366
+It was found independently by Neel Mehta of
+
+16
+00:01:00.416 --> 00:01:03.753
+Google Security and by engineers at Codenomicon.
+
+17
+00:01:04.083 --> 00:01:09.601
+Often called the first branded vulnerability, it had a name, a logo and a website.
+
+18
+00:01:10.401 --> 00:01:14.639
+The root cause was one missing length check, and the fix was a few lines.
+
+19
+00:01:14.969 --> 00:01:19.953
+Read that tiny patch next to the advisory, and it tells you exactly what broke.
+
+20
+00:01:20.753 --> 00:01:24.437
+That is what this module teaches: vulnerability research.
+
+21
+00:01:24.767 --> 00:01:29.154
+Reading advisories and patches, and finding bugs before anyone else.
+
+22
+00:01:29.954 --> 00:01:33.063
+First, you will learn the CVE ecosystem:
+
+23
+00:01:33.113 --> 00:01:36.539
+identifiers, advisories and severity scores.
+
+24
+00:01:36.869 --> 00:01:41.917
+You will triage three advisories by real-world risk, not raw CVSS.
+
+25
+00:01:42.717 --> 00:01:45.846
+Next, you will read a CVE alongside its patch.
+
+26
+00:01:46.176 --> 00:01:49.539
+From the diff alone, you will locate the vulnerable line.
+
+27
+00:01:50.339 --> 00:01:53.788
+Then comes N-day analysis, once a fix is public.
+
+28
+00:01:54.118 --> 00:01:58.889
+You will diff two versions of a program and find the unsafe call that was removed.
+
+29
+00:01:59.689 --> 00:02:02.007
+After that, you will find your own bugs.
+
+30
+00:02:02.337 --> 00:02:06.554
+You will fuzz a parser right in the page and find the input that crashes it.
+
+31
+00:02:07.354 --> 00:02:12.040
+Finally, you will learn responsible disclosure and how bug bounties work.
+
+32
+00:02:12.370 --> 00:02:15.968
+You will write a disclosure report that a maintainer can act on.
+
+33
+00:02:16.768 --> 00:02:19.449
+This module's labs are being built right now.
+
+34
+00:02:19.779 --> 00:02:24.124
+Each lesson will end with a challenge: find the bug in an advisory,
+
+35
+00:02:24.174 --> 00:02:26.747
+a diff or a crash, and capture the flag.
+
+36
+00:02:27.547 --> 00:02:30.335
+You already read diffs in code review every day.
+
+37
+00:02:30.665 --> 00:02:32.911
+Heartbleed was a few lines of diff.
+
+38
+00:02:32.961 --> 00:02:36.652
+Learn to read one like a researcher, and open lesson one.

@@ -1,0 +1,116 @@
+{
+  "module": "m07-crypto",
+  "title": "Module 7 kickoff \u2014 Applied Crypto Failures",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Seven: Applied Crypto Failures.",
+        "Strong algorithms rarely break, but the way we use them breaks all the time."
+      ]
+    },
+    {
+      "lines": [
+        "Twenty thirteen.",
+        "Adobe suffers a breach that exposes about one hundred and fifty-three million user records."
+      ]
+    },
+    {
+      "lines": [
+        "The passwords were not hashed.",
+        "They were encrypted with Triple DES, in a mode called ECB, all under one single key."
+      ],
+      "say": {
+        "1": "They were encrypted with Triple D E S, in a mode called E C B, all under one single key."
+      }
+    },
+    {
+      "lines": [
+        "ECB encrypts the same input to the same output, every time.",
+        "So every user with the same password had exactly the same ciphertext."
+      ],
+      "say": {
+        "0": "E C B encrypts the same input to the same output, every time."
+      }
+    },
+    {
+      "lines": [
+        "And right next to each password sat the user's password hint, in plain text.",
+        "Group the identical ciphertexts, read everyone's hints, and the answer often jumps out."
+      ]
+    },
+    {
+      "lines": [
+        "Researchers solved it like a giant crossword puzzle.",
+        "The most common password, one two three four five six, appeared roughly one point nine million times."
+      ]
+    },
+    {
+      "lines": [
+        "Nobody broke Triple DES.",
+        "The algorithm was strong, it was simply the wrong tool, used the wrong way."
+      ],
+      "say": {
+        "0": "Nobody broke Triple D E S."
+      }
+    },
+    {
+      "lines": [
+        "Passwords should never be encrypted at all.",
+        "They need salted, deliberately slow hashing, so equal passwords never look equal."
+      ]
+    },
+    {
+      "lines": [
+        "That gap between strong crypto and safe crypto is what this module teaches.",
+        "You will learn to spot misused primitives, and then exploit them."
+      ]
+    },
+    {
+      "lines": [
+        "You will start by telling encoding, hashing and encryption apart.",
+        "Then you will peel a secret out of a chain of nested encodings."
+      ]
+    },
+    {
+      "lines": [
+        "Next comes ECB, the Adobe mistake, and its famous penguin.",
+        "You will rearrange encrypted blocks to forge an admin cookie, without ever knowing the key."
+      ],
+      "say": {
+        "0": "Next comes E C B, the Adobe mistake, and its famous penguin."
+      }
+    },
+    {
+      "lines": [
+        "Then padding oracles, where an error message leaks one tiny bit at a time.",
+        "You will decrypt a token, byte by byte."
+      ]
+    },
+    {
+      "lines": [
+        "You will also abuse hash length extension.",
+        "Append admin equals one to a signed message, and forge a signature that still checks out."
+      ]
+    },
+    {
+      "lines": [
+        "Finally, predictable randomness.",
+        "If a reset token comes from a weak random generator, you can predict the next one."
+      ]
+    },
+    {
+      "lines": [
+        "The labs for this module are being built right now.",
+        "Each lesson will end with a challenge where you break the broken crypto and capture the flag."
+      ]
+    },
+    {
+      "lines": [
+        "You already call encrypt, hash and random in your code.",
+        "Learn what Adobe missed, and open lesson one."
+      ]
+    }
+  ]
+}

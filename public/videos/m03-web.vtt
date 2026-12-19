@@ -1,0 +1,185 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.389
+Welcome to Module Three: Web Vulnerabilities, the OWASP Core.
+
+2
+00:00:04.719 --> 00:00:08.679
+These are the bugs that hide in code that looks exactly like yours.
+
+3
+00:00:09.479 --> 00:00:11.179
+October, twenty fifteen.
+
+4
+00:00:11.509 --> 00:00:14.099
+TalkTalk, a major UK telecom company,
+
+5
+00:00:14.149 --> 00:00:17.880
+learns that attackers have reached its customer data.
+
+6
+00:00:18.680 --> 00:00:21.041
+The way in was not its main website.
+
+7
+00:00:21.371 --> 00:00:24.129
+It was a set of old web pages TalkTalk had
+
+8
+00:00:24.179 --> 00:00:27.273
+inherited when it bought Tiscali's UK business.
+
+9
+00:00:28.073 --> 00:00:31.756
+Those legacy pages had a classic bug: SQL injection.
+
+10
+00:00:32.086 --> 00:00:35.108
+User input went straight into a database query,
+
+11
+00:00:35.158 --> 00:00:38.180
+so the attacker could rewrite the query itself.
+
+12
+00:00:38.980 --> 00:00:39.983
+Through that bug,
+
+13
+00:00:40.033 --> 00:00:42.772
+attackers accessed the personal data of about
+
+14
+00:00:42.822 --> 00:00:45.437
+one hundred fifty-seven thousand customers.
+
+15
+00:00:45.767 --> 00:00:48.165
+That included about fifteen thousand six
+
+16
+00:00:48.215 --> 00:00:50.858
+hundred bank account numbers and sort codes.
+
+17
+00:00:51.658 --> 00:00:54.019
+Those arrested included teenagers.
+
+18
+00:00:54.349 --> 00:00:57.089
+The UK's Information Commissioner's Office
+
+19
+00:00:57.139 --> 00:01:00.011
+fined TalkTalk four hundred thousand pounds,
+
+20
+00:01:00.061 --> 00:01:02.469
+a record for that office at the time.
+
+21
+00:01:03.269 --> 00:01:05.737
+The regulator said the attack was preventable.
+
+22
+00:01:06.067 --> 00:01:10.923
+SQL injection had been publicly documented since the late nineteen nineties.
+
+23
+00:01:11.723 --> 00:01:16.004
+The root cause in one line: untrusted input was treated as code.
+
+24
+00:01:16.334 --> 00:01:20.764
+An old, well-known bug class, in legacy code that was still online.
+
+25
+00:01:21.564 --> 00:01:26.122
+That is what this module teaches: the core web bugs, from the attacker's side.
+
+26
+00:01:26.452 --> 00:01:30.626
+You will exploit each one yourself, so you can spot it in your own code.
+
+27
+00:01:31.426 --> 00:01:34.655
+Lesson one explains the web's security model:
+
+28
+00:01:34.705 --> 00:01:37.861
+origins, cookies and the same-origin policy.
+
+29
+00:01:38.191 --> 00:01:41.853
+Every attack in this module is a way around those rules.
+
+30
+00:01:42.653 --> 00:01:44.779
+Then comes SQL injection, twice.
+
+31
+00:01:45.109 --> 00:01:47.890
+First you bypass a login with a single quote,
+
+32
+00:01:47.940 --> 00:01:51.161
+then you use UNION to pull data out of other tables.
+
+33
+00:01:51.961 --> 00:01:53.724
+Next, cross-site scripting.
+
+34
+00:01:54.054 --> 00:01:58.068
+Reflected XSS runs your script in a victim's browser,
+
+35
+00:01:58.118 --> 00:02:01.748
+and stored XSS shows why blacklist filters fail.
+
+36
+00:02:02.548 --> 00:02:04.013
+Then path traversal.
+
+37
+00:02:04.343 --> 00:02:07.293
+A few dot-dot-slashes in a file parameter can
+
+38
+00:02:07.343 --> 00:02:10.159
+read files the server never meant to share.
+
+39
+00:02:10.959 --> 00:02:13.469
+Finally, cross-site request forgery.
+
+40
+00:02:13.799 --> 00:02:18.656
+You will make a logged-in user's browser send a request they never chose to send.
+
+41
+00:02:19.456 --> 00:02:23.020
+Each lesson ends with a challenge: a quick quiz first,
+
+42
+00:02:23.070 --> 00:02:25.763
+then real attacks in a simulated browser.
+
+43
+00:02:26.093 --> 00:02:28.774
+Find the flag, submit it, and earn your points.
+
+44
+00:02:29.574 --> 00:02:33.275
+As a backend engineer, you already build login forms,
+
+45
+00:02:33.325 --> 00:02:35.540
+search boxes and file downloads.
+
+46
+00:02:35.870 --> 00:02:39.532
+Now let's break them, before someone else does. Open lesson one.

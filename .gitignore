@@ -3,3 +3,9 @@ dist
 .DS_Store
 *.local
 .vite
+
+# video pipeline (models/venv are symlinks to a local install; build is scratch)
+tools/video/.models
+tools/video/.venv
+tools/video/build/
+tools/video/__pycache__/

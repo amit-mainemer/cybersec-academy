@@ -1,0 +1,126 @@
+{
+  "module": "m11-cve",
+  "title": "Module 11 kickoff \u2014 Vulnerability Research: CVEs, N-days and 0-days",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Eleven: Vulnerability Research, CVEs, N-days and 0-days.",
+        "Here you learn to read an advisory and find exactly what broke."
+      ],
+      "say": {
+        "0": "Welcome to Module Eleven: Vulnerability Research. C V Es, N-days, and zero-days."
+      }
+    },
+    {
+      "lines": [
+        "April seventh, twenty fourteen.",
+        "A bug in OpenSSL's TLS code is made public, and it has a name: Heartbleed."
+      ],
+      "say": {
+        "1": "A bug in Open S S L's T L S code is made public, and it has a name: Heartbleed."
+      }
+    },
+    {
+      "lines": [
+        "TLS has a small feature called the heartbeat.",
+        "A client says: here are N bytes, send them back to me."
+      ],
+      "say": {
+        "0": "T L S has a small feature called the heartbeat."
+      }
+    },
+    {
+      "lines": [
+        "OpenSSL trusted the length the client claimed.",
+        "It never checked it against the data that was actually sent."
+      ],
+      "say": {
+        "0": "Open S S L trusted the length the client claimed."
+      }
+    },
+    {
+      "lines": [
+        "So a client could send a tiny request and ask for up to sixty-four kilobytes back.",
+        "The server replied with whatever was next in memory: possibly private keys, session cookies and passwords."
+      ]
+    },
+    {
+      "lines": [
+        "And it left no trace in the logs.",
+        "The bug was introduced at the end of twenty eleven and shipped in March twenty twelve."
+      ]
+    },
+    {
+      "lines": [
+        "It was found independently by Neel Mehta of Google Security and by engineers at Codenomicon.",
+        "Often called the first branded vulnerability, it had a name, a logo and a website."
+      ],
+      "say": {
+        "0": "It was found independently by Neel Mehta of Google Security, and by engineers at Codenomicon."
+      }
+    },
+    {
+      "lines": [
+        "The root cause was one missing length check, and the fix was a few lines.",
+        "Read that tiny patch next to the advisory, and it tells you exactly what broke."
+      ]
+    },
+    {
+      "lines": [
+        "That is what this module teaches: vulnerability research.",
+        "Reading advisories and patches, and finding bugs before anyone else."
+      ]
+    },
+    {
+      "lines": [
+        "First, you will learn the CVE ecosystem: identifiers, advisories and severity scores.",
+        "You will triage three advisories by real-world risk, not raw CVSS."
+      ],
+      "say": {
+        "0": "First, you will learn the C V E ecosystem: identifiers, advisories and severity scores.",
+        "1": "You will triage three advisories by real-world risk, not raw C V S S."
+      }
+    },
+    {
+      "lines": [
+        "Next, you will read a CVE alongside its patch.",
+        "From the diff alone, you will locate the vulnerable line."
+      ],
+      "say": {
+        "0": "Next, you will read a C V E alongside its patch."
+      }
+    },
+    {
+      "lines": [
+        "Then comes N-day analysis, once a fix is public.",
+        "You will diff two versions of a program and find the unsafe call that was removed."
+      ]
+    },
+    {
+      "lines": [
+        "After that, you will find your own bugs.",
+        "You will fuzz a parser right in the page and find the input that crashes it."
+      ]
+    },
+    {
+      "lines": [
+        "Finally, you will learn responsible disclosure and how bug bounties work.",
+        "You will write a disclosure report that a maintainer can act on."
+      ]
+    },
+    {
+      "lines": [
+        "This module's labs are being built right now.",
+        "Each lesson will end with a challenge: find the bug in an advisory, a diff or a crash, and capture the flag."
+      ]
+    },
+    {
+      "lines": [
+        "You already read diffs in code review every day.",
+        "Heartbleed was a few lines of diff. Learn to read one like a researcher, and open lesson one."
+      ]
+    }
+  ]
+}

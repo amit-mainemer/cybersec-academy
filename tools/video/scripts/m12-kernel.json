@@ -1,0 +1,132 @@
+{
+  "module": "m12-kernel",
+  "title": "Module 12 kickoff \u2014 The Linux Kernel as a Target",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Twelve: The Linux Kernel as a Target.",
+        "Everything you have attacked so far runs on top of it."
+      ]
+    },
+    {
+      "lines": [
+        "March seventh, twenty twenty-two.",
+        "Max Kellermann of CM4all discloses a Linux kernel bug called Dirty Pipe."
+      ],
+      "say": {
+        "1": "Max Kellermann of C M four all discloses a Linux kernel bug called Dirty Pipe."
+      }
+    },
+    {
+      "lines": [
+        "It started as a support case.",
+        "Customers' downloadable log archives were occasionally corrupted, with bad CRC checksums."
+      ],
+      "say": {
+        "1": "Customers' downloadable log archives were occasionally corrupted, with bad C R C checksums."
+      }
+    },
+    {
+      "lines": [
+        "Tracking that down took months.",
+        "The trail led him deep into the kernel's pipe code."
+      ]
+    },
+    {
+      "lines": [
+        "There, a flag on pipe buffers was not properly initialised.",
+        "That flag, PIPE_BUF_FLAG_CAN_MERGE, let an unprivileged user write into the page cache of files they could only read."
+      ],
+      "say": {
+        "1": "That flag, pipe buff flag can merge, let an unprivileged user write into the page cache of files they could only read."
+      }
+    },
+    {
+      "lines": [
+        "Overwrite /etc/passwd or a SUID-root binary, and you are root.",
+        "It affected kernels from version 5.8, released in twenty twenty, and Android devices on those kernels too."
+      ],
+      "say": {
+        "0": "Overwrite etc slash passwd, or an S-U-I-D root binary, and you are root.",
+        "1": "It affected kernels from version five point eight, released in twenty twenty, and Android devices on those kernels too."
+      }
+    },
+    {
+      "lines": [
+        "It was fixed in 5.16.11, 5.15.25 and 5.10.102.",
+        "File permissions said read-only, and the kernel wrote anyway."
+      ],
+      "say": {
+        "0": "It was fixed in five point sixteen point eleven, five point fifteen point twenty-five, and five point ten point one oh two."
+      }
+    },
+    {
+      "lines": [
+        "One uninitialised flag in a core kernel path beat every user-space permission check.",
+        "The kernel is the final boundary: when it breaks, nothing above it can save you."
+      ]
+    },
+    {
+      "lines": [
+        "That is what this module teaches: how the kernel works, how it breaks, and how it defends itself.",
+        "You will follow a bug all the way from one syscall to root."
+      ]
+    },
+    {
+      "lines": [
+        "First, you will map the kernel's architecture and its loadable modules.",
+        "You will trace a syscall from the user-space call to the kernel handler that runs it."
+      ]
+    },
+    {
+      "lines": [
+        "Next comes kernel memory and the SLUB allocator.",
+        "You will reason about how a freed object gets reused when its slab is reallocated."
+      ],
+      "say": {
+        "0": "Next comes kernel memory, and the slub allocator."
+      }
+    },
+    {
+      "lines": [
+        "Then you will learn the kernel's bug classes.",
+        "You will classify famous kernel CVEs by what actually went wrong."
+      ],
+      "say": {
+        "1": "You will classify famous kernel C V Es by what actually went wrong."
+      }
+    },
+    {
+      "lines": [
+        "Then you go from bug to root.",
+        "You will walk a use-after-free step by step until it overwrites a cred struct, the record of who a process is."
+      ],
+      "say": {
+        "1": "You will walk a use-after-free step by step, until it overwrites a cred struct: the record of who a process is."
+      }
+    },
+    {
+      "lines": [
+        "Finally, you will meet the defenses: KASLR, SMEP, SMAP, KPTI and lockdown.",
+        "You will match each defense to the technique it breaks."
+      ],
+      "say": {
+        "0": "Finally, you will meet the defenses: K A S L R, smep, smap, K P T I, and lockdown."
+      }
+    },
+    {
+      "lines": [
+        "This module's labs are being built right now.",
+        "Each lesson will end with a guided challenge where you trace and reason through each step, then capture the flag."
+      ]
+    },
+    {
+      "lines": [
+        "Every permission you set as an engineer trusts the kernel to enforce it.",
+        "Dirty Pipe showed what happens when it does not. Open lesson one."
+      ]
+    }
+  ]
+}

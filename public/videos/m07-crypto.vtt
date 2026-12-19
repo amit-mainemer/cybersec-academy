@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.706
+Welcome to Module Seven: Applied Crypto Failures.
+
+2
+00:00:04.036 --> 00:00:08.914
+Strong algorithms rarely break, but the way we use them breaks all the time.
+
+3
+00:00:09.714 --> 00:00:10.837
+Twenty thirteen.
+
+4
+00:00:11.167 --> 00:00:14.179
+Adobe suffers a breach that exposes about one
+
+5
+00:00:14.229 --> 00:00:17.240
+hundred and fifty-three million user records.
+
+6
+00:00:18.040 --> 00:00:19.782
+The passwords were not hashed.
+
+7
+00:00:20.112 --> 00:00:26.398
+They were encrypted with Triple DES, in a mode called ECB, all under one single key.
+
+8
+00:00:27.198 --> 00:00:31.607
+ECB encrypts the same input to the same output, every time.
+
+9
+00:00:31.937 --> 00:00:36.537
+So every user with the same password had exactly the same ciphertext.
+
+10
+00:00:37.337 --> 00:00:42.109
+And right next to each password sat the user's password hint, in plain text.
+
+11
+00:00:42.439 --> 00:00:44.556
+Group the identical ciphertexts,
+
+12
+00:00:44.606 --> 00:00:48.213
+read everyone's hints, and the answer often jumps out.
+
+13
+00:00:49.013 --> 00:00:52.120
+Researchers solved it like a giant crossword puzzle.
+
+14
+00:00:52.450 --> 00:00:56.029
+The most common password, one two three four five six,
+
+15
+00:00:56.079 --> 00:00:59.120
+appeared roughly one point nine million times.
+
+16
+00:00:59.920 --> 00:01:01.918
+Nobody broke Triple DES.
+
+17
+00:01:02.248 --> 00:01:06.635
+The algorithm was strong, it was simply the wrong tool, used the wrong way.
+
+18
+00:01:07.435 --> 00:01:09.881
+Passwords should never be encrypted at all.
+
+19
+00:01:10.211 --> 00:01:15.687
+They need salted, deliberately slow hashing, so equal passwords never look equal.
+
+20
+00:01:16.487 --> 00:01:21.365
+That gap between strong crypto and safe crypto is what this module teaches.
+
+21
+00:01:21.695 --> 00:01:25.506
+You will learn to spot misused primitives, and then exploit them.
+
+22
+00:01:26.306 --> 00:01:30.011
+You will start by telling encoding, hashing and encryption apart.
+
+23
+00:01:30.341 --> 00:01:34.195
+Then you will peel a secret out of a chain of nested encodings.
+
+24
+00:01:34.995 --> 00:01:39.169
+Next comes ECB, the Adobe mistake, and its famous penguin.
+
+25
+00:01:39.499 --> 00:01:43.194
+You will rearrange encrypted blocks to forge an admin cookie,
+
+26
+00:01:43.244 --> 00:01:44.974
+without ever knowing the key.
+
+27
+00:01:45.774 --> 00:01:50.311
+Then padding oracles, where an error message leaks one tiny bit at a time.
+
+28
+00:01:50.641 --> 00:01:53.023
+You will decrypt a token, byte by byte.
+
+29
+00:01:53.823 --> 00:01:56.183
+You will also abuse hash length extension.
+
+30
+00:01:56.513 --> 00:01:59.311
+Append admin equals one to a signed message,
+
+31
+00:01:59.361 --> 00:02:02.159
+and forge a signature that still checks out.
+
+32
+00:02:02.959 --> 00:02:04.957
+Finally, predictable randomness.
+
+33
+00:02:05.287 --> 00:02:10.443
+If a reset token comes from a weak random generator, you can predict the next one.
+
+34
+00:02:11.243 --> 00:02:14.371
+The labs for this module are being built right now.
+
+35
+00:02:14.701 --> 00:02:17.561
+Each lesson will end with a challenge where you
+
+36
+00:02:17.611 --> 00:02:20.347
+break the broken crypto and capture the flag.
+
+37
+00:02:21.147 --> 00:02:24.468
+You already call encrypt, hash and random in your code.
+
+38
+00:02:24.798 --> 00:02:27.649
+Learn what Adobe missed, and open lesson one.

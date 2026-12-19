@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 10 kickoff slides</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+
+<!-- 1 · title -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">Module 10 · Kickoff</span><h1>Memory corruption &amp;<br><em>binary exploitation</em></h1></div>
+  <pre class="term sm" style="left:120px; top:440px; width:860px"><span class="p">$</span> ./vuln $(python3 -c 'print("A"*600)')
+<span class="r">Segmentation fault (core dumped)</span>
+<span class="p">$</span> dmesg | tail -1
+<span class="d">vuln: segfault at</span> <span class="a">4141414141414141</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#chip" x="1180" y="380" width="460" height="460" style="--body:#3ee08f"/>
+    <use href="sprites.svg#bug" x="1530" y="700" width="220" height="220"/>
+    <use href="sprites.svg#sparkle" x="1700" y="300" width="70" height="70" style="--body:#3ee08f"/>
+  </svg>
+  <div class="lbl green" style="left:560px; top:830px">0x41 = "A"</div>
+</section>
+
+<!-- 2 · Morris, Nov 1988 -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">A real incident · Nov 2, 1988</span><h1>The <em>Morris worm</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#person-desk" x="180" y="480" width="440" height="377"/>
+    <use href="sprites.svg#arrow" x="680" y="620" width="380" height="114" style="--body:#ff6b6b"/>
+    <use href="sprites.svg#globe" x="1180" y="360" width="480" height="480"/>
+    <use href="sprites.svg#bug" x="1560" y="340" width="150" height="150"/>
+    <use href="sprites.svg#bug" x="1140" y="720" width="130" height="130"/>
+  </svg>
+  <div class="lbl red" style="left:400px; top:920px">Cornell grad student</div>
+  <div class="lbl red lg" style="left:1420px; top:920px">copies itself</div>
+</section>
+
+<!-- 3 · one of the first worms -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">One of the first internet worms</span><h1>Several ways in. <em>One line of C.</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <g stroke="#ff6b6b" stroke-width="6" stroke-dasharray="18 14" fill="none" opacity=".75">
+      <path d="M330 560 L760 460 L1180 600 L1600 470"/>
+      <path d="M330 560 L560 820 L1000 860 L1180 600"/>
+      <path d="M1000 860 L1500 820 L1600 470"/>
+    </g>
+    <use href="sprites.svg#server" x="255" y="455" width="150" height="210"/>
+    <use href="sprites.svg#server" x="685" y="355" width="150" height="210"/>
+    <use href="sprites.svg#server" x="1105" y="495" width="150" height="210"/>
+    <use href="sprites.svg#server" x="1525" y="365" width="150" height="210"/>
+    <use href="sprites.svg#monitor" x="450" y="740" width="220" height="190"/>
+    <use href="sprites.svg#monitor" x="890" y="770" width="220" height="190"/>
+    <use href="sprites.svg#monitor" x="1390" y="730" width="220" height="190"/>
+    <use href="sprites.svg#bug" x="770" y="330" width="100" height="100"/>
+    <use href="sprites.svg#bug" x="1190" y="470" width="100" height="100"/>
+    <use href="sprites.svg#bug" x="980" y="740" width="100" height="100"/>
+  </svg>
+</section>
+
+<!-- 4 · fingerd + gets -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">The way in · fingerd</span><h1>gets() into <em>512 bytes</em></h1></div>
+  <pre class="term" style="left:120px; top:400px; width:980px"><span class="d">/* fingerd, simplified */</span>
+char line[<span class="a">512</span>];
+
+<span class="hl">gets(line);</span>     <span class="d">/* reads until newline */</span>
+                <span class="r">/* no length check */</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <rect x="1230" y="420" width="520" height="150" rx="10" fill="#0f141b" stroke="#f6b44b" stroke-width="5"/>
+    <g fill="#2c3a4b"><rect x="1250" y="440" width="40" height="110" rx="4"/><rect x="1300" y="440" width="40" height="110" rx="4"/><rect x="1350" y="440" width="40" height="110" rx="4"/><rect x="1400" y="440" width="40" height="110" rx="4"/><rect x="1450" y="440" width="40" height="110" rx="4"/><rect x="1500" y="440" width="40" height="110" rx="4"/><rect x="1550" y="440" width="40" height="110" rx="4"/><rect x="1600" y="440" width="40" height="110" rx="4"/><rect x="1650" y="440" width="40" height="110" rx="4"/><rect x="1700" y="440" width="30" height="110" rx="4"/></g>
+    <use href="sprites.svg#question" x="1430" y="700" width="140" height="140"/>
+  </svg>
+  <div class="lbl amber" style="left:1490px; top:620px">char line[512]</div>
+  <div class="lbl red" style="left:1500px; top:900px">how long is the input?</div>
+</section>
+
+<!-- 5 · the overflow -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">The overflow</span><h1>Extra bytes <em>overwrite the stack</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <!-- stack frame -->
+    <g font-family="JB Mono, monospace" font-size="30" font-weight="600">
+      <rect x="1060" y="360" width="620" height="110" rx="8" fill="#3a1a1f" stroke="#ff6b6b" stroke-width="4"/>
+      <text x="1370" y="426" fill="#ffd0d0" text-anchor="middle">return address → 0x41414141</text>
+      <rect x="1060" y="490" width="620" height="100" rx="8" fill="#3a1a1f" stroke="#ff6b6b" stroke-width="4"/>
+      <text x="1370" y="550" fill="#ffd0d0" text-anchor="middle">saved data → AAAAAAAA</text>
+      <rect x="1060" y="610" width="620" height="320" rx="8" fill="#0f141b" stroke="#f6b44b" stroke-width="4"/>
+      <text x="1370" y="760" fill="#f6b44b" text-anchor="middle">line[512]</text>
+      <text x="1370" y="810" fill="#98a5b8" text-anchor="middle" font-size="24">AAAAAAAAAAAAAAAAAAAAAAAAA</text>
+      <text x="1370" y="850" fill="#98a5b8" text-anchor="middle" font-size="24">AAAAAAAAAAAAAAAAAAAAAAAAA</text>
+    </g>
+    <path d="M1720 900 L1720 400" stroke="#ff6b6b" stroke-width="8" fill="none"/>
+    <path d="M1700 420 L1720 380 L1740 420 Z" fill="#ff6b6b"/>
+    <use href="sprites.svg#hacker" x="280" y="470" width="300" height="450"/>
+    <use href="sprites.svg#arrow" x="620" y="720" width="400" height="120" style="--body:#ff6b6b"/>
+  </svg>
+  <div class="lbl red" style="left:820px; top:660px">600+ bytes</div>
+  <div class="lbl red sm" style="left:1790px; top:340px">writes up</div>
+</section>
+
+<!-- 6 · impact -->
+<section class="slide t-alert">
+  <div class="cap"><span class="eyebrow">The impact</span><h1>About <em>a tenth</em> of the internet</h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#envelope" x="140" y="430" width="220" height="159"/>
+    <use href="sprites.svg#key" x="160" y="720" width="220" height="116"/>
+    <use href="sprites.svg#server" x="1280" y="400" width="150" height="210"/>
+    <use href="sprites.svg#server" x="1460" y="400" width="150" height="210"/>
+    <use href="sprites.svg#server" x="1640" y="400" width="150" height="210"/>
+    <use href="sprites.svg#cross" x="1360" y="520" width="110" height="110"/>
+    <use href="sprites.svg#cross" x="1720" y="520" width="110" height="110"/>
+  </svg>
+  <div class="lbl red sm" style="left:250px; top:640px">sendmail debug mode</div>
+  <div class="lbl red sm" style="left:270px; top:890px">weak passwords</div>
+  <div class="stat" style="left:860px; top:660px"><b>~6,000</b><span>machines infected</span></div>
+  <div class="lbl red" style="left:1535px; top:700px">disconnected</div>
+</section>
+
+<!-- 7 · aftermath -->
+<section class="slide t-blue">
+  <div class="cap"><span class="eyebrow">The aftermath</span><h1>A response center. <em>A conviction.</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#building" x="300" y="380" width="380" height="460" style="--body:#151c25"/>
+    <use href="sprites.svg#shield" x="600" y="620" width="180" height="208" style="--body:#7cc8ff"/>
+    <use href="sprites.svg#doc" x="1200" y="390" width="330" height="406"/>
+    <use href="sprites.svg#check" x="1460" y="660" width="150" height="150"/>
+  </svg>
+  <div class="lbl blue lg" style="left:500px; top:900px">CERT/CC is created</div>
+  <div class="lbl blue" style="left:1370px; top:880px">1986 Computer Fraud and Abuse Act</div>
+  <div class="lbl sm" style="left:1370px; top:950px">first conviction</div>
+</section>
+
+<!-- 8 · root cause + today -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">The root cause</span><h1>Trusting the <em>length of input</em></h1></div>
+  <pre class="term" style="left:120px; top:400px; width:900px"><span class="hl">gets(line);</span>
+<span class="d">/* bounded: */</span>
+<span class="p">fgets(line, sizeof line, stdin);</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <circle cx="1440" cy="610" r="200" fill="none" stroke="#2c3a4b" stroke-width="46"/>
+    <circle cx="1440" cy="610" r="200" fill="none" stroke="#3ee08f" stroke-width="46" stroke-dasharray="880 1257" transform="rotate(-90 1440 610)"/>
+  </svg>
+  <div class="stat" style="left:1440px; top:610px"><b style="font-size:120px">~70%</b></div>
+  <div class="lbl green" style="left:1440px; top:880px">of serious bugs: memory safety</div>
+  <div class="lbl sm" style="left:1440px; top:950px">Microsoft · Chromium</div>
+</section>
+
+<!-- 9 · this module -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">This module</span><h1>Read a crash like <em>an exploit writer</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#chip" x="280" y="400" width="420" height="420" style="--body:#3ee08f"/>
+    <use href="sprites.svg#magnifier" x="560" y="560" width="300" height="300" style="--body:#3ee08f"/>
+    <use href="sprites.svg#arrow" x="920" y="590" width="260" height="78" style="--body:#3ee08f"/>
+    <use href="sprites.svg#hacker" x="1300" y="420" width="300" height="450"/>
+  </svg>
+  <div class="lbl green" style="left:490px; top:900px">input → memory</div>
+  <div class="lbl red" style="left:1450px; top:920px">control</div>
+</section>
+
+<!-- 10 · lesson 10.1 -->
+<section class="slide t-amber">
+  <div class="cap"><span class="eyebrow">Lesson 10.1 · Planned</span><h1>Stack overflows: <em>redirect execution</em></h1></div>
+  <pre class="term sm" style="left:120px; top:400px; width:980px"><span class="a">void hidden(void)</span> { puts("FLAG{...}"); }  <span class="d">// never called</span>
+
+void greet(void) {
+    char name[32];
+    <span class="hl">gets(name);</span>
+}</pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <g font-family="JB Mono, monospace" font-size="28" font-weight="600">
+      <rect x="1240" y="400" width="520" height="100" rx="8" fill="#2a2110" stroke="#f6b44b" stroke-width="4"/>
+      <text x="1500" y="460" fill="#f6b44b" text-anchor="middle">ret → &amp;hidden</text>
+      <rect x="1240" y="520" width="520" height="210" rx="8" fill="#0f141b" stroke="#2c3a4b" stroke-width="4"/>
+      <text x="1500" y="635" fill="#98a5b8" text-anchor="middle">name[32] = AAAA…</text>
+    </g>
+    <path d="M1230 450 C 1100 450, 1100 860, 1240 860" stroke="#f6b44b" stroke-width="6" fill="none"/>
+    <use href="sprites.svg#door" x="1250" y="760" width="110" height="159"/>
+  </svg>
+  <div class="lbl amber" style="left:1560px; top:840px">hidden()</div>
+</section>
+
+<!-- 11 · lesson 10.2 -->
+<section class="slide t-blue">
+  <div class="cap"><span class="eyebrow">Lesson 10.2 · Planned</span><h1>Shellcode &amp; <em>format strings</em></h1></div>
+  <pre class="term" style="left:120px; top:400px; width:1040px"><span class="hl">printf(user_input);</span>   <span class="d">// the bug</span>
+
+<span class="p">$</span> ./echo '%p %p %p %p'
+0x0 0x1 <span class="a">0x7ffd3c2a9e10</span> <span class="a">0x55d1e0a4b2c0</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#eye" x="1320" y="420" width="380" height="246" style="--body:#7cc8ff"/>
+    <use href="sprites.svg#key" x="1360" y="760" width="300" height="159"/>
+  </svg>
+  <div class="lbl blue" style="left:640px; top:780px">leaked addresses</div>
+  <div class="lbl blue lg" style="left:1510px; top:710px">ASLR defeated</div>
+</section>
+
+<!-- 12 · lesson 10.3 -->
+<section class="slide t-violet">
+  <div class="cap"><span class="eyebrow">Lesson 10.3 · Planned</span><h1>ret2libc &amp; <em>ROP chains</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <g font-family="JB Mono, monospace" font-size="32" font-weight="600">
+      <rect x="160" y="380" width="640" height="100" rx="8" fill="#1a1530" stroke="#a78bfa" stroke-width="4"/>
+      <text x="480" y="442" fill="#d9ceff" text-anchor="middle">pop rdi ; ret</text>
+      <rect x="160" y="500" width="640" height="100" rx="8" fill="#1a1530" stroke="#a78bfa" stroke-width="4"/>
+      <text x="480" y="562" fill="#f6b44b" text-anchor="middle">&amp;"/bin/sh"</text>
+      <rect x="160" y="620" width="640" height="100" rx="8" fill="#1a1530" stroke="#a78bfa" stroke-width="4"/>
+      <text x="480" y="682" fill="#d9ceff" text-anchor="middle">ret   ; align</text>
+      <rect x="160" y="740" width="640" height="100" rx="8" fill="#2a1520" stroke="#ff6b6b" stroke-width="4"/>
+      <text x="480" y="802" fill="#ffd0d0" text-anchor="middle">system()</text>
+    </g>
+    <use href="sprites.svg#arrow" x="860" y="580" width="260" height="78" style="--body:#a78bfa"/>
+    <use href="sprites.svg#puzzle" x="1200" y="420" width="300" height="300"/>
+    <use href="sprites.svg#terminal" x="1520" y="560" width="340" height="235"/>
+  </svg>
+  <div class="lbl violet" style="left:480px; top:910px">chain gadgets</div>
+  <div class="lbl red lg" style="left:1690px; top:870px">$ sh</div>
+  <div class="lbl violet" style="left:1350px; top:790px">guided simulator</div>
+</section>
+
+<!-- 13 · lesson 10.4 -->
+<section class="slide t-amber">
+  <div class="cap"><span class="eyebrow">Lesson 10.4 · Planned</span><h1>The heap: <em>use-after-free</em></h1></div>
+  <pre class="term sm" style="left:120px; top:400px; width:1040px">obj = malloc(sizeof *obj);
+free(obj);                    <span class="d">// but obj is still used</span>
+evil = malloc(sizeof *obj);   <span class="a">// same chunk comes back</span>
+evil-&gt;handler = <span class="r">0x4141414141</span>;
+<span class="hl">obj-&gt;handler();</span>               <span class="d">// jumps where you chose</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <g font-family="JB Mono, monospace" font-size="28" font-weight="600">
+      <rect x="1300" y="420" width="420" height="140" rx="10" fill="#0f141b" stroke="#2c3a4b" stroke-width="4" stroke-dasharray="14 10"/>
+      <text x="1510" y="500" fill="#98a5b8" text-anchor="middle">freed chunk</text>
+      <rect x="1300" y="700" width="420" height="140" rx="10" fill="#2a2110" stroke="#f6b44b" stroke-width="4"/>
+      <text x="1510" y="760" fill="#f6b44b" text-anchor="middle">reused chunk</text>
+      <text x="1510" y="805" fill="#ff6b6b" text-anchor="middle" font-size="24">handler → attacker</text>
+    </g>
+    <path d="M1510 570 L1510 680" stroke="#f6b44b" stroke-width="6"/>
+    <path d="M1490 670 L1510 700 L1530 670 Z" fill="#f6b44b"/>
+  </svg>
+  <div class="lbl amber sm" style="left:1660px; top:625px">malloc again</div>
+</section>
+
+<!-- 14 · conceptually, byte by byte -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">How it's taught</span><h1>Memory, <em>byte by byte</em></h1></div>
+  <pre class="term" style="left:120px; top:400px; width:1100px"><span class="d">0x7ffd3c2a9e00</span>  41 41 41 41 41 41 41 41  <span class="d">AAAAAAAA</span>
+<span class="d">0x7ffd3c2a9e08</span>  41 41 41 41 41 41 41 41  <span class="d">AAAAAAAA</span>
+<span class="d">0x7ffd3c2a9e10</span>  <span class="a">42 42 42 42 42 42 42 42</span>  <span class="a">BBBBBBBB</span>
+<span class="d">0x7ffd3c2a9e18</span>  <span class="hl">96 11 40 00 00 00 00 00</span>  <span class="r">ret</span></pre>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#magnifier" x="1360" y="420" width="380" height="380" style="--body:#3ee08f"/>
+  </svg>
+  <div class="lbl green" style="left:670px; top:820px">where your input lands</div>
+  <div class="lbl" style="left:1500px; top:880px">and why it matters</div>
+</section>
+
+<!-- 15 · labs being built -->
+<section class="slide t-ops">
+  <div class="cap"><span class="eyebrow">Labs · being built</span><h1>Guided <em>exploit challenges</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#terminal" x="140" y="380" width="680" height="471"/>
+    <use href="sprites.svg#wrench" x="700" y="700" width="160" height="160"/>
+    <use href="sprites.svg#chip" x="980" y="440" width="260" height="260" style="--body:#3ee08f"/>
+    <use href="sprites.svg#flag" x="1440" y="400" width="240" height="320" style="--body:#3ee08f"/>
+  </svg>
+  <div class="lbl" style="left:480px; top:920px">1 · craft the input</div>
+  <div class="lbl" style="left:1110px; top:760px">2 · watch memory</div>
+  <div class="lbl green lg" style="left:1560px; top:810px">3 · FLAG{...}</div>
+</section>
+
+<!-- 16 · outro -->
+<section class="slide t-ops">
+  <div class="cap center" style="top:300px"><span class="eyebrow">One unchecked buffer · 1988</span><h1>Learn how it's done —<br><em>and still done today</em></h1></div>
+  <svg class="art" viewBox="0 0 1920 1080">
+    <use href="sprites.svg#hacker" x="840" y="660" width="240" height="360"/>
+  </svg>
+  <div class="lbl solid lg" style="left:960px; top:640px">→ Open lesson 10.1</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+{
+  "module": "m09-os-internals",
+  "title": "Module 9 kickoff \u2014 Operating System Internals for Attackers",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Nine: Operating System Internals for Attackers.",
+        "This is where you stop using the machine and start seeing how it works."
+      ]
+    },
+    {
+      "lines": [
+        "March 29, 2024.",
+        "An engineer named Andres Freund notices that SSH logins on a Debian testing machine feel wrong."
+      ],
+      "say": {
+        "1": "An engineer named Andres Freund notices that S S H logins on a Debian testing machine feel wrong.",
+        "0": "March twenty-ninth, twenty twenty-four."
+      }
+    },
+    {
+      "lines": [
+        "They use more CPU than they should, and they take about half a second longer.",
+        "Most people would shrug that off. He went digging."
+      ],
+      "say": {
+        "0": "They use more C P U than they should, and they take about half a second longer."
+      }
+    },
+    {
+      "lines": [
+        "He found a backdoor in xz, a compression library used all over Linux.",
+        "It had been planted by a maintainer persona called Jia Tan."
+      ],
+      "say": {
+        "0": "He found a backdoor in X Z, a compression library used all over Linux."
+      }
+    },
+    {
+      "lines": [
+        "Jia Tan had contributed for about two years and earned maintainer trust.",
+        "The malicious code was hidden in the release tarballs of versions 5.6.0 and 5.6.1."
+      ],
+      "say": {
+        "1": "The malicious code was hidden in the release tarballs of versions five point six point zero, and five point six point one."
+      }
+    },
+    {
+      "lines": [
+        "On some distributions, sshd loads liblzma indirectly, through libsystemd.",
+        "The backdoor used the dynamic linker's IFUNC mechanism to hook a function sshd uses for RSA authentication."
+      ],
+      "say": {
+        "0": "On some distributions, S S H D loads lib L Z M A indirectly, through lib systemd.",
+        "1": "The backdoor used the dynamic linker's I func mechanism to hook a function S S H D uses for R S A authentication."
+      }
+    },
+    {
+      "lines": [
+        "Whoever held one specific private key could then run commands on the server.",
+        "It reached Fedora pre-releases and Debian testing, but was caught before most stable releases."
+      ]
+    },
+    {
+      "lines": [
+        "Notice who caught it.",
+        "Someone who understood processes, dynamic linking and performance at the operating-system level."
+      ]
+    },
+    {
+      "lines": [
+        "That level is exactly what this module teaches.",
+        "Under every exploit sit the same few ideas: syscalls, memory, binaries and the stack."
+      ]
+    },
+    {
+      "lines": [
+        "You will start at the boundary between user space and the kernel.",
+        "You will trace a program's syscalls and spot the one that leaks a secret."
+      ]
+    },
+    {
+      "lines": [
+        "Next come processes, virtual memory and the proc filesystem.",
+        "You will recover a secret from a process's memory map and environment."
+      ]
+    },
+    {
+      "lines": [
+        "Then you will open up the ELF format and how linking works.",
+        "Reading a binary's symbols and strings, you will find a hidden backdoor check."
+      ],
+      "say": {
+        "0": "Then you will open up the elf format and how linking works."
+      }
+    },
+    {
+      "lines": [
+        "You will learn the stack and calling conventions.",
+        "You will predict exactly which bytes overwrite the return address."
+      ]
+    },
+    {
+      "lines": [
+        "Finally, you will meet modern mitigations like stack canaries and ASLR.",
+        "You will match each mitigation to the attack it was built to stop."
+      ],
+      "say": {
+        "0": "Finally, you will meet modern mitigations like stack canaries and A S L R."
+      }
+    },
+    {
+      "lines": [
+        "The labs for this module are being built right now.",
+        "Each lesson will end with a challenge: inspect a process or a binary and pull out the flag."
+      ]
+    },
+    {
+      "lines": [
+        "The xz backdoor was caught by an engineer who noticed half a second.",
+        "Learn to see what he saw. Open lesson one."
+      ],
+      "say": {
+        "0": "The X Z backdoor was caught by an engineer who noticed half a second."
+      }
+    }
+  ]
+}

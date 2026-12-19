@@ -1,0 +1,85 @@
+/* Module kickoff slides — Security Academy "field manual" look, matched to the site.
+   Each <section class="slide t-THEME"> is one 1920×1080 frame.
+     <section class="slide t-ops">
+       <div class="cap"><span class="eyebrow">Module 1 · Linux</span><h1>Short <em>headline</em></h1></div>
+       <svg class="art" viewBox="0 0 1920 1080"> … <use href="sprites.svg#hacker" …/> … </svg>
+       <div class="lbl" style="left:…px; top:…px">Label</div>
+       <div class="stat" style="left:…; top:…"><b>9 yrs</b><span>unnoticed</span></div>
+       <pre class="term" style="left:…; top:…; width:…">$ command</pre>
+     </section>
+   Keep the lowest ~110px free of key content (fullscreen captions sit there). */
+
+@font-face { font-family: 'Archivo'; src: url(fonts/archivo.woff2) format('woff2'); font-stretch: 62% 125%; font-weight: 100 900; }
+@font-face { font-family: 'JB Mono'; src: url(fonts/jbmono.woff2) format('woff2'); font-weight: 100 800; }
+
+:root {
+  --fg: #e4ebf3; --muted: #98a5b8; --panel: #0f141b; --line: #2c3a4b;
+  --green: #3ee08f; --red: #ff6b6b; --amber: #f6b44b; --blue: #7cc8ff; --violet: #a78bfa;
+  /* sprite-kit colours, tuned for dark backgrounds */
+  --violet-k: #8b7bff; --coral: #ff7a59; --teal: #2dd4bf; --sky: #5cc8ff; --navy: #2c3350;
+  --font: 'Archivo', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JB Mono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #000; }
+body { font-family: var(--font); color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--bg); color: var(--fg); --accent: var(--green); }
+.slide > .art { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 1; }
+
+/* blueprint grid + a coloured glow; every theme gets them */
+.slide::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(124,200,255,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(124,200,255,.06) 2px, transparent 2px);
+  background-size: 64px 64px; }
+.slide::after { content: ''; position: absolute; z-index: 0; pointer-events: none; width: 1400px; height: 1000px; right: -300px; top: -380px;
+  border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .5; }
+
+/* themes: all dark, distinguished by glow + accent */
+.t-ops    { --bg: linear-gradient(160deg, #0b1118, #05070a); --glow: rgba(62,224,143,.55); --accent: var(--green); }
+.t-alert  { --bg: linear-gradient(160deg, #1a0d10, #07090d); --glow: rgba(255,107,107,.55); --accent: var(--red); }
+.t-amber  { --bg: linear-gradient(160deg, #18130a, #07090d); --glow: rgba(246,180,75,.5); --accent: var(--amber); }
+.t-blue   { --bg: linear-gradient(160deg, #0a1422, #05070a); --glow: rgba(124,200,255,.5); --accent: var(--blue); }
+.t-violet { --bg: linear-gradient(160deg, #120e22, #05070a); --glow: rgba(167,139,250,.5); --accent: var(--violet); }
+
+/* headline card, top-left */
+.cap { position: absolute; left: 90px; top: 80px; z-index: 3; max-width: 1200px;
+  background: rgba(10,14,20,.88); border: 2px solid var(--line); border-left: 6px solid var(--accent);
+  border-radius: 8px; padding: 28px 44px 34px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.9); }
+.cap .eyebrow { display: block; font: 600 24px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.cap h1 { font-size: 72px; line-height: 1.02; font-stretch: 72%; font-weight: 850; letter-spacing: -.01em; text-transform: uppercase; color: #fff; }
+.cap h1 em { font-style: normal; color: var(--accent); }
+.cap.right { left: auto; right: 90px; }
+.cap.center { left: 50%; transform: translateX(-50%); text-align: center; }
+
+/* labels placed over the art */
+.lbl { position: absolute; z-index: 3; transform: translate(-50%, -50%); white-space: nowrap;
+  background: #0f141b; color: var(--fg); border: 2px solid var(--line); border-radius: 6px; padding: 10px 24px;
+  font: 600 28px var(--mono); box-shadow: 0 14px 30px -14px rgba(0,0,0,.9); }
+.lbl.green  { border-color: var(--green);  color: var(--green); }
+.lbl.red    { border-color: var(--red);    color: var(--red); }
+.lbl.amber  { border-color: var(--amber);  color: var(--amber); }
+.lbl.blue   { border-color: var(--blue);   color: var(--blue); }
+.lbl.violet { border-color: var(--violet); color: var(--violet); }
+.lbl.solid  { background: var(--accent); border-color: var(--accent); color: #04140b; }
+.lbl.sm { font-size: 22px; padding: 7px 16px; }
+.lbl.lg { font-size: 38px; padding: 14px 32px; }
+
+/* big number callouts */
+.stat { position: absolute; z-index: 3; transform: translate(-50%, -50%); text-align: center; }
+.stat b { display: block; font-size: 170px; font-weight: 900; font-stretch: 65%; line-height: .9; color: var(--accent); text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 45%, transparent); }
+.stat span { display: block; font: 600 26px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+
+/* a terminal / code panel */
+.term { position: absolute; z-index: 3; margin: 0; background: #05070a; border: 2px solid var(--line); border-radius: 10px;
+  padding: 58px 34px 30px; font: 500 30px/1.55 var(--mono); color: #d3e2d8; white-space: pre; box-shadow: 0 30px 80px -30px rgba(0,0,0,.95), 0 0 60px -20px var(--glow); }
+.term::before { content: '● ● ●'; position: absolute; left: 22px; top: 14px; font-size: 18px; letter-spacing: 4px; color: #3a4658; }
+.term .p { color: var(--green); } .term .r { color: var(--red); font-weight: 700; } .term .d { color: var(--muted); }
+.term .a { color: var(--amber); } .term .b { color: var(--blue); } .term .hl { background: rgba(255,107,107,.18); color: #ffd0d0; }
+.term.sm { font-size: 24px; padding: 50px 28px 24px; }
+
+/* a closing "lesson list" card */
+.list { position: absolute; z-index: 3; list-style: none; padding: 0; display: grid; gap: 16px; }
+.list li { display: flex; align-items: center; gap: 22px; background: rgba(15,20,27,.92); border: 2px solid var(--line); border-radius: 8px; padding: 16px 26px; font-size: 34px; font-weight: 650; }
+.list li b { font: 600 24px var(--mono); color: var(--accent); min-width: 60px; }
+
+svg text { font-family: var(--mono); }

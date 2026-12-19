@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.343
+Welcome to Module Four: From Web Bug to Shell.
+
+2
+00:00:03.673 --> 00:00:08.274
+This is where a bug stops being a data leak and becomes control of the server.
+
+3
+00:00:09.074 --> 00:00:10.688
+December, twenty twenty-one.
+
+4
+00:00:11.018 --> 00:00:13.152
+A flaw goes public in Log4j,
+
+5
+00:00:13.202 --> 00:00:18.456
+a Java logging library running inside a huge number of applications.
+
+6
+00:00:19.256 --> 00:00:21.595
+Logging is the most boring code you write.
+
+7
+00:00:21.925 --> 00:00:23.596
+You take what a user sent,
+
+8
+00:00:23.646 --> 00:00:27.699
+like a username or a User-Agent header, and write it to a log.
+
+9
+00:00:28.499 --> 00:00:32.524
+But Log4j did not just write that text. It interpreted it.
+
+10
+00:00:32.854 --> 00:00:35.377
+A special lookup string in the text told it
+
+11
+00:00:35.427 --> 00:00:38.009
+to contact a server the attacker controlled.
+
+12
+00:00:38.809 --> 00:00:43.154
+Log4j reached that server, and could load and run the attacker's code.
+
+13
+00:00:43.484 --> 00:00:46.741
+One logged string became remote code execution.
+
+14
+00:00:47.541 --> 00:00:50.285
+Early public exploits hit Minecraft servers,
+
+15
+00:00:50.335 --> 00:00:52.888
+through nothing more than a chat message.
+
+16
+00:00:53.218 --> 00:00:57.563
+It was rated ten out of ten on the CVSS scale, the maximum.
+
+17
+00:00:58.363 --> 00:01:03.454
+Alibaba Cloud's security team had reported it privately in late November.
+
+18
+00:01:03.784 --> 00:01:08.619
+Within hours of it going public, attackers were scanning the whole internet for it.
+
+19
+00:01:09.419 --> 00:01:14.340
+The root cause in one line: untrusted input reached something that interprets it.
+
+20
+00:01:14.670 --> 00:01:19.719
+Shells, templates, URL fetchers and loggers can all make the same mistake.
+
+21
+00:01:20.519 --> 00:01:23.029
+That is exactly what this module teaches.
+
+22
+00:01:23.359 --> 00:01:27.618
+You will turn web bugs into commands on the server, then climb to root.
+
+23
+00:01:28.418 --> 00:01:33.893
+You start with OS command injection, where user input lands inside a shell command.
+
+24
+00:01:34.223 --> 00:01:39.315
+Then blind injection, when you see no output, and tricks that slip past filters.
+
+25
+00:01:40.115 --> 00:01:41.537
+Next, leaked secrets.
+
+26
+00:01:41.867 --> 00:01:43.352
+Exposed .env files,
+
+27
+00:01:43.402 --> 00:01:49.411
+.git folders and debug endpoints hand over keys without any exploit at all.
+
+28
+00:01:50.211 --> 00:01:52.465
+Then server-side request forgery.
+
+29
+00:01:52.795 --> 00:01:55.413
+You make the server fetch URLs for you,
+
+30
+00:01:55.463 --> 00:01:59.039
+and reach internal services it never meant to expose.
+
+31
+00:01:59.839 --> 00:02:01.943
+Then server-side template injection.
+
+32
+00:02:02.273 --> 00:02:07.364
+A template engine that renders user input will evaluate your code,
+
+33
+00:02:07.414 --> 00:02:08.922
+just like Log4j did.
+
+34
+00:02:09.722 --> 00:02:11.656
+Finally, post-exploitation.
+
+35
+00:02:11.986 --> 00:02:18.549
+You land as the web server's user, www-data, and escalate all the way to root.
+
+36
+00:02:19.349 --> 00:02:21.882
+Each lesson ends with a browser challenge,
+
+37
+00:02:21.932 --> 00:02:24.526
+and the last one drops you into a terminal.
+
+38
+00:02:24.856 --> 00:02:27.537
+Find the flag, submit it, and earn your points.
+
+39
+00:02:28.337 --> 00:02:34.089
+As a backend engineer, you already log input, render templates and fetch URLs.
+
+40
+00:02:34.419 --> 00:02:38.017
+Now let's see what an attacker does with them. Open lesson one.

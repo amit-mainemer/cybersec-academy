@@ -1,0 +1,116 @@
+{
+  "module": "m10-binary",
+  "title": "Module 10 kickoff \u2014 Memory-Corruption and Binary Exploitation",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Ten: Memory-Corruption and Binary Exploitation.",
+        "This is where a few extra bytes take over a running program."
+      ]
+    },
+    {
+      "lines": [
+        "November second, nineteen eighty-eight.",
+        "A program by Robert Tappan Morris, a Cornell graduate student, starts copying itself across the internet."
+      ]
+    },
+    {
+      "lines": [
+        "It was one of the first internet worms.",
+        "It had several ways in, and one was a single careless line of C."
+      ]
+    },
+    {
+      "lines": [
+        "The finger daemon read its input with gets.",
+        "It copied it into a fixed five hundred and twelve byte buffer, with no length check."
+      ],
+      "say": {
+        "0": "The finger daemon read its input with, gets."
+      }
+    },
+    {
+      "lines": [
+        "So the worm sent more than that.",
+        "The extra bytes spilled past the buffer, overwrote the stack, and handed the worm control."
+      ]
+    },
+    {
+      "lines": [
+        "It also abused sendmail's debug mode and guessed weak passwords.",
+        "Roughly six thousand machines were infected, about a tenth of the internet, and many had to be disconnected."
+      ]
+    },
+    {
+      "lines": [
+        "The fallout led to the creation of the CERT Coordination Center.",
+        "And Morris became the first person convicted under the nineteen eighty-six Computer Fraud and Abuse Act."
+      ],
+      "say": {
+        "0": "The fallout led to the creation of the cert Coordination Center."
+      }
+    },
+    {
+      "lines": [
+        "The root cause: a program that trusted the length of its input.",
+        "Today, Microsoft and Chromium each report that around seventy percent of their serious security bugs are memory-safety issues."
+      ]
+    },
+    {
+      "lines": [
+        "That is what this module teaches: what really happens in memory when code trusts its input.",
+        "You will learn to read a crash like an exploit writer."
+      ]
+    },
+    {
+      "lines": [
+        "The first lesson will cover stack buffer overflows.",
+        "You will redirect execution to a hidden function the program never meant to call."
+      ]
+    },
+    {
+      "lines": [
+        "Next come shellcode and format-string bugs.",
+        "You will use a format-string leak to defeat ASLR."
+      ],
+      "say": {
+        "1": "You will use a format-string leak to defeat A S L R."
+      }
+    },
+    {
+      "lines": [
+        "When the stack is not executable, you reuse code that is already there.",
+        "In a guided simulator, you will chain ROP gadgets to call system(\"/bin/sh\")."
+      ],
+      "say": {
+        "1": "In a guided simulator, you will chain rop gadgets to call system, with slash bin slash S H."
+      }
+    },
+    {
+      "lines": [
+        "Then you move to the heap.",
+        "You will reason through a use-after-free to hijack a function pointer."
+      ]
+    },
+    {
+      "lines": [
+        "Every technique will be taught conceptually, with memory drawn byte by byte.",
+        "You will always see where your input lands, and why it matters."
+      ]
+    },
+    {
+      "lines": [
+        "This module's labs are being built right now.",
+        "Each lesson will end with a guided challenge: craft the input, watch memory change, capture the flag."
+      ]
+    },
+    {
+      "lines": [
+        "In nineteen eighty-eight, one unchecked buffer helped a worm reach a tenth of the internet.",
+        "Now learn how that works, and how it is still done today. Open lesson one."
+      ]
+    }
+  ]
+}

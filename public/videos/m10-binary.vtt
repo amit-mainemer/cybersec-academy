@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.709
+Welcome to Module Ten: Memory-Corruption and Binary Exploitation.
+
+2
+00:00:05.039 --> 00:00:08.530
+This is where a few extra bytes take over a running program.
+
+3
+00:00:09.330 --> 00:00:11.733
+November second, nineteen eighty-eight.
+
+4
+00:00:12.063 --> 00:00:16.337
+A program by Robert Tappan Morris, a Cornell graduate student,
+
+5
+00:00:16.387 --> 00:00:19.267
+starts copying itself across the internet.
+
+6
+00:00:20.067 --> 00:00:22.299
+It was one of the first internet worms.
+
+7
+00:00:22.629 --> 00:00:26.526
+It had several ways in, and one was a single careless line of C.
+
+8
+00:00:27.326 --> 00:00:29.708
+The finger daemon read its input with gets.
+
+9
+00:00:30.038 --> 00:00:34.895
+It copied it into a fixed five hundred and twelve byte buffer, with no length check.
+
+10
+00:00:35.695 --> 00:00:37.522
+So the worm sent more than that.
+
+11
+00:00:37.852 --> 00:00:40.343
+The extra bytes spilled past the buffer,
+
+12
+00:00:40.393 --> 00:00:43.455
+overwrote the stack, and handed the worm control.
+
+13
+00:00:44.255 --> 00:00:48.365
+It also abused sendmail's debug mode and guessed weak passwords.
+
+14
+00:00:48.695 --> 00:00:51.330
+Roughly six thousand machines were infected,
+
+15
+00:00:51.380 --> 00:00:55.173
+about a tenth of the internet, and many had to be disconnected.
+
+16
+00:00:55.973 --> 00:00:59.977
+The fallout led to the creation of the CERT Coordination Center.
+
+17
+00:01:00.307 --> 00:01:03.384
+And Morris became the first person convicted under
+
+18
+00:01:03.434 --> 00:01:06.699
+the nineteen eighty-six Computer Fraud and Abuse Act.
+
+19
+00:01:07.499 --> 00:01:11.289
+The root cause: a program that trusted the length of its input.
+
+20
+00:01:11.619 --> 00:01:11.990
+Today,
+
+21
+00:01:12.040 --> 00:01:16.342
+Microsoft and Chromium each report that around seventy percent
+
+22
+00:01:16.392 --> 00:01:20.273
+of their serious security bugs are memory-safety issues.
+
+23
+00:01:21.073 --> 00:01:23.026
+That is what this module teaches:
+
+24
+00:01:23.076 --> 00:01:26.485
+what really happens in memory when code trusts its input.
+
+25
+00:01:26.815 --> 00:01:29.773
+You will learn to read a crash like an exploit writer.
+
+26
+00:01:30.573 --> 00:01:33.424
+The first lesson will cover stack buffer overflows.
+
+27
+00:01:33.754 --> 00:01:38.696
+You will redirect execution to a hidden function the program never meant to call.
+
+28
+00:01:39.496 --> 00:01:41.985
+Next come shellcode and format-string bugs.
+
+29
+00:01:42.315 --> 00:01:45.763
+You will use a format-string leak to defeat ASLR.
+
+30
+00:01:46.563 --> 00:01:50.801
+When the stack is not executable, you reuse code that is already there.
+
+31
+00:01:51.131 --> 00:01:57.503
+In a guided simulator, you will chain ROP gadgets to call system("/bin/sh").
+
+32
+00:01:58.303 --> 00:01:59.789
+Then you move to the heap.
+
+33
+00:02:00.119 --> 00:02:04.293
+You will reason through a use-after-free to hijack a function pointer.
+
+34
+00:02:05.093 --> 00:02:09.757
+Every technique will be taught conceptually, with memory drawn byte by byte.
+
+35
+00:02:10.087 --> 00:02:13.493
+You will always see where your input lands, and why it matters.
+
+36
+00:02:14.293 --> 00:02:16.974
+This module's labs are being built right now.
+
+37
+00:02:17.304 --> 00:02:20.288
+Each lesson will end with a guided challenge:
+
+38
+00:02:20.338 --> 00:02:23.995
+craft the input, watch memory change, capture the flag.
+
+39
+00:02:24.795 --> 00:02:26.156
+In nineteen eighty-eight,
+
+40
+00:02:26.206 --> 00:02:29.823
+one unchecked buffer helped a worm reach a tenth of the internet.
+
+41
+00:02:30.153 --> 00:02:34.455
+Now learn how that works, and how it is still done today. Open lesson one.

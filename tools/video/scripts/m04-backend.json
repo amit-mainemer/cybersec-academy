@@ -1,0 +1,137 @@
+{
+  "module": "m04-backend",
+  "title": "Module 4 kickoff — From Web Bug to Shell: Injection and RCE",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Four: From Web Bug to Shell.",
+        "This is where a bug stops being a data leak and becomes control of the server."
+      ]
+    },
+    {
+      "lines": [
+        "December, twenty twenty-one.",
+        "A flaw goes public in Log4j, a Java logging library running inside a huge number of applications."
+      ],
+      "say": {
+        "1": "A flaw goes public in log-four-J, a Java logging library running inside a huge number of applications."
+      }
+    },
+    {
+      "lines": [
+        "Logging is the most boring code you write.",
+        "You take what a user sent, like a username or a User-Agent header, and write it to a log."
+      ]
+    },
+    {
+      "lines": [
+        "But Log4j did not just write that text. It interpreted it.",
+        "A special lookup string in the text told it to contact a server the attacker controlled."
+      ],
+      "say": {
+        "0": "But log-four-J did not just write that text. It interpreted it."
+      }
+    },
+    {
+      "lines": [
+        "Log4j reached that server, and could load and run the attacker's code.",
+        "One logged string became remote code execution."
+      ],
+      "say": {
+        "0": "Log-four-J reached that server, and could load and run the attacker's code."
+      }
+    },
+    {
+      "lines": [
+        "Early public exploits hit Minecraft servers, through nothing more than a chat message.",
+        "It was rated ten out of ten on the CVSS scale, the maximum."
+      ],
+      "say": {
+        "1": "It was rated ten out of ten on the C V S S scale, the maximum."
+      }
+    },
+    {
+      "lines": [
+        "Alibaba Cloud's security team had reported it privately in late November.",
+        "Within hours of it going public, attackers were scanning the whole internet for it."
+      ]
+    },
+    {
+      "lines": [
+        "The root cause in one line: untrusted input reached something that interprets it.",
+        "Shells, templates, URL fetchers and loggers can all make the same mistake."
+      ],
+      "say": {
+        "1": "Shells, templates, U R L fetchers and loggers can all make the same mistake."
+      }
+    },
+    {
+      "lines": [
+        "That is exactly what this module teaches.",
+        "You will turn web bugs into commands on the server, then climb to root."
+      ]
+    },
+    {
+      "lines": [
+        "You start with OS command injection, where user input lands inside a shell command.",
+        "Then blind injection, when you see no output, and tricks that slip past filters."
+      ],
+      "say": {
+        "0": "You start with O S command injection, where user input lands inside a shell command."
+      }
+    },
+    {
+      "lines": [
+        "Next, leaked secrets.",
+        "Exposed .env files, .git folders and debug endpoints hand over keys without any exploit at all."
+      ],
+      "say": {
+        "1": "Exposed dot env files, dot git folders and debug endpoints hand over keys without any exploit at all."
+      }
+    },
+    {
+      "lines": [
+        "Then server-side request forgery.",
+        "You make the server fetch URLs for you, and reach internal services it never meant to expose."
+      ],
+      "say": {
+        "1": "You make the server fetch U R Ls for you, and reach internal services it never meant to expose."
+      }
+    },
+    {
+      "lines": [
+        "Then server-side template injection.",
+        "A template engine that renders user input will evaluate your code, just like Log4j did."
+      ],
+      "say": {
+        "1": "A template engine that renders user input will evaluate your code, just like log-four-J did."
+      }
+    },
+    {
+      "lines": [
+        "Finally, post-exploitation.",
+        "You land as the web server's user, www-data, and escalate all the way to root."
+      ],
+      "say": {
+        "1": "You land as the web server's user, W W W data, and escalate all the way to root."
+      }
+    },
+    {
+      "lines": [
+        "Each lesson ends with a browser challenge, and the last one drops you into a terminal.",
+        "Find the flag, submit it, and earn your points."
+      ]
+    },
+    {
+      "lines": [
+        "As a backend engineer, you already log input, render templates and fetch URLs.",
+        "Now let's see what an attacker does with them. Open lesson one."
+      ],
+      "say": {
+        "0": "As a backend engineer, you already log input, render templates and fetch U R Ls."
+      }
+    }
+  ]
+}

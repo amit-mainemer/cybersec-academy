@@ -1,0 +1,128 @@
+{
+  "module": "m08-linux-privesc",
+  "title": "Module 8 kickoff \u2014 Linux Privilege Escalation",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scenes": [
+    {
+      "lines": [
+        "Welcome to Module Eight: Linux Privilege Escalation.",
+        "You have a shell as a nobody, and this module will teach you how to become root."
+      ]
+    },
+    {
+      "lines": [
+        "January, twenty twenty-two.",
+        "The Qualys research team discloses a bug in a small program called pkexec."
+      ],
+      "say": {
+        "1": "The Qualys research team discloses a bug in a small program called P K exec."
+      }
+    },
+    {
+      "lines": [
+        "Pkexec is part of polkit, and it ships on every major Linux distribution.",
+        "It is installed SUID root by default, so it always runs as root."
+      ],
+      "say": {
+        "0": "P K exec is part of polkit, and it ships on every major Linux distribution.",
+        "1": "It is installed S-U-I-D root by default, so it always runs as root."
+      }
+    },
+    {
+      "lines": [
+        "The bug was a memory-corruption flaw in how it handled input.",
+        "A program running as root trusted data that an ordinary user controlled."
+      ]
+    },
+    {
+      "lines": [
+        "The result was simple and brutal.",
+        "Any local user could become root on default installs of Ubuntu, Debian, Fedora and CentOS."
+      ]
+    },
+    {
+      "lines": [
+        "And this was not a new bug.",
+        "It had been there since pkexec's first version in May two thousand nine, for over twelve years."
+      ],
+      "say": {
+        "1": "It had been there since P K exec's first version in May two thousand nine, for over twelve years."
+      }
+    },
+    {
+      "lines": [
+        "Distributions shipped patches at disclosure, and the bug got a name: PwnKit.",
+        "Its root cause fits in one line: one SUID program trusted its input."
+      ],
+      "say": {
+        "0": "Distributions shipped patches at disclosure, and the bug got a name: pwn kit.",
+        "1": "Its root cause fits in one line: one S-U-I-D program trusted its input."
+      }
+    },
+    {
+      "lines": [
+        "Here is the lesson.",
+        "Local low access is one bug from root, so a foothold is never just a low-privilege user."
+      ]
+    },
+    {
+      "lines": [
+        "That climb from user to root is exactly what this module teaches.",
+        "Most escalations are not zero-days, but misconfigurations in plain sight."
+      ]
+    },
+    {
+      "lines": [
+        "You will start with local enumeration, the habit that finds every path.",
+        "Your first challenge will be to find three escalation paths on one box."
+      ]
+    },
+    {
+      "lines": [
+        "Next, you will study SUID binaries and sudo rules.",
+        "You will escalate through a binary that sudo allows, the way GTFOBins documents."
+      ],
+      "say": {
+        "0": "Next, you will study S-U-I-D binaries and sudo rules.",
+        "1": "You will escalate through a binary that sudo allows, the way G T F O bins documents."
+      }
+    },
+    {
+      "lines": [
+        "Then you will learn Linux capabilities, root's powers split into pieces.",
+        "One file capability will be enough to read a file only root should see."
+      ]
+    },
+    {
+      "lines": [
+        "You will hunt cron jobs, writable scripts and a writable PATH.",
+        "When root runs a script you can edit, root runs your code."
+      ]
+    },
+    {
+      "lines": [
+        "Finally, you will look at NFS shares, the docker group and container escapes.",
+        "Membership in the docker group will take you straight to root on the host."
+      ],
+      "say": {
+        "0": "Finally, you will look at N F S shares, the docker group and container escapes."
+      }
+    },
+    {
+      "lines": [
+        "The labs for this module are being built right now.",
+        "Each lesson will end with a challenge on a simulated box: climb to root and capture the flag."
+      ]
+    },
+    {
+      "lines": [
+        "PwnKit sat on servers for twelve years because one program trusted its input.",
+        "Now learn to find the next one first. Open lesson one."
+      ],
+      "say": {
+        "0": "Pwn kit sat on servers for twelve years because one program trusted its input."
+      }
+    }
+  ]
+}
