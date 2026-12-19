@@ -1,0 +1,23 @@
+{
+  "name": "cybersec-academy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A hands-on security roadmap for backend and full-stack engineers, with in-browser labs.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "marked": "^18.4.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}

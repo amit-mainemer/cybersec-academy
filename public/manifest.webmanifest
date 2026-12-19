@@ -1,0 +1,9 @@
+{
+  "name": "Security Academy for Engineers",
+  "short_name": "SecAcademy",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0c1016",
+  "theme_color": "#0c1016",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

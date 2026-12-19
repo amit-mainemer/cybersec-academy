@@ -1,0 +1,16 @@
+# Deliberately vulnerable practice boxes. Ports are bound to 127.0.0.1 so
+# nothing on your network can reach them. Never expose these to the internet.
+services:
+  web-rce:
+    build: ./web-rce
+    ports:
+      - "127.0.0.1:8081:8080"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  privesc:
+    build: ./privesc
+    ports:
+      - "127.0.0.1:2222:22"
