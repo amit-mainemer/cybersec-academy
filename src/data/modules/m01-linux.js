@@ -32,25 +32,25 @@ As a backend engineer you ask *"how should this work?"* An attacker asks *"what 
 
 ## The attack lifecycle
 
-Almost every engagement (a pentest, a CTF box, a real intrusion) moves through the same stages:
+Almost every engagement (a [[pentest|pentest]], a [[ctf|CTF]] box, a real intrusion) moves through the same stages:
 
 | Stage | Question it answers | Examples |
 |---|---|---|
-| **Recon** | What exists? | Port scans, subdomains, reading JS bundles |
-| **Enumeration** | What exactly is running, in which version? | Service banners, directory brute-force, \`sudo -l\` |
-| **Initial access** | How do I get *any* foothold? | SQL injection, leaked credentials, command injection |
-| **Privilege escalation** | How do I go from a low user to root/admin? | SUID binaries, sudo misconfig, kernel bugs |
-| **Post-exploitation** | What can I reach from here? | Credential reuse, pivoting to internal hosts |
+| **[[recon\\|Recon]]** | What exists? | Port scans, [[subdomain\\|subdomains]], reading [[js-bundle\\|JS bundles]] |
+| **[[enumeration\\|Enumeration]]** | What exactly is running, in which version? | Service [[banner\\|banners]], [[content-discovery\\|directory brute-force]], \`sudo -l\` |
+| **Initial access** | How do I get *any* [[foothold\\|foothold]]? | [[sqli\\|SQL injection]], leaked credentials, [[command-injection\\|command injection]] |
+| **[[privesc\\|Privilege escalation]]** | How do I go from a low user to [[root\\|root]]/admin? | [[suid\\|SUID]] binaries, sudo misconfig, kernel bugs |
+| **[[post-exploitation\\|Post-exploitation]]** | What can I reach from here? | [[credential-reuse\\|Credential reuse]], [[pivoting\\|pivoting]] to internal hosts |
 
 Most time goes into **recon and enumeration**. The exploit itself is often one line once you've found the right place.
 
 ## Common terms
 
-- **RCE (Remote Code Execution)**: making a server run commands you choose. The most severe class of web bug.
+- **[[rce|RCE]] (Remote Code Execution)**: making a server run commands you choose. The most severe class of web bug.
 - **PE / privesc (Privilege Escalation)**: going from a user you control to one with more rights (usually root).
-- **Primitive**: a capability a bug gives you, e.g. "arbitrary file read" or "write 8 bytes anywhere". Exploits chain primitives together.
-- **CVE**: a public ID for a known vulnerability, e.g. CVE-2021-44228 (Log4Shell).
-- **0-day / N-day**: a bug unknown to the vendor (no patch yet) vs. one already disclosed (patch exists, but not everyone has applied it).
+- **[[primitive|Primitive]]**: a capability a bug gives you, e.g. "arbitrary file read" or "write 8 bytes anywhere". Exploits chain primitives together.
+- **[[cve|CVE]]**: a public ID for a known vulnerability, e.g. CVE-2021-44228 ([[log4shell|Log4Shell]]).
+- **[[zero-day|0-day]] / [[n-day|N-day]]**: a bug unknown to the vendor (no patch yet) vs. one already disclosed (patch exists, but not everyone has applied it).
 
 ## Flags
 
@@ -58,9 +58,9 @@ Each challenge hides a **flag**: a string like \`FLAG{some_text}\`. Finding it p
 
 ## The legal line
 
-> Only test systems you own or have **written permission** to test. Scanning, logging in to, or exploiting someone else's system without authorization is a crime in most countries, even "just to look".
+> Only test systems you own or have **written permission** to test. Scanning, logging in to, or exploiting someone else's system without [[authorization|authorization]] is a crime in most countries, even "just to look".
 
-Legal places to practise beyond this site: your own VMs, the Docker labs in this repo, and platforms built for it (Hack The Box, TryHackMe, PortSwigger Web Security Academy, OverTheWire), plus bug bounty programs *within their published scope*.
+Legal places to practise beyond this site: your own VMs, the [[docker|Docker]] labs in this repo, and platforms built for it (Hack The Box, TryHackMe, PortSwigger Web Security Academy, OverTheWire), plus [[bug-bounty|bug bounty]] programs *within their published scope*.
 `,
       challenge: {
         type: 'quiz',
@@ -107,9 +107,9 @@ Linux puts everything in one tree starting at \`/\`. The directories worth knowi
 
 | Path | What lives there | Why you care |
 |---|---|---|
-| \`/home/<user>\` | Each user's files | Notes, SSH keys, shell history, config files with passwords |
-| \`/root\` | root's home | Usually the final flag; not readable by normal users |
-| \`/etc\` | System config | Users (\`/etc/passwd\`), sudo rules, service configs |
+| \`/home/<user>\` | Each user's files | Notes, [[ssh-key\\|SSH keys]], [[shell-history\\|shell history]], config files with passwords |
+| \`/root\` | [[root\\|root]]'s home | Usually the final flag; not readable by normal users |
+| \`/etc\` | System config | Users ([[etc-passwd\\|\`/etc/passwd\`]]), [[sudo\\|sudo]] rules, service configs |
 | \`/var/www\`, \`/opt\`, \`/srv\` | Web apps and third-party software | Database credentials in config files |
 | \`/var/log\` | Logs | Usernames, sometimes passwords typed in the wrong field |
 | \`/tmp\` | Scratch space anyone can write | Where you drop your own tools |
@@ -128,7 +128,7 @@ cat file.txt        # print a file
 
 ## Hidden files
 
-A file whose name starts with a dot (\`.bash_history\`, \`.ssh\`, \`.env\`) is hidden from plain \`ls\`. It is not secret or protected in any way; it's just not shown. **Always use \`ls -la\`.**
+A file whose name starts with a dot (\`.bash_history\`, \`.ssh\`, [[dotenv|\`.env\`]]) is hidden from plain \`ls\`. It is not secret or protected in any way; it's just not shown. **Always use \`ls -la\`.**
 
 The \`-l\` flag shows the long format. Read it left to right:
 
@@ -143,7 +143,7 @@ The \`-l\` flag shows the long format. Read it left to right:
 └ type: - file, d directory
 \`\`\`
 
-The next lesson is all about those permission letters.
+The next lesson is all about those [[permission-bits|permission letters]].
 
 > **Tip:** Press **Tab** to complete file names and **↑** to bring back your last command. Type \`help\` in any lab to see what the simulator supports.
 `,
@@ -208,9 +208,9 @@ Each file has three sets of \`rwx\`: **owner**, **group**, **others**.
 | \`w\` | change contents | create/delete files inside |
 | \`x\` | run it as a program | enter it (\`cd\`) and reach files inside |
 
-The kernel checks them in order: if you're the **owner**, only the owner bits count. Otherwise, if you're in the **group**, only the group bits count. Otherwise, the **others** bits.
+The [[kernel|kernel]] checks them in order: if you're the **owner**, only the owner bits count. Otherwise, if you're in the **group**, only the group bits count. Otherwise, the **others** bits.
 
-Permissions are often written as octal numbers: r=4, w=2, x=1, added per set.
+Permissions are often written as [[octal-permissions|octal]] numbers: r=4, w=2, x=1, added per set.
 
 | Octal | Letters | Meaning |
 |---|---|---|
@@ -225,8 +225,8 @@ Permissions are often written as octal numbers: r=4, w=2, x=1, added per set.
 The classic mistakes:
 
 - A **backup** of a sensitive file (\`shadow.bak\`, \`db.sql.bak\`, \`config.php.old\`) created with default \`644\` permissions, readable by everyone, even though the original was locked down.
-- A **group** with broad read access that more people are in than intended (\`adm\` can read logs, \`docker\` is effectively root; more in a later module).
-- A **world-writable script** that a privileged user runs.
+- A **group** with broad read access that more people are in than intended (\`adm\` can read logs, \`docker\` is effectively [[root|root]]; more in a later module).
+- A **[[world-writable|world-writable]] script** that a privileged user runs.
 
 Look for them with \`ls -la\` in interesting directories like \`/opt\`, \`/var/backups\` and \`/etc\`.
 `,
@@ -309,11 +309,11 @@ grep -r "Failed" /var/log | wc -l    # count failed logins
 
 ## What to grep for
 
-Credentials leak into predictable places. Search for: \`password\`, \`passwd\`, \`pwd\`, \`secret\`, \`token\`, \`api_key\`, \`DB_\`, \`BEGIN RSA PRIVATE KEY\`. Look in web roots, \`.env\` files, logs, shell histories and backups.
+Credentials leak into predictable places. Search for: \`password\`, \`passwd\`, \`pwd\`, \`secret\`, \`token\`, \`api_key\`, \`DB_\`, \`BEGIN RSA PRIVATE KEY\`. Look in [[web-root|web roots]], [[dotenv|\`.env\`]] files, logs, [[shell-history|shell histories]] and backups.
 
 ## Credential reuse
 
-Once you find a password, **try it everywhere**: other users (\`su\`), SSH, databases, the web admin panel. People reuse passwords, and so do service accounts.
+Once you find a password, **try it everywhere**: other users (\`su\`), [[ssh|SSH]], databases, the web admin panel. People reuse passwords, and so do [[service-account|service accounts]].
 
 \`\`\`
 su alice            # become alice (asks for alice's password)
@@ -371,7 +371,7 @@ ps aux        # every process, with owner and full command line
 ss -tlnp      # ports this machine listens on
 \`\`\`
 
-Developers pass secrets as **command-line arguments** all the time: \`mysql -u root -pS3cret\`, \`--api-key=...\`. Every user on the machine can see every process's command line with \`ps aux\`. That is a leak.
+Developers pass secrets as **[[argv|command-line arguments]]** all the time: \`mysql -u root -pS3cret\`, \`--api-key=...\`. Every user on the machine can see every process's command line with \`ps aux\`. That is a leak.
 
 Services listening only on \`127.0.0.1\` don't show up in an external port scan, but \`ss\` shows them from inside. That's often an admin panel or database nobody hardened "because it's internal".
 
@@ -382,11 +382,11 @@ env           # your environment
 echo $PATH    # one variable
 \`\`\`
 
-The twelve-factor pattern puts config, including secrets, in environment variables. Look for \`DATABASE_URL\`, \`AWS_SECRET_ACCESS_KEY\`, \`*_TOKEN\`.
+The [[twelve-factor|twelve-factor]] pattern puts config, including secrets, in [[environment-variable|environment variables]]. Look for \`DATABASE_URL\`, \`AWS_SECRET_ACCESS_KEY\`, \`*_TOKEN\`.
 
 ## Shell history
 
-Bash saves commands to \`~/.bash_history\`. People type passwords into commands, or paste them into the wrong prompt:
+Bash saves commands to [[shell-history|\`~/.bash_history\`]]. People type passwords into commands, or paste them into the wrong prompt:
 
 \`\`\`
 cat ~/.bash_history
@@ -395,8 +395,8 @@ cat /home/*/.bash_history 2>/dev/null
 
 ## Defense note (for your own servers)
 
-- Pass secrets via files with \`600\` permissions or a secret manager, not argv.
-- \`hidepid=2\` on \`/proc\` hides other users' processes.
+- Pass secrets via files with \`600\` permissions or a [[secret-manager|secret manager]], not argv.
+- \`hidepid=2\` on [[proc|\`/proc\`]] hides other users' processes.
 - Set \`HISTCONTROL=ignorespace\` and prefix sensitive commands with a space. Better yet, never type secrets into a shell.
 `,
       challenge: {
@@ -449,7 +449,7 @@ cat ~/flag.txt
       body: `
 ## sudo: running a command as root, on purpose
 
-\`sudo\` lets an admin say "user X may run command Y as root". The rules live in \`/etc/sudoers\`. As a user, you can ask what *you* are allowed to do:
+\`sudo\` lets an admin say "user X may run command Y as [[root|root]]". The rules live in [[sudoers|\`/etc/sudoers\`]]. As a user, you can ask what *you* are allowed to do:
 
 \`\`\`
 sudo -l
@@ -462,17 +462,17 @@ User bob may run the following commands on host:
     (root) NOPASSWD: /usr/bin/find
 \`\`\`
 
-The admin meant "bob can search the whole disk". But \`find\` has an \`-exec\` option that runs **any command**, and under sudo it runs as root:
+The admin meant "bob can search the whole disk". But \`find\` has an \`-exec\` option that runs **any command**, and under [[sudo|sudo]] it runs as root:
 
 \`\`\`
 sudo find . -exec /bin/sh \\; -quit
 \`\`\`
 
-That's a root shell. Many ordinary programs can spawn a shell, read files or write files: \`find\`, \`vim\`, \`less\`, \`awk\`, \`tar\`, \`git\`, \`env\`, \`python\`… The project **GTFOBins** (gtfobins.github.io) catalogues exactly how for each one. Whitelisting a program in sudo is only safe if that program can't do anything else.
+That's a root shell. Many ordinary programs can spawn a shell, read files or write files: \`find\`, \`vim\`, \`less\`, \`awk\`, \`tar\`, \`git\`, \`env\`, \`python\`… The project **[[gtfobins|GTFOBins]]** (gtfobins.github.io) catalogues exactly how for each one. Whitelisting a program in sudo is only safe if that program can't do anything else.
 
 ## SUID: a program that always runs as its owner
 
-A file with the **SUID** bit runs with the *owner's* privileges no matter who starts it. You see it as an \`s\` in the owner's execute slot:
+A file with the **[[suid|SUID]]** bit runs with the *owner's* privileges no matter who starts it. You see it as an \`s\` in the owner's execute slot:
 
 \`\`\`
 -rwsr-xr-x 1 root root  54256 /usr/bin/passwd
@@ -491,13 +491,13 @@ Most results are normal (\`passwd\`, \`su\`, \`mount\`). You're looking for the 
 
 ## The \`-p\` detail
 
-When bash or sh starts as a SUID program, it deliberately **drops** the borrowed privileges unless you pass \`-p\` (preserve). That's why GTFOBins recipes for SUID say \`/bin/sh -p\`. Run \`id\` afterwards: \`euid=0(root)\` means you have root's power, even though your real uid is still yours.
+When bash or sh starts as a SUID program, it deliberately **drops** the borrowed privileges unless you pass \`-p\` (preserve). That's why GTFOBins recipes for SUID say \`/bin/sh -p\`. Run \`id\` afterwards: \`euid=0(root)\` means you have root's power, even though your [[uid|real uid]] is still yours.
 
 ## Defense
 
 - Grant sudo for specific *scripts with fixed arguments*, never for general-purpose tools.
 - Audit SUID files regularly; remove the bit from anything that doesn't need it (\`chmod u-s\`).
-- Use capabilities or a small dedicated helper instead of a SUID root binary.
+- Use [[linux-capabilities|capabilities]] or a small dedicated helper instead of a SUID root binary.
 `,
       challenge: {
         type: 'terminal',

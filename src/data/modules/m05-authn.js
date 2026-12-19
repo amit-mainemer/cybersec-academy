@@ -549,9 +549,9 @@ export const m05 = {
   level: 'Intermediate',
   title: 'Authentication, Sessions and Access Control',
   summary: 'How logins, tokens and permission checks are built, and the specific ways each one fails: forged tokens, guessable resets, cracked JWT secrets, IDOR, OAuth redirects and skippable 2FA.',
-  intro: `Authentication asks *who are you?*; authorization asks *what are you allowed to do?* Almost every serious web breach is a failure of one or the other. This module takes the mechanisms you ship every day (session cookies, JWTs, password resets, OAuth logins, 2FA, per-object permission checks) and shows exactly where each one breaks.
+  intro: `[[authentication|Authentication]] asks *who are you?*; [[authorization|authorization]] asks *what are you allowed to do?* Almost every serious web breach is a failure of one or the other. This module takes the mechanisms you ship every day ([[session|session]] [[cookie|cookies]], JWTs, password resets, OAuth logins, 2FA, per-object permission checks) and shows exactly where each one breaks.
 
-Two labs are **terminal** labs on an attacker workstation: you'll decode and forge JSON Web Tokens with \`curl\` and \`base64\`, and crack a weak signing secret with a small \`jwt\` tool. The tokens are **real**, signed with genuine HMAC-SHA256, so the attacks are the real ones, not a simulation. The other four are simulated sites in the in-page browser.`,
+Two labs are **terminal** labs on an attacker workstation: you'll decode and forge [[jwt|JSON Web Tokens]] with [[curl|\`curl\`]] and \`base64\`, and crack a weak [[signing-secret|signing secret]] with a small \`jwt\` tool. The tokens are **real**, signed with genuine [[hmac|HMAC]]-SHA256, so the attacks are the real ones, not a simulation. The other four are simulated sites in the in-page browser.`,
   lessons: [
     /* ------------------------------------------------------------------ 1 */
     {
@@ -562,28 +562,28 @@ Two labs are **terminal** labs on an attacker workstation: you'll decode and for
       body: `
 ## The problem every web app has to solve
 
-HTTP is stateless: each request arrives with no memory of the last. After a user logs in, every later request has to re-prove *who* it is. There are two dominant designs, and they put the "source of truth" in different places.
+[[http|HTTP]] is [[stateless|stateless]]: each request arrives with no memory of the last. After a user logs in, every later request has to re-prove *who* it is. There are two dominant designs, and they put the "source of truth" in different places.
 
 ## Server-side sessions
 
-The server generates a long random **session ID**, stores the real data (user id, roles, CSRF token) in its own memory or database, and sends only the ID to the browser in a cookie:
+The server generates a long random **[[session-id|session ID]]**, stores the real data (user id, roles, [[csrf-token|CSRF token]]) in its own memory or database, and sends only the ID to the browser in a [[cookie|cookie]]:
 
 \`\`\`http
 Set-Cookie: sid=9fQ2...; HttpOnly; Secure; SameSite=Lax
 \`\`\`
 
-The cookie is just an opaque pointer. The client can't read or change the session contents, because they never leave the server. To revoke a session you delete it server-side. The cost is that the server must store and look up session state.
+The cookie is just an opaque pointer. The client can't read or change the [[session|session]] contents, because they never leave the server. To revoke a session you delete it server-side. The cost is that the server must store and look up session state.
 
 ## Stateless tokens (JWT)
 
-A **JSON Web Token** flips this around: the server puts the claims *in the token itself*, signs it, and keeps nothing. A JWT is three base64url parts joined by dots:
+A **[[jwt|JSON Web Token]]** flips this around: the server puts the [[claims|claims]] *in the token itself*, signs it, and keeps nothing. A JWT is three [[base64|base64url]] parts joined by dots:
 
 \`\`\`
 eyJhbGciOiJIUzI1NiJ9 . eyJ1c2VyIjoiYWxpY2UiLCJyb2xlIjoidXNlciJ9 . 3nF...sig
     header (alg/typ)         payload (the claims)                   signature
 \`\`\`
 
-Base64url is **encoding, not encryption**. Anyone can decode the header and payload and read every claim. Try it: \`echo <payload> | base64 -d\`. What stops a user from *changing* \`role\` to \`admin\` is only the **signature**, which is computed over \`header.payload\` with a secret (HMAC) or a private key (RSA/ECDSA). Change one byte of the payload and the signature no longer matches, *if the server checks it.*
+Base64url is **encoding, not encryption**. Anyone can decode the header and [[payload|payload]] and read every claim. Try it: \`echo <payload> | base64 -d\`. What stops a user from *changing* \`role\` to \`admin\` is only the **signature**, which is computed over \`header.payload\` with a secret ([[hmac|HMAC]]) or a [[asymmetric|private key]] (RSA/ECDSA). Change one byte of the payload and the signature no longer matches, *if the server checks it.*
 
 | | Server session | JWT |
 |---|---|---|
@@ -595,7 +595,7 @@ Base64url is **encoding, not encryption**. Anyone can decode the header and payl
 
 ## The failure this lesson attacks: trusting the header
 
-A JWT's header names the algorithm: \`{"alg":"HS256"}\`. Early libraries made a catastrophic choice: they let the **token** tell the server how to verify it. So a token with \`{"alg":"none"}\` and an empty signature means "no signature to check", and a naive verifier says "great, nothing to verify, valid!". An attacker just:
+A JWT's header names the algorithm: \`{"alg":"HS256"}\`. Early libraries made a catastrophic choice: they let the **token** tell the server how to verify it. So a token with [[alg-none|\`{"alg":"none"}\`]] and an empty signature means "no signature to check", and a naive verifier says "great, nothing to verify, valid!". An attacker just:
 
 1. decodes the payload,
 2. edits \`role\` to \`admin\`,
@@ -619,8 +619,8 @@ curl http://id.acme.lab/dashboard -b "session=<header>.<payload>."
 
 - **Pin the algorithm server-side.** Never read \`alg\` from the token to decide how to verify. Call \`jwt.verify(token, key, { algorithms: ['HS256'] })\` and reject everything else, \`none\` included.
 - **Prefer opaque server sessions** for browser apps unless you specifically need stateless tokens (multiple services, no shared session store). They're easy to revoke and leak nothing.
-- **Keep secrets out of a JWT.** The payload is readable; never put passwords or PII in it.
-- **Short lifetimes + refresh tokens**, and a server-side deny-list for logout, because you can't un-issue a JWT.
+- **Keep secrets out of a JWT.** The payload is readable; never put passwords or [[pii|PII]] in it.
+- **Short lifetimes + [[refresh-token|refresh tokens]]**, and a server-side deny-list for logout, because you can't un-issue a JWT.
 `,
       challenge: {
         type: 'terminal',
@@ -682,15 +682,15 @@ The server read \`alg\` from the token and, seeing \`none\`, skipped verificatio
       body: `
 ## "Authentication failures" is broader than a login form
 
-OWASP's A07 covers every way an attacker becomes a user they shouldn't be. The login box is only part of it; the **account-recovery** flow is often the weaker door, because it's built once and rarely attacked in testing.
+[[owasp-top-10|OWASP's]] A07 covers every way an attacker becomes a user they shouldn't be. The login box is only part of it; the **account-recovery** flow is often the weaker door, because it's built once and rarely attacked in testing.
 
 ## Attacks on the front door
 
-- **Credential stuffing.** Billions of \`email:password\` pairs leaked from other sites are for sale. People reuse passwords, so attackers replay them against your login at scale. Your database was never breached; theirs was.
-- **Password spraying.** One common password (\`Winter2024!\`) tried against *many* accounts, slowly, to stay under lockout thresholds.
-- **Username enumeration.** If "unknown email" and "wrong password" look different (different text, status code, or **response time**), an attacker can first harvest valid accounts, then target them.
+- **[[credential-stuffing|Credential stuffing]].** Billions of \`email:password\` pairs leaked from other sites are for sale. People reuse passwords, so attackers replay them against your login at scale. Your database was never breached; theirs was.
+- **[[password-spraying|Password spraying]].** One common password (\`Winter2024!\`) tried against *many* accounts, slowly, to stay under [[lockout|lockout]] thresholds.
+- **[[user-enumeration|Username enumeration]].** If "unknown email" and "wrong password" look different (different text, status code, or **response time**), an attacker can first harvest valid accounts, then target them.
 
-Defenses: rate-limit and add exponential backoff per account *and* per IP, check passwords against the Have I Been Pwned breach list, offer (and for admins, require) MFA, and keep every "did it work?" signal identical, timing included.
+Defenses: [[rate-limiting|rate-limit]] and add [[backoff|exponential backoff]] per account *and* per IP, check passwords against the [[hibp|Have I Been Pwned]] breach list, offer (and for admins, require) [[mfa|MFA]], and keep every "did it work?" signal identical, timing included.
 
 ## The weak door: password reset
 
@@ -700,11 +700,11 @@ A reset flow emails a one-time link, \`/reset?token=…\`. Whoever holds a valid
 |---|---|
 | Sequential or counter-based token | Request one for yourself, see \`…token=4816\`, guess \`4817\` is the next victim's |
 | Token = \`md5(email)\` or \`base64(email+date)\` | Derived from public data; compute it yourself |
-| Token from \`Math.random()\` / \`rand()\` | Not cryptographically random; often predictable from a few samples (lesson 7) |
-| Token never expires / is reusable | A leaked link (proxy logs, Referer header) works forever |
-| Reset doesn't invalidate old sessions | You reset it, but the attacker's existing session stays alive |
+| Token from \`Math.random()\` / \`rand()\` | Not [[csprng\\|cryptographically random]]; often predictable from a few samples (lesson 7) |
+| Token never expires / is reusable | A leaked link (proxy logs, [[referer\\|Referer header]]) works forever |
+| Reset doesn't invalidate old [[session\\|sessions]] | You reset it, but the attacker's existing session stays alive |
 
-A token must come from a CSPRNG (\`crypto.randomBytes(32)\`, \`secrets.token_urlsafe(32)\`), be stored **hashed**, expire in minutes, be single-use, and be tied to the one account.
+A token must come from a CSPRNG (\`crypto.randomBytes(32)\`, \`secrets.token_urlsafe(32)\`), be stored **[[hash|hashed]]**, expire in minutes, be single-use, and be tied to the one account.
 
 \`\`\`js
 // VULNERABLE: a shared counter
@@ -732,7 +732,7 @@ app.post('/forgot', async (req, res) => {
 
 ## The reset itself
 
-On reset: look up by **hashed** token, check it hasn't expired or been used, set the new password (hashed with argon2/bcrypt), mark the token used, and **invalidate all existing sessions** for that user. Re-authentication for sensitive changes (lesson 1 of module 3's CSRF fix) belongs here too.
+On reset: look up by **hashed** token, check it hasn't expired or been used, set the new password (hashed with [[password-hashing|argon2]]/bcrypt), mark the token used, and **invalidate all existing sessions** for that user. Re-authentication for sensitive changes (lesson 1 of module 3's [[csrf|CSRF]] fix) belongs here too.
 `,
       challenge: {
         type: 'browser',
@@ -781,27 +781,27 @@ The token was a predictable counter. **Fix:** generate it from a CSPRNG, store i
 
 Lesson 1 beat a server that didn't really verify. This one *does* verify, correctly, with \`algorithms: ['HS256']\`. The weakness is the **secret**.
 
-HS256 signs with HMAC-SHA256 over a shared secret. Its entire security rests on that secret being long and random. But developers set it to \`secret\`, \`changeme\`, the app's name, or a value copy-pasted from a tutorial. And here's the problem unique to stateless tokens: **a valid token hands the attacker everything needed to test secret guesses offline.** They have \`header.payload\` and the signature, so for each candidate word they compute \`HMAC(word, header.payload)\` and compare. No network, no rate limit: millions of guesses a second on a laptop, billions on a GPU.
+[[hs256|HS256]] signs with [[hmac|HMAC]]-SHA256 over a shared secret. Its entire security rests on that secret being long and random. But developers set it to \`secret\`, \`changeme\`, the app's name, or a value copy-pasted from a tutorial. And here's the problem unique to [[stateless|stateless]] tokens: **a valid token hands the attacker everything needed to test secret guesses [[offline-cracking|offline]].** They have \`header.payload\` and the signature, so for each candidate word they compute \`HMAC(word, header.payload)\` and compare. No network, no rate limit: millions of guesses a second on a laptop, billions on a GPU.
 
 \`\`\`
 have:  base64url(header) . base64url(payload) . signature
 guess: for w in wordlist:  HMAC_SHA256(w, "header.payload")  == signature ?
 \`\`\`
 
-Real tools: **\`hashcat -m 16500\`** or **john** with \`rockyou.txt\`, and **\`jwt_tool\`** for the whole workflow. Once the secret falls, the attacker **re-signs** any payload they like (\`role: admin\`, a different \`sub\`, a far-off \`exp\`) and it verifies cleanly, because now they hold the real key.
+Real tools: **[[hashcat|\`hashcat -m 16500\`]]** or **[[john|john]]** with [[rockyou|\`rockyou.txt\`]], and **\`jwt_tool\`** for the whole workflow. Once the secret falls, the attacker **re-signs** any [[payload|payload]] they like (\`role: admin\`, a different \`sub\`, a far-off \`exp\`) and it verifies cleanly, because now they hold the real key.
 
 ## Other JWT attacks worth knowing
 
-- **\`alg:none\`**: lesson 1. Verifier trusts the header.
-- **Key confusion (RS256 → HS256).** If a server verifies RS256 (asymmetric) but can be tricked into HS256, an attacker signs with HMAC using the server's *public* key as the secret. The public key isn't secret, so the forgery verifies. Cause: using one "verify" call that picks the algorithm from the token.
-- **\`kid\` injection.** The \`kid\` (key id) header picks which key to use. If it's used to read a file or run a query unsanitised, it becomes path traversal or SQL injection, and can even point the verifier at an attacker-known key.
-- **\`jku\`/\`x5u\` abuse.** Headers that tell the server to fetch the verification key from a URL. Point it at attacker-controlled hosting and the server fetches *your* key.
+- **[[alg-none|\`alg:none\`]]**: lesson 1. Verifier trusts the header.
+- **[[key-confusion|Key confusion]] ([[rs256|RS256]] → HS256).** If a server verifies RS256 ([[asymmetric|asymmetric]]) but can be tricked into HS256, an attacker signs with HMAC using the server's *public* key as the secret. The public key isn't secret, so the forgery verifies. Cause: using one "verify" call that picks the algorithm from the token.
+- **[[jwt-kid|\`kid\`]] injection.** The \`kid\` (key id) header picks which key to use. If it's used to read a file or run a query unsanitised, it becomes [[path-traversal|path traversal]] or [[sqli|SQL injection]], and can even point the verifier at an attacker-known key.
+- **[[jku|\`jku\`]]/\`x5u\` abuse.** Headers that tell the server to fetch the verification key from a URL. Point it at attacker-controlled hosting and the server fetches *your* key.
 
 ## The fixes
 
-- **A long, random secret**: 32+ bytes from a CSPRNG, stored as an env var or in a secret manager, never in the repo. This alone kills the cracking attack.
+- **A long, random secret**: 32+ bytes from a [[csprng|CSPRNG]], stored as an [[environment-variable|env var]] or in a [[secret-manager|secret manager]], never in the repo. This alone kills the cracking attack.
 - **Pin algorithms**, as in lesson 1, and keep signing and verifying keys separate for asymmetric algs.
-- **Allowlist \`kid\`, \`jku\`, \`x5u\`** or ignore them; never fetch keys from a URL in the token.
+- **[[allowlist|Allowlist]] \`kid\`, \`jku\`, \`x5u\`** or ignore them; never fetch keys from a URL in the token.
 - Prefer a vetted library and keep it current. Many of these were library bugs before they were config bugs.
 `,
       challenge: {
@@ -873,7 +873,7 @@ The server verified the signature correctly, but the secret was a dictionary wor
       body: `
 ## Authentication is not authorization
 
-A logged-in request proves *who* you are. It says nothing about *what* you may touch. **Broken Object-Level Authorization (BOLA)** (the field name IDOR, Insecure Direct Object Reference, is the same bug) is when an endpoint takes an object id from the request and returns or changes that object **without checking you own it**. It is OWASP API Security's #1, and it's everywhere because the missing check is invisible: the happy path works perfectly.
+A logged-in request proves *who* you are. It says nothing about *what* you may touch. **[[bola|Broken Object-Level Authorization]] (BOLA)** (the field name [[idor|IDOR]], Insecure Direct Object Reference, is the same bug) is when an endpoint takes an object id from the request and returns or changes that object **without checking you own it**. It is [[owasp-top-10|OWASP API Security]]'s #1, and it's everywhere because the missing check is invisible: the happy path works perfectly.
 
 \`\`\`js
 // VULNERABLE: authenticated, but not authorized
@@ -887,10 +887,10 @@ app.get('/api/invoices/:id', requireLogin, async (req, res) => {
 
 ## Finding it
 
-- **Change the id.** Sequential integers (\`/users/1042\`) are the obvious case: decrement and walk. UUIDs are *not* a fix: if the object leaks its id anywhere (a list endpoint, an email, a shared link), an attacker still has it; authorization is still required.
-- **Look in every channel.** The id can be in the path, a query param, a JSON field, a hidden form input, a cookie, or a batch request. Tools like Burp's **Autorize** replay your requests as another user and flag any that still succeed.
+- **Change the id.** Sequential integers (\`/users/1042\`) are the obvious case: decrement and walk. [[uuid|UUIDs]] are *not* a fix: if the object leaks its id anywhere (a list endpoint, an email, a shared link), an attacker still has it; [[authorization|authorization]] is still required.
+- **Look in every channel.** The id can be in the path, a query param, a JSON field, a hidden form input, a [[cookie|cookie]], or a batch request. Tools like [[burp|Burp]]'s **Autorize** replay your requests as another user and flag any that still succeed.
 - **Write, not just read.** \`POST /api/invoices/1001/refund\`, \`PATCH /api/users/1001 {role:"admin"}\`, \`DELETE /api/files/55\`. Object-level checks are needed on every verb.
-- **Function-level too (BFLA).** A plain user calling \`/api/admin/users\` that forgot to check role is the same class of bug one level up.
+- **Function-level too ([[bfla|BFLA]]).** A plain user calling \`/api/admin/users\` that forgot to check role is the same class of bug one level up.
 
 ## The fix: check ownership on every object access
 
@@ -905,9 +905,9 @@ app.get('/api/invoices/:id', requireLogin, async (req, res) => {
 
 Principles that make this systematic:
 
-- **Scope queries to the principal.** \`WHERE owner_id = :me\` makes forgetting the check return nothing instead of someone's data. Best when the data model allows it.
+- **Scope queries to the [[principal|principal]].** \`WHERE owner_id = :me\` makes forgetting the check return nothing instead of someone's data. Best when the data model allows it.
 - **Centralize authorization.** A policy layer (\`can(user, 'read', invoice)\`) called on every access beats a hand-written \`if\` in each handler that someone will forget.
-- **Deny by default**, and return **404** for objects the user may not see, so you don't even confirm they exist.
+- **[[deny-by-default|Deny by default]]**, and return **404** for objects the user may not see, so you don't even confirm they exist.
 - **Don't rely on unguessable ids** as the control. They reduce discovery; they are not authorization.
 - **Test it:** for every object endpoint, add a test that user A cannot touch user B's object.
 `,
@@ -951,7 +951,7 @@ Principles that make this systematic:
       body: `
 ## A 90-second model of OAuth 2.0 / OIDC
 
-"Sign in with Google/GitHub/Okta" is the **authorization-code flow**. Three parties: the **user**, the **client** (the app they're using), and the **authorization server / IdP** (who they log in with).
+"[[oauth|Sign in with Google/GitHub/Okta]]" is the **[[auth-code-flow|authorization-code flow]]**. Three parties: the **user**, the **client** (the app they're using), and the **[[idp|authorization server]] / IdP** (who they log in with).
 
 \`\`\`
 1. App sends user to:  GET https://idp/authorize?client_id=APP&redirect_uri=https://app/callback
@@ -962,32 +962,32 @@ Principles that make this systematic:
    for an access/ID token. The code is single-use and short-lived.
 \`\`\`
 
-The **code** is a bearer secret for those few seconds. Whoever holds it can complete step 4. Two request parameters do the security work, and both are classic bug sources.
+The **code** is a [[bearer-token|bearer secret]] for those few seconds. Whoever holds it can complete step 4. Two request parameters do the security work, and both are classic bug sources.
 
 ## redirect_uri: must be an exact allowlist
 
-\`redirect_uri\` tells the IdP where to send the code. If the IdP doesn't check it **strictly against the values the client registered**, an attacker makes a link to the *real* IdP with \`redirect_uri\` pointed at a server they control. A victim who is already logged in clicks it, the IdP mints a code and sends it **to the attacker**. Account takeover.
+[[redirect-uri|\`redirect_uri\`]] tells the IdP where to send the code. If the IdP doesn't check it **strictly against the values the client registered**, an attacker makes a link to the *real* IdP with \`redirect_uri\` pointed at a server they control. A victim who is already logged in clicks it, the IdP mints a code and sends it **to the attacker**. [[account-takeover|Account takeover]].
 
 The validation has to be an **exact, full-string match** against registered URIs. The ways it's gotten wrong:
 
 | Weak check | Bypass |
 |---|---|
 | \`startsWith("https://app.example.com")\` | \`https://app.example.com.evil.com\`, \`https://app.example.com@evil.com\` |
-| Allow any path on the host | An **open redirect** on the app (\`/go?to=…\`) bounces the code onward to the attacker |
-| Allow subdomains | A takeover of any subdomain, or a user-content subdomain, catches codes |
+| Allow any path on the host | An **[[open-redirect\\|open redirect]]** on the app (\`/go?to=…\`) bounces the code onward to the attacker |
+| Allow [[subdomain\\|subdomains]] | A [[subdomain-takeover\\|takeover of any subdomain]], or a user-content subdomain, catches codes |
 | Ignore the query/fragment | Appended params change where the code lands |
 
-An open redirect anywhere on an allowlisted host is enough. The code lands on the trusted host, then the redirect forwards it (often with the query, or in the fragment via the Referer) to the attacker.
+An open redirect anywhere on an [[allowlist|allowlisted]] host is enough. The code lands on the trusted host, then the redirect forwards it (often with the query, or in the fragment via the [[referer|Referer]]) to the attacker.
 
 ## state: your CSRF defence
 
-\`state\` is a random value the client generates, sends in step 1, and must verify in step 3. It ties the callback to the browser that started the flow. Omit it and an attacker can perform a **login CSRF**: run the first half with *their* account and trick you into completing it, so you end up logged in as them (and type your card number into their account). Use \`state\` (or OIDC \`nonce\`) and reject any callback whose value doesn't match.
+[[oauth-state|\`state\`]] is a random value the client generates, sends in step 1, and must verify in step 3. It ties the callback to the browser that started the flow. Omit it and an attacker can perform a **[[login-csrf|login CSRF]]**: run the first half with *their* account and trick you into completing it, so you end up logged in as them (and type your card number into their account). Use \`state\` (or [[oidc|OIDC]] \`nonce\`) and reject any callback whose value doesn't match.
 
 ## Other sharp edges
 
 - **Leaking the code via Referer or logs.** Anything on the callback page (analytics, third-party scripts) can see the URL with the code. Swap the code for a token immediately, server-side.
-- **Implicit flow** (\`response_type=token\`) put the access token straight in the URL fragment. It's deprecated; use code flow with **PKCE**, which binds the code to the client that started the flow so a stolen code can't be redeemed.
-- **Scope creep and mix-up.** Request least privilege; verify the token's \`iss\`/\`aud\` so a token from one IdP or client can't be replayed at another.
+- **[[implicit-flow|Implicit flow]]** (\`response_type=token\`) put the [[access-token|access token]] straight in the URL fragment. It's deprecated; use code flow with **[[pkce|PKCE]]**, which binds the code to the client that started the flow so a stolen code can't be redeemed.
+- **Scope creep and mix-up.** Request [[least-privilege|least privilege]]; verify the token's \`iss\`/\`aud\` so a token from one IdP or client can't be replayed at another.
 
 ## The fix, in one line each
 
@@ -1041,7 +1041,7 @@ http://sso.acme.lab/authorize?client_id=acme-webapp&response_type=code&redirect_
       body: `
 ## A 2FA page is not 2FA
 
-Multi-factor authentication is supposed to mean: *even with your password, I can't get in without your second factor.* That guarantee lives entirely in the **server's enforcement**. A page that asks for a code is just a page. If the request that matters doesn't *check* that the second factor passed, the whole control is theatre.
+[[mfa|Multi-factor authentication]] is supposed to mean: *even with your password, I can't get in without your second factor.* That guarantee lives entirely in the **server's enforcement**. A page that asks for a code is just a page. If the request that matters doesn't *check* that the second factor passed, the whole control is theatre.
 
 The most common implementation bug is exactly this. Login is built as two steps:
 
@@ -1059,7 +1059,7 @@ app.get('/dashboard', requireLogin, (req, res) => {   // requireLogin only check
 })
 \`\`\`
 
-The attacker, who has the password but not the phone, logs in at step 1 and then simply **navigates straight to \`/dashboard\`**, skipping \`/verify-2fa\`. The session already says "logged in".
+The attacker, who has the password but not the phone, logs in at step 1 and then simply **navigates straight to \`/dashboard\`**, skipping \`/verify-2fa\`. The [[session|session]] already says "logged in".
 
 ## The family of MFA bypasses
 
@@ -1067,15 +1067,15 @@ The attacker, who has the password but not the phone, logs in at step 1 and then
 |---|---|
 | **Not enforced** (above) | Request a post-login page directly; never submit a code |
 | **Verify trusts the client** | Response has \`{"mfa":false}\`; change it to \`true\`, or flip the step-1 redirect's \`?verified=1\` |
-| **No rate limit on the code** | Brute-force a 6-digit TOTP (1,000,000 options): minutes if unthrottled |
+| **No [[rate-limiting\\|rate limit]] on the code** | Brute-force a 6-digit [[totp\\|TOTP]] (1,000,000 options): minutes if unthrottled |
 | **Code reuse / no expiry** | Replay a code seen once; or the same code works for a long window |
-| **Backup codes weak** | Sequential or short backup codes, no lockout |
-| **Flawed "remember this device"** | A forgeable or guessable trusted-device cookie skips 2FA forever |
+| **Backup codes weak** | Sequential or short backup codes, no [[lockout\\|lockout]] |
+| **Flawed "remember this device"** | A forgeable or guessable trusted-device [[cookie\\|cookie]] skips 2FA forever |
 | **Reset/recovery skips MFA** | The password-reset flow logs you in without the second factor |
 
 ## Rate limiting is a security control, not just ops
 
-The 6-digit code is only strong because you get a few tries. Lockout and backoff must apply to the **2FA endpoint**, the **login endpoint**, and **password reset**, per account and per IP. Watch for the subtle gaps: throttling by IP only (rotate IPs), throttling login but not the code check, or a counter that resets when a new code is sent (request a new code every N tries).
+The 6-digit code is only strong because you get a few tries. Lockout and [[backoff|backoff]] must apply to the **2FA endpoint**, the **login endpoint**, and **password reset**, per account and per IP. Watch for the subtle gaps: throttling by IP only (rotate IPs), throttling login but not the code check, or a counter that resets when a new code is sent (request a new code every N tries).
 
 ## The fixes
 

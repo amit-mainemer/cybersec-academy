@@ -13,6 +13,8 @@ Every challenge runs **inside this page**. There are three kinds:
 | **Browser** | A simulated browser pointed at a deliberately vulnerable web app. It has an address bar, *View source*, a *Network* tab with raw requests and responses, a *Cookies* editor and a *Request builder* (like Burp Repeater). SQL injection labs run against a real SQLite database compiled to WebAssembly. |
 | **Quiz** | Short concept checks. All answers must be right to pass. |
 
+Underlined terms in the lessons (like [[ssrf|SSRF]] or [[suid|SUID]]) explain themselves: hover, focus or tap one to see a short definition. The [full glossary](#/glossary) lists them all.
+
 Nothing you type leaves your browser. The "servers" are JavaScript functions in this site, and lab pages render in a sandboxed frame with no access to the internet or to this site's storage.
 
 ## Scoring

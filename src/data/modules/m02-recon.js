@@ -28,7 +28,7 @@ export const m02 = {
   summary: 'TCP/IP from an attacker’s angle, port scanning, DNS, HTTP by hand, and finding what a target exposes before you touch it.',
   intro: `Before anyone exploits anything, they map the target: which machines exist, which ports answer, which names point where, and what the web app tells anyone who asks. This module is that map-making.
 
-You will scan a subnet, pull a whole DNS zone, talk HTTP with nothing but \`curl\`, read a web app's JavaScript for routes it never meant to advertise, and finally scan a network you could not reach until you got onto a machine inside it. Every host here is **simulated** in your browser.`,
+You will scan a [[subnet|subnet]], pull a whole [[dns|DNS]] zone, talk [[http|HTTP]] with nothing but [[curl|\`curl\`]], read a web app's JavaScript for routes it never meant to advertise, and finally scan a network you could not reach until you got onto a machine inside it. Every host here is **simulated** in your browser.`,
   lessons: [
     /* ------------------------------------------------------------------ 1 */
     {
@@ -39,7 +39,7 @@ You will scan a subnet, pull a whole DNS zone, talk HTTP with nothing but \`curl
       body: `
 ## A port is just a number on a conversation
 
-Every TCP or UDP conversation is identified by four things: **source IP, source port, destination IP, destination port**. A server program asks the kernel to *listen* on a port; clients connect to it. As an attacker, "what ports are open?" really means "which programs on that box are waiting for strangers to talk to them?" Each one is code you can send input to.
+Every [[tcp|TCP]] or [[udp|UDP]] conversation is identified by four things: **source IP, source port, destination IP, destination port**. A server program asks the [[kernel|kernel]] to *listen* on a port; clients connect to it. As an attacker, "what ports are open?" really means "which programs on that box are waiting for strangers to talk to them?" Each one is code you can send input to.
 
 ## The TCP three-way handshake
 
@@ -50,55 +50,55 @@ client                          server
   │ ── ACK ───────────────────▶ │   "got y", connection established
 \`\`\`
 
-How a host answers that first SYN is how scanners tell port states apart:
+How a host answers that first [[syn|SYN]] is how scanners tell port states apart:
 
 | Reply to SYN | Port state | What it means |
 |---|---|---|
 | SYN/ACK | **open** | A program is listening and accepting connections |
-| RST | **closed** | The host is up, nothing listens on that port |
-| nothing (or ICMP unreachable) | **filtered** | A firewall dropped the packet; you can't tell what's behind it |
+| [[rst\\|RST]] | **closed** | The host is up, nothing listens on that port |
+| nothing (or [[icmp\\|ICMP]] unreachable) | **filtered** | A [[firewall\\|firewall]] dropped the packet; you can't tell what's behind it |
 
-A **SYN scan** (\`nmap -sS\`, needs root) sends SYN, reads the reply and never finishes the handshake ("half-open"). A **connect scan** (\`-sT\`) completes the handshake with the normal OS socket call. It works without root but is noisier in the target's logs.
+A **[[syn-scan|SYN scan]]** (\`nmap -sS\`, needs [[root|root]]) sends SYN, reads the reply and never finishes the [[three-way-handshake|handshake]] ("half-open"). A **[[connect-scan|connect scan]]** (\`-sT\`) completes the handshake with the normal OS socket call. It works without root but is noisier in the target's logs.
 
 ## TCP vs UDP
 
-TCP has the handshake, ordering and retransmission. UDP is fire-and-forget: no handshake, so there's no SYN/ACK to look for. A UDP port that doesn't answer may be open (the service ignored your junk packet) or filtered, which is why nmap reports \`open|filtered\` and why UDP scans (\`-sU\`) are slow and often skipped. Skipping them is a mistake. SNMP (161/udp) with the community string \`public\`, DNS (53/udp) and old TFTP (69/udp) leak a lot.
+TCP has the handshake, ordering and retransmission. UDP is fire-and-forget: no handshake, so there's no SYN/ACK to look for. A UDP port that doesn't answer may be open (the service ignored your junk packet) or filtered, which is why [[nmap|nmap]] reports \`open|filtered\` and why UDP scans (\`-sU\`) are slow and often skipped. Skipping them is a mistake. [[snmp|SNMP]] (161/udp) with the community string \`public\`, [[dns|DNS]] (53/udp) and old [[tftp|TFTP]] (69/udp) leak a lot.
 
 ## Ports worth recognising on sight
 
 | Port | Service | Why an attacker cares |
 |---|---|---|
-| 21 | FTP | Anonymous login, cleartext creds |
-| 22 | SSH | Password guessing, reused keys; the banner shows the OS version |
-| 25 | SMTP | User enumeration (\`VRFY\`), open relays |
-| 53 | DNS | Zone transfers (TCP 53), internal names |
-| 80 / 443 | HTTP / HTTPS | The web app: usually the biggest attack surface |
-| 139 / 445 | SMB | File shares, null sessions, a long history of remote bugs |
+| 21 | [[ftp\\|FTP]] | Anonymous login, [[plaintext\\|cleartext]] creds |
+| 22 | [[ssh\\|SSH]] | Password guessing, reused keys; the [[banner\\|banner]] shows the OS version |
+| 25 | [[smtp\\|SMTP]] | [[user-enumeration\\|User enumeration]] (\`VRFY\`), open relays |
+| 53 | DNS | [[zone-transfer\\|Zone transfers]] (TCP 53), internal names |
+| 80 / 443 | [[http\\|HTTP]] / [[https\\|HTTPS]] | The web app: usually the biggest [[attack-surface\\|attack surface]] |
+| 139 / 445 | [[smb\\|SMB]] | File shares, null sessions, a long history of remote bugs |
 | 3306 / 5432 | MySQL / PostgreSQL | Databases that should never face the internet |
-| 3389 | RDP | Remote desktop: brute force, old remote bugs |
-| 6379 | Redis | Often no auth at all; can be abused to write files |
-| 8080 / 8443 | Alt HTTP | Admin panels, Jenkins, Tomcat manager, dev servers |
-| 9200 | Elasticsearch | Unauthenticated data dumps |
-| 2375 | Docker API | Unauthenticated means root on the host |
-| 27017 | MongoDB | Historically no auth by default |
+| 3389 | [[rdp\\|RDP]] | Remote desktop: brute force, old remote bugs |
+| 6379 | [[redis\\|Redis]] | Often no auth at all; can be abused to write files |
+| 8080 / 8443 | Alt HTTP | Admin panels, [[jenkins\\|Jenkins]], Tomcat manager, dev servers |
+| 9200 | [[elasticsearch\\|Elasticsearch]] | Unauthenticated data dumps |
+| 2375 | [[docker\\|Docker API]] | Unauthenticated means root on the host |
+| 27017 | [[mongodb\\|MongoDB]] | Historically no auth by default |
 
 Port numbers are a convention, not a rule. Anything can listen anywhere, which is why you confirm the service with a banner or \`-sV\` instead of trusting the number.
 
 ## 0.0.0.0 vs 127.0.0.1: the bind address
 
-When a server listens, it picks an address to listen on:
+When a server listens, it picks an [[bind-address|address to listen on]]:
 
 \`\`\`
 0.0.0.0:6379     # every interface, reachable from the network
 127.0.0.1:6379   # loopback only, reachable from this machine only
 \`\`\`
 
-You've probably shipped this bug without noticing: a dev server or a Docker port mapping like \`-p 6379:6379\` binds to \`0.0.0.0\` by default, and your "local" Redis is now on the network. The reverse is also true: a service bound to \`127.0.0.1\` is invisible to an outside scan but reachable once you have a shell on that box, which is why \`ss -tlnp\` is one of the first commands after a foothold (Module 1).
+You've probably shipped this bug without noticing: a dev server or a Docker port mapping like \`-p 6379:6379\` binds to \`0.0.0.0\` by default, and your "local" Redis is now on the network. The reverse is also true: a service bound to \`127.0.0.1\` is invisible to an outside scan but reachable once you have a shell on that box, which is why \`ss -tlnp\` is one of the first commands after a [[foothold|foothold]] (Module 1).
 
 ## Defense
 
 - Bind to \`127.0.0.1\` unless the service really needs the network; in Docker use \`-p 127.0.0.1:6379:6379\`.
-- Default-deny firewalls: return nothing (filtered) rather than RST for ports you don't serve.
+- [[deny-by-default|Default-deny]] firewalls: return nothing (filtered) rather than RST for ports you don't serve.
 - Know your own exposure: scan your public ranges on a schedule and diff the results.
 `,
       challenge: {
@@ -149,7 +149,7 @@ You've probably shipped this bug without noticing: a dev server or a Docker port
       body: `
 ## The workhorse
 
-\`nmap\` sends probes and interprets the replies. A typical first pass:
+[[nmap|\`nmap\`]] sends probes and interprets the replies. A typical first pass:
 
 \`\`\`
 nmap 10.10.10.0/24              # which hosts are up, common ports on each
@@ -162,40 +162,40 @@ nmap -sV -sC -p- -oA full 10.10.10.23   # versions + default scripts, save all f
 | Flag | Meaning |
 |---|---|
 | \`-sV\` | Version detection: sends service-specific probes and matches the replies |
-| \`-sC\` | Run the default NSE scripts (safe, informative checks) |
-| \`-p-\` | All 65,535 TCP ports |
+| \`-sC\` | Run the default [[nse\\|NSE]] scripts (safe, informative checks) |
+| \`-p-\` | All 65,535 [[tcp\\|TCP]] ports |
 | \`-p 1-1000\` / \`-p 80,443\` | A range or a list |
 | \`-Pn\` | Skip host discovery; treat the host as up (for hosts that drop ping) |
-| \`-sU\` | UDP scan |
+| \`-sU\` | [[udp\\|UDP]] scan |
 | \`-T4\` | Faster timing |
 | \`--open\` | Only show open ports |
 | \`-oA name\` | Save normal, grepable and XML output |
 
 ## Why the default scan misses things
 
-Without \`-p\`, nmap scans the **top 1,000 ports** by how often they're seen open on the internet. That covers SSH, HTTP, SMB and the usual databases. It does **not** cover port 31337, 50000, or the random high port someone picked for a debug console. Developers and admins put "temporary" things on unusual ports precisely because they think nobody will look.
+Without \`-p\`, nmap scans the **top 1,000 ports** by how often they're seen open on the internet. That covers [[ssh|SSH]], [[http|HTTP]], [[smb|SMB]] and the usual databases. It does **not** cover port 31337, 50000, or the random high port someone picked for a debug console. Developers and admins put "temporary" things on unusual ports precisely because they think nobody will look.
 
 So the standard workflow is two-phase:
 
 1. A fast default scan to get a picture quickly.
 2. A \`-p-\` scan of every interesting host, then \`-sV -sC\` on only the ports it found.
 
-On a real network \`-p-\` against a /24 is slow; tools like **masscan** and **RustScan** exist to find open ports fast and then hand them to nmap for version detection.
+On a real network \`-p-\` against a /24 is slow; tools like **[[masscan|masscan]]** and **RustScan** exist to find open ports fast and then hand them to nmap for version detection.
 
 ## Sweeping a subnet
 
-\`10.10.10.0/24\` is CIDR notation for 10.10.10.0 to 10.10.10.255. nmap first checks which hosts are alive (ping, plus TCP probes to 80/443), then port-scans the live ones. If a host is up but drops ping, it looks dead; \`-Pn\` fixes that.
+\`10.10.10.0/24\` is [[cidr|CIDR]] notation for 10.10.10.0 to 10.10.10.255. nmap first checks which hosts are alive (ping, plus TCP probes to 80/443), then port-scans the live ones. If a host is up but drops ping, it looks dead; \`-Pn\` fixes that.
 
 ## Banner grabbing with nc
 
-Many services announce themselves the moment you connect. \`nc\` (netcat) opens a raw TCP connection and shows whatever comes back:
+Many services announce themselves the moment you connect. [[netcat|\`nc\`]] (netcat) opens a raw TCP connection and shows whatever comes back:
 
 \`\`\`
 nc 10.10.10.5 22
 SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.6
 \`\`\`
 
-That one line tells you the software, its version and the distro. Match the version against known CVEs. For an unknown service on an unknown port, connecting by hand is often the fastest way to learn what it is. \`-sV\` does the same thing automatically, plus sending probes for services that wait for the client to speak first.
+That one line tells you the software, its version and the distro. Match the version against known [[cve|CVEs]]. For an unknown service on an unknown port, connecting by hand is often the fastest way to learn what it is. \`-sV\` does the same thing automatically, plus sending probes for services that wait for the client to speak first.
 
 ## What you write down
 
@@ -205,7 +205,7 @@ For every host: IP, hostname, each open port, the service and version. That tabl
 
 - Inventory: you can't protect ports you don't know about. Scan your own ranges with \`-p-\`, not just the defaults.
 - Debug consoles, profilers and admin APIs should never listen on a routable interface in production, whatever port they use.
-- Hide version banners where you can (\`ServerTokens Prod\`, \`server_tokens off\`), but treat that as noise reduction, not a fix.
+- Hide version [[banner|banners]] where you can (\`ServerTokens Prod\`, \`server_tokens off\`), but treat that as noise reduction, not a fix.
 - Alert on scans: one source touching hundreds of ports in seconds is a loud, easy signal.
 `,
       challenge: {
@@ -281,15 +281,15 @@ The default scan only covers the most common ports. A full \`-p-\` scan is the o
       body: `
 ## DNS is a public map
 
-Every name an organisation puts in public DNS is something it is telling the world exists. Recon starts here because DNS is public by design, and asking it questions looks the same as normal traffic.
+Every name an organisation puts in public [[dns|DNS]] is something it is telling the world exists. [[recon|Recon]] starts here because DNS is public by design, and asking it questions looks the same as normal traffic.
 
 | Record | Maps | What it leaks |
 |---|---|---|
 | \`A\` / \`AAAA\` | name → IPv4 / IPv6 | Hosting providers, IP ranges to scan |
 | \`CNAME\` | name → another name | Third-party services (\`shop → shops.myshopify.com\`) |
 | \`MX\` | domain → mail servers | Email provider (Google, Microsoft, on-prem) |
-| \`NS\` | domain → its nameservers | Who runs DNS, and which servers to query directly |
-| \`TXT\` | name → free text | SPF, DKIM, and *verification tokens for every SaaS they use* |
+| \`NS\` | domain → its [[nameserver\\|nameservers]] | Who runs DNS, and which servers to query directly |
+| \`TXT\` | name → free text | [[spf\\|SPF]], [[dkim\\|DKIM]], and *verification tokens for every SaaS they use* |
 | \`SOA\` | the zone's admin record | Primary nameserver, admin contact |
 
 ## dig
@@ -307,20 +307,20 @@ dig +short example.lab        # just the answers
 
 ## What TXT records give away
 
-A typical company's TXT records read like a vendor list: \`google-site-verification\`, \`MS=ms…\` (Microsoft 365), \`atlassian-domain-verification\`, \`docusign=…\`, \`stripe-verification\`. Each one tells you a service to look at, often with its own login page and its own subdomain. SPF records (\`v=spf1 ip4:… include:…\`) list the IP ranges and providers allowed to send mail for the domain. Admins also leave plain notes in TXT records more often than you'd think.
+A typical company's [[txt-record|TXT records]] read like a vendor list: \`google-site-verification\`, \`MS=ms…\` (Microsoft 365), \`atlassian-domain-verification\`, \`docusign=…\`, \`stripe-verification\`. Each one tells you a service to look at, often with its own login page and its own [[subdomain|subdomain]]. SPF records (\`v=spf1 ip4:… include:…\`) list the IP ranges and providers allowed to send mail for the domain. Admins also leave plain notes in TXT records more often than you'd think.
 
 ## Finding subdomains
 
 Subdomains are where forgotten things live: \`staging\`, \`dev\`, \`old\`, \`jenkins\`, \`vpn\`. Ways to find them:
 
-- **Certificate Transparency logs.** Every publicly trusted TLS certificate is logged. Search crt.sh for \`%.example.com\` and you get every name anyone has bought a cert for. It's passive: the target never sees you.
-- **Passive aggregators.** subfinder and amass pull from dozens of sources.
-- **Brute force.** Try a wordlist (\`dev\`, \`staging\`, \`api\`, …) and see what resolves, with tools like gobuster dns or puredns.
-- **Zone transfers**, when someone has misconfigured them (below).
+- **[[certificate-transparency|Certificate Transparency]] logs.** Every publicly trusted [[tls|TLS]] certificate is logged. Search crt.sh for \`%.example.com\` and you get every name anyone has bought a cert for. It's passive: the target never sees you.
+- **Passive aggregators.** [[subfinder|subfinder]] and amass pull from dozens of sources.
+- **Brute force.** Try a [[wordlist|wordlist]] (\`dev\`, \`staging\`, \`api\`, …) and see what resolves, with tools like gobuster dns or puredns.
+- **[[zone-transfer|Zone transfers]]**, when someone has misconfigured them (below).
 
 ## Zone transfers (AXFR)
 
-A domain usually has a **primary** nameserver and one or more **secondaries** that copy the whole zone from it. That copy is a zone transfer (\`AXFR\`, over TCP 53). It's meant only for the secondaries, but if a server allows it to *anyone*, you get every record in the zone in one request: internal names, staging hosts, everything.
+A domain usually has a **primary** nameserver and one or more **secondaries** that copy the whole zone from it. That copy is a zone transfer (\`AXFR\`, over [[tcp|TCP]] 53). It's meant only for the secondaries, but if a server allows it to *anyone*, you get every record in the zone in one request: internal names, staging hosts, everything.
 
 \`\`\`
 dig example.lab NS                       # which servers are authoritative?
@@ -332,13 +332,13 @@ Try **every** nameserver. The primary is often locked down while a secondary, se
 
 ## Virtual hosts
 
-One IP often serves many sites. The web server picks the site from the **Host** header, so \`curl http://10.0.0.5/\` and \`curl http://staging.example.lab/\` can return completely different pages even though they hit the same IP. Always request a discovered name *by name*.
+[[virtual-host|One IP often serves many sites]]. The web server picks the site from the **[[host-header|Host]]** header, so \`curl http://10.0.0.5/\` and \`curl http://staging.example.lab/\` can return completely different pages even though they hit the same IP. Always request a discovered name *by name*.
 
 ## Defense
 
-- Restrict AXFR to your secondaries' IPs (\`allow-transfer\`) and use TSIG keys; test **every** nameserver.
-- Don't publish internal-only names in public DNS; use split-horizon DNS.
-- Remove dangling records. A CNAME pointing at a deleted cloud resource can be claimed by someone else (subdomain takeover).
+- Restrict AXFR to your secondaries' IPs (\`allow-transfer\`) and use [[tsig|TSIG]] keys; test **every** nameserver.
+- Don't publish internal-only names in public DNS; use [[split-horizon-dns|split-horizon DNS]].
+- Remove dangling records. A [[cname|CNAME]] pointing at a deleted cloud resource can be claimed by someone else ([[subdomain-takeover|subdomain takeover]]).
 - Assume CT logs make every certificate name public.
 `,
       challenge: {
@@ -459,12 +459,12 @@ Your browser builds these for you and hides most of it. An attacker builds them 
 | \`curl -H 'Name: value' URL\` | Add or override a header |
 | \`curl -d 'a=1&b=2' URL\` | POST form data |
 | \`curl --json '{"a":1}' URL\` | POST JSON |
-| \`curl -b 'session=abc' URL\` | Send a cookie |
+| \`curl -b 'session=abc' URL\` | Send a [[cookie\\|cookie]] |
 | \`curl -L URL\` | Follow redirects |
 
 ## Status codes tell you about the code path
 
-| Code | Meaning | Recon value |
+| Code | Meaning | [[recon\\|Recon]] value |
 |---|---|---|
 | 200 | OK | It exists and you got it |
 | 301 / 302 | Redirect | Often "log in first"; read the \`Location\` |
@@ -485,25 +485,25 @@ X-Powered-By: Express
 Via: 1.1 lb01
 \`\`\`
 
-Web server, framework and a load balancer in front, all from three lines.
+Web server, framework and a [[load-balancer|load balancer]] in front, all from three lines.
 
 ## robots.txt
 
-\`/robots.txt\` asks search engines not to index certain paths. It's a request, not access control, and it often lists exactly the paths the owner thinks are sensitive. Always read it. \`/sitemap.xml\` and \`/.well-known/security.txt\` are worth a look too.
+[[robots-txt|\`/robots.txt\`]] asks search engines not to index certain paths. It's a request, not access control, and it often lists exactly the paths the owner thinks are sensitive. Always read it. \`/sitemap.xml\` and \`/.well-known/security.txt\` are worth a look too.
 
 ## Verb tampering
 
-Access rules are sometimes written per method: "block GET /admin". Try the same path with \`POST\`, \`PUT\`, \`PATCH\`, \`DELETE\`, \`OPTIONS\` or \`HEAD\`. Frameworks that route HEAD to the GET handler while the auth middleware only checks GET have caused real bypasses.
+Access rules are sometimes [[verb-tampering|written per method]]: "block GET /admin". Try the same path with \`POST\`, \`PUT\`, \`PATCH\`, \`DELETE\`, \`OPTIONS\` or \`HEAD\`. Frameworks that route HEAD to the GET handler while the auth middleware only checks GET have caused real bypasses.
 
 ## Trusting client-supplied headers
 
-When an app sits behind a reverse proxy, it no longer sees the client's IP; it sees the proxy's. So proxies add a header:
+When an app sits behind a [[reverse-proxy|reverse proxy]], it no longer sees the client's IP; it sees the proxy's. So proxies add a header:
 
 \`\`\`
 X-Forwarded-For: 203.0.113.9
 \`\`\`
 
-The bug is when the app reads that header and **believes** it, for "allow only localhost", rate limiting or audit logs. The header is just text the client can send:
+The bug is when the app reads that header and **believes** it, for "allow only [[loopback|localhost]]", [[rate-limiting|rate limiting]] or audit logs. The header is just text the client can send:
 
 \`\`\`
 curl -H 'X-Forwarded-For: 127.0.0.1' http://target/internal/
@@ -514,8 +514,8 @@ If the proxy *appends* to an existing header instead of replacing it, and the ap
 ## Defense
 
 - Only trust forwarding headers from your own proxies: configure the trusted proxy list (\`app.set('trust proxy', ...)\` in Express, \`ForwardedHeadersOptions.KnownProxies\` in ASP.NET, \`real_ip_from\` in nginx) and take the right-most untrusted address, not the first.
-- Better still, don't use source IP as authentication. Internal endpoints should require real auth.
-- Deny by default for every method; test HEAD and OPTIONS.
+- Better still, don't use source IP as [[authentication|authentication]]. Internal endpoints should require real auth.
+- [[deny-by-default|Deny by default]] for every method; test HEAD and OPTIONS.
 - Don't list secret paths in robots.txt; protect them.
 `,
       challenge: {
@@ -585,7 +585,7 @@ The app reads the client IP from \`X-Forwarded-For\`, which you control. The fix
       body: `
 ## Everything the browser gets, you get
 
-A single-page app ships its whole frontend to every visitor: every route, every API call, every feature flag, including the admin screens a normal user never sees. Minification makes it ugly, not secret. Before you send a single malicious request, read what the app gave you for free.
+A [[spa|single-page app]] ships its whole frontend to every visitor: every route, every API call, every feature flag, including the admin screens a normal user never sees. [[minification|Minification]] makes it ugly, not secret. Before you send a single malicious request, read what the app gave you for free.
 
 ## View source and HTML comments
 
@@ -609,34 +609,34 @@ Open each script the page loads and search it for:
 | \`.amazonaws.com\`, \`firebaseio\` | Cloud resources |
 | \`sourceMappingURL\` | A \`.map\` file that may give you the original source with comments |
 
-Some keys are meant to be public: a Stripe **publishable** key (\`pk_live_…\`), a Google Maps browser key, a Firebase web config. Those are fine as long as they are restricted on the server side. A **secret** key (\`sk_live_…\`), an AWS secret, or an internal API key in a bundle is a critical finding: anyone who loads the page has it.
+Some keys are meant to be public: a Stripe **publishable** key (\`pk_live_…\`), a Google Maps browser key, a Firebase web config. Those are fine as long as they are restricted on the server side. A **secret** key (\`sk_live_…\`), an AWS secret, or an internal [[api-key|API key]] in a bundle is a critical finding: anyone who loads the page has it.
 
 ## The Network tab
 
-Watch what the page actually requests as it loads and as you click. You'll see the real API shape: paths, parameters, headers, auth tokens. Then replay and edit those requests yourself (Burp Repeater, or the **Request builder** in this lab's browser).
+Watch what the page actually requests as it loads and as you click. You'll see the real API shape: paths, parameters, headers, auth tokens. Then replay and edit those requests yourself ([[burp|Burp]] Repeater, or the **Request builder** in this lab's browser).
 
 ## Files that shouldn't be served
 
 | Path | If it's there |
 |---|---|
-| \`/.git/HEAD\`, \`/.git/config\` | The whole repo can often be rebuilt (git-dumper), history and secrets included |
-| \`/.env\` | Database URLs, API keys, signing secrets |
+| \`/.git/HEAD\`, \`/.git/config\` | The whole repo can often be rebuilt ([[git-dumper\\|git-dumper]]), history and secrets included |
+| [[dotenv\\|\`/.env\`]] | Database URLs, API keys, [[signing-secret\\|signing secrets]] |
 | \`/swagger.json\`, \`/openapi.json\`, \`/api-docs\`, \`/api/v1/docs\` | A full map of the API |
-| \`/graphql\` | Introspection may list every query and mutation |
-| \`/actuator\`, \`/server-status\`, \`/debug\` | Framework internals, env vars, heap dumps |
+| \`/graphql\` | [[introspection\\|Introspection]] may list every query and mutation |
+| [[actuator\\|\`/actuator\`]], \`/server-status\`, \`/debug\` | Framework internals, [[environment-variable\\|env vars]], heap dumps |
 | \`/backup.zip\`, \`/db.sql\`, \`*.bak\` | Exactly what it sounds like |
 
-At scale this is automated with a wordlist and a content-discovery tool (ffuf, gobuster, feroxbuster) using lists like SecLists.
+At scale this is automated with a [[wordlist|wordlist]] and a [[content-discovery|content-discovery]] tool ([[ffuf|ffuf]], gobuster, feroxbuster) using lists like [[seclists|SecLists]].
 
 ## Docs are not the full list
 
-Public API docs list what the team *meant* to expose. The frontend bundle lists what it *calls*. The gap between the two (internal, legacy and debug routes) is where the bugs are.
+Public API docs list what the team *meant* to expose. The [[js-bundle|frontend bundle]] lists what it *calls*. The gap between the two (internal, legacy and debug routes) is where the bugs are.
 
 ## Defense
 
 - Treat everything shipped to the browser as public. No secret keys in frontend code or build-time env vars (\`VITE_\`, \`NEXT_PUBLIC_\`, \`REACT_APP_\` are all public by definition).
-- Don't serve source maps publicly in production, or upload them only to your error tracker.
-- Block dotfiles at the web server (\`location ~ /\\. { deny all; }\`) and deploy build artefacts, not the repo.
+- Don't serve [[source-map|source maps]] publicly in production, or upload them only to your error tracker.
+- Block [[dotfile|dotfiles]] at the web server (\`location ~ /\\. { deny all; }\`) and deploy build artefacts, not the repo.
 - Every endpoint enforces auth on the server. "The UI doesn't link to it" is not access control.
 `,
       challenge: {
@@ -744,7 +744,7 @@ internet ──▶ [ DMZ: web, VPN, mail ] ──▶ [ internal: DBs, admin tool
              reachable from outside        reachable only from inside
 \`\`\`
 
-From the outside you can only see the DMZ. But DMZ machines have to talk to something internal: a database, an API, a monitoring server. Once you have a shell on one of them, **you are inside**, and everything it can reach, you can reach. Using a compromised host as a stepping stone is **pivoting**.
+From the outside you can only see the [[dmz|DMZ]]. But DMZ machines have to talk to something internal: a database, an API, a monitoring server. Once you have a shell on one of them, **you are inside**, and everything it can reach, you can reach. Using a compromised host as a stepping stone is **[[pivoting|pivoting]]**.
 
 Internal services are often the weakest part of a network, because they were built on the assumption that "only trusted machines can reach this": no auth, old versions, default credentials.
 
@@ -760,34 +760,34 @@ cat ~/.ssh/known_hosts ~/.ssh/config   # where this user SSHes to
 grep -ri "host\\|url" /etc /opt /var/www 2>/dev/null   # configs that name internal services
 \`\`\`
 
-A host with two interfaces, say \`10.10.40.10\` on one side and \`172.16.10.5\` on the other, is **dual-homed**: it's your bridge.
+A host with two interfaces, say \`10.10.40.10\` on one side and \`172.16.10.5\` on the other, is **[[dual-homed|dual-homed]]**: it's your bridge.
 
 ## Scanning from the foothold
 
 Options, from simplest to most capable:
 
-1. **Use what's there.** If nmap is installed, use it. If not, \`nc -zv host 1-1000\` or even a bash loop over \`/dev/tcp\` will do a basic port check.
+1. **Use what's there.** If [[nmap|nmap]] is installed, use it. If not, \`nc -zv host 1-1000\` or even a bash loop over \`/dev/tcp\` will do a basic port check.
 2. **Bring a tool.** Upload a static nmap binary.
-3. **Tunnel your own tools through the host:**
+3. **[[tunnel|Tunnel]] your own tools through the host:**
 
 | Technique | Command | Gives you |
 |---|---|---|
 | Local forward | \`ssh -L 8080:172.16.10.30:8080 user@dmz\` | \`localhost:8080\` on your box reaches the internal service |
-| Dynamic (SOCKS) | \`ssh -D 1080 user@dmz\` + proxychains | Any TCP tool through the pivot |
-| Jump host | \`ssh -J user@dmz user@internal\` | SSH straight through |
-| VPN-like | sshuttle, ligolo-ng, chisel | A route to the whole internal subnet |
+| Dynamic ([[socks\\|SOCKS]]) | \`ssh -D 1080 user@dmz\` + [[proxychains\\|proxychains]] | Any [[tcp\\|TCP]] tool through the pivot |
+| [[jump-host\\|Jump host]] | \`ssh -J user@dmz user@internal\` | [[ssh\\|SSH]] straight through |
+| [[vpn\\|VPN]]-like | sshuttle, ligolo-ng, chisel | A route to the whole internal [[subnet\\|subnet]] |
 
-Scanning through SOCKS only works for full TCP connections (\`nmap -sT -Pn\`), not SYN scans or ping. *(This simulator doesn't support tunnels, so in the lab you'll scan directly from the foothold.)*
+Scanning through SOCKS only works for full TCP connections (\`nmap -sT -Pn\`), not [[syn-scan|SYN scans]] or ping. *(This simulator doesn't support tunnels, so in the lab you'll scan directly from the [[foothold|foothold]].)*
 
 ## Be quieter inside
 
-Internal networks are increasingly monitored. A /24 sweep from a web server that never talks to anything but the database stands out. Scan only the ports you need, look at what the host already knows (\`/etc/hosts\`, \`arp\`, configs) before you scan, and expect an EDR agent to notice unusual binaries.
+Internal networks are increasingly monitored. A /24 sweep from a web server that never talks to anything but the database stands out. Scan only the ports you need, look at what the host already knows (\`/etc/hosts\`, \`arp\`, configs) before you scan, and expect an [[edr|EDR]] agent to notice unusual binaries.
 
 ## Defense
 
-- **Segment for real.** The DMZ web server should reach only the specific internal ports it needs (the DB on 5432), not the whole internal subnet. Default-deny east-west traffic.
-- **Authenticate internal services.** "It's only reachable internally" stops being true the moment one DMZ host falls. This is the core idea of zero trust.
-- **Egress filtering.** DMZ hosts rarely need to make arbitrary outbound connections; blocking them breaks most tunnelling tools.
+- **[[segmentation|Segment]] for real.** The DMZ web server should reach only the specific internal ports it needs (the DB on 5432), not the whole internal subnet. [[deny-by-default|Default-deny]] [[east-west|east-west]] traffic.
+- **Authenticate internal services.** "It's only reachable internally" stops being true the moment one DMZ host falls. This is the core idea of [[zero-trust|zero trust]].
+- **[[egress-filtering|Egress filtering]].** DMZ hosts rarely need to make arbitrary outbound connections; blocking them breaks most tunnelling tools.
 - **Detect.** Alert on internal port scans, new SSH tunnels and logins to DMZ hosts from unusual sources.
 - Keep credentials for DMZ hosts out of reach: no shared passwords between external and internal systems.
 `,

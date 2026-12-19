@@ -446,3 +446,58 @@ pre.devpane, .devpane pre { font: 12.5px/1.5 var(--mono); white-space: pre-wrap;
   .browser-bar input { order: -1; flex: 1 0 100%; }
   .browser-bar button:last-child { margin-left: auto; }
 }
+
+/* ---------- glossary terms in lesson text ---------- */
+.gterm {
+  cursor: help; border-radius: 2px;
+  text-decoration: underline dotted rgba(62,224,143,.65); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+  transition: color .12s, background .12s;
+}
+.gterm:hover, .gterm[aria-expanded="true"] { color: var(--accent-2); text-decoration-color: var(--accent); background: var(--accent-glow); }
+.gterm code { text-decoration: inherit; }
+.gterm:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.gterm-pop {
+  position: fixed; z-index: 100; top: 0; left: 0; width: min(340px, calc(100vw - 24px)); max-width: calc(100vw - 24px);
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--line-2); border-top: 2px solid var(--accent); border-radius: var(--radius);
+  box-shadow: 0 14px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(62,224,143,.05);
+  padding: 11px 14px 12px; font: 400 .88rem/1.55 var(--sans); text-align: left;
+  animation: gterm-in .13s ease-out;
+}
+.gterm-pop[data-side="above"] { border-top-width: 1px; border-bottom: 2px solid var(--accent); }
+@keyframes gterm-in { from { opacity: 0; transform: translateY(3px); } }
+.gterm-pop-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 5px; }
+.gterm-pop-t { font-weight: 750; font-stretch: 85%; font-size: 1rem; color: #fff; overflow-wrap: anywhere; }
+.gterm-pop-cat, .gl-cat { flex: none; font: 600 .6rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.gterm-pop p { margin: 0; overflow-wrap: break-word; }
+.gterm-pop-why, .gl-why { margin-top: 8px !important; padding-top: 8px; border-top: 1px dashed var(--line-2); color: var(--muted); }
+.gterm-pop-why b, .gl-why b { display: block; font: 600 .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px; }
+.gterm-pop code, .gl-item code { background: var(--panel2); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: .82em; color: #d7f5e6; }
+
+/* ---------- glossary page ---------- */
+.gl-tools { margin: 22px 0 10px; }
+.gl-search {
+  width: 100%; padding: 11px 14px; font: 400 1rem var(--sans); color: var(--text);
+  background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--radius);
+}
+.gl-search::placeholder { color: var(--faint); }
+.gl-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.gl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.gl-chip {
+  font: 600 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  color: var(--muted); background: transparent; border: 1px solid var(--line-2); border-radius: 99px; padding: 5px 11px;
+}
+.gl-chip:hover { color: var(--text); border-color: var(--muted); }
+.gl-chip.on { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.gl-list { margin: 14px 0 0; border-top: 1px solid var(--line); }
+.gl-item { padding: 14px 2px; border-bottom: 1px solid var(--line); }
+.gl-item dt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.gl-term { font-weight: 750; font-stretch: 85%; font-size: 1.05rem; color: #fff; overflow-wrap: anywhere; }
+.gl-item dd { margin: 4px 0 0; }
+.gl-item dd p { margin: 0; max-width: 72ch; }
+.gl-why { font-size: .93rem; }
+.foot-links { display: flex; justify-content: center; gap: 18px; margin-top: 8px; }
+.foot-links a { color: var(--muted); }
+@media (pointer: coarse) { .gl-chip { min-height: 36px; } }
