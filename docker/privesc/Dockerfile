@@ -1,7 +1,9 @@
 # A small Ubuntu box with three classic privilege-escalation mistakes.
 FROM ubuntu:24.04
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      openssh-server sudo cron less procps && rm -rf /var/lib/apt/lists/*
+# retry/timeout options so a slow mirror doesn't fail the build
+RUN printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries \
+ && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      openssh-server sudo cron less procps iproute2 && rm -rf /var/lib/apt/lists/*
 
 # a low-privileged user you log in as (password: student)
 RUN useradd -m -s /bin/bash student && echo 'student:student' | chpasswd
