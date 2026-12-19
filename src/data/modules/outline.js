@@ -4,19 +4,6 @@
 
 export const outlineModules = [
   {
-    id: 'm05-authn', num: 5, status: 'outline', level: 'Intermediate',
-    title: 'Authentication, Sessions and Access Control',
-    summary: 'How logins, tokens and permission checks are built — and the specific ways each one fails.',
-    lessons: [
-      { id: 'sessions', title: 'Sessions, cookies and JWTs', summary: 'Server sessions vs stateless tokens; where each stores trust.', challengeIdea: 'Forge a session by flipping an isAdmin claim in an unsigned JWT.' },
-      { id: 'broken-auth', title: 'Broken authentication', summary: 'Credential stuffing, weak resets, remember-me tokens.', challengeIdea: 'Take over an account through a guessable password-reset token.' },
-      { id: 'jwt-attacks', title: 'JWT attacks', summary: 'alg=none, key confusion, weak HMAC secrets.', challengeIdea: 'Crack a weak HS256 secret offline and mint an admin token.' },
-      { id: 'idor', title: 'IDOR and broken object-level authz', summary: 'The #1 API bug: missing "is this yours?" checks.', challengeIdea: 'Read another user’s invoice by changing an id in the URL.' },
-      { id: 'oauth', title: 'OAuth and SSO pitfalls', summary: 'redirect_uri, state, and token leakage.', challengeIdea: 'Steal an auth code via an open redirect in redirect_uri.' },
-      { id: 'mfa-bypass', title: 'MFA and rate-limit bypasses', summary: 'Response tampering, race windows, backup-code abuse.', challengeIdea: 'Bypass a 2FA gate the server never actually enforces.' },
-    ],
-  },
-  {
     id: 'm06-appsec', num: 6, status: 'outline', level: 'Intermediate',
     title: 'Server-Side App Security in Depth',
     summary: 'More bugs that live in backend code you’d actually write: uploads, deserialization, XXE, mass assignment and races.',
