@@ -4,6 +4,7 @@ import { modules } from '../data/index.js'
 import { useProgress, lessonKey } from '../lib/progress.js'
 import Markdown from '../components/Markdown.jsx'
 import Lab from '../components/Lab.jsx'
+import { ClockIcon, KIND_ICON, KIND_LABEL, CheckIcon } from '../components/Icons.jsx'
 
 export default function Lesson() {
   const { moduleId, lessonId } = useParams()
@@ -23,9 +24,16 @@ export default function Lesson() {
 
   return (
     <article className="lesson">
-      <p className="crumbs"><Link to="/">Roadmap</Link> / <Link to={`/module/${m.id}`}>{m.title}</Link> / {m.num}.{i + 1}</p>
-      <h1>{l.title}</h1>
-      {l.minutes && <p className="muted">About {l.minutes} minutes, plus the challenge</p>}
+      <header className="lesson-head">
+        <p className="crumbs"><Link to="/">Roadmap</Link><span>/</span><Link to={`/module/${m.id}`}>{m.title}</Link></p>
+        <span className="kicker">Module {m.num} · Lesson {i + 1} of {m.lessons.length}</span>
+        <h1>{l.title}</h1>
+        <div className="lesson-meta">
+          {l.minutes && <span><ClockIcon />~{l.minutes} min + challenge</span>}
+          {l.challenge && (() => { const I = KIND_ICON[l.challenge.type]; return <span><I />{KIND_LABEL[l.challenge.type]} lab</span> })()}
+          {progress.solved[key] && <span className="ok"><CheckIcon />Solved</span>}
+        </div>
+      </header>
       <Markdown text={l.body} />
       {l.challenge && (
         <Lab
@@ -37,9 +45,11 @@ export default function Lesson() {
           onHint={(n) => progress.useHint(key, n)}
         />
       )}
-      <nav className="pager">
-        {prev ? <Link className="btn ghost" to={`/module/${m.id}/${prev.id}`}>← {prev.title}</Link> : <span />}
-        {next ? <Link className="btn" to={`/module/${next.m.id}/${next.l.id}`}>{next.l.title} →</Link> : <Link className="btn" to="/">Back to the roadmap</Link>}
+      <nav className="pager" aria-label="Lessons">
+        {prev ? <Link to={`/module/${m.id}/${prev.id}`}><small>← Previous</small><b>{prev.title}</b></Link> : <span />}
+        {next
+          ? <Link className="next" to={`/module/${next.m.id}/${next.l.id}`}><small>{next.m === m ? 'Next lesson' : `Next · Module ${next.m.num}`} →</small><b>{next.l.title}</b></Link>
+          : <Link className="next" to="/"><small>Done →</small><b>Back to the roadmap</b></Link>}
       </nav>
     </article>
   )

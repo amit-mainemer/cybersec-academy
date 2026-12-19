@@ -51,7 +51,7 @@ export default function Lab({ challenge, solved, hintsUsed, onSolve, onHint }) {
           <span className="lab-kind">{TYPE_LABEL[challenge.type] || 'Challenge'}</span>
           <h2>{challenge.title}</h2>
         </div>
-        {solved && <span className="badge solved">Solved ✓</span>}
+        {solved ? <span className="badge solved">Solved ✓</span> : <span className="badge dim">100 pts</span>}
       </header>
       <Markdown text={challenge.brief} className="lab-brief" />
 

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { modules } from '../data/index.js'
 import { useProgress, pointsFor } from '../lib/progress.js'
+import { Logo } from './Icons.jsx'
 
 export default function Layout({ children }) {
   const progress = useProgress()
@@ -12,16 +13,18 @@ export default function Layout({ children }) {
   return (
     <>
       <header className="top">
-        <Link to="/" className="brand"><span className="brand-mark">&gt;_</span> Security Academy</Link>
+        <Link to="/" className="brand" aria-label="Security Academy home"><Logo /><span>Security<span className="full"> Academy</span></span></Link>
         <nav>
           <NavLink to="/" end>Roadmap</NavLink>
-          <NavLink to="/about">Rules &amp; labs</NavLink>
+          <NavLink to="/about">Rules</NavLink>
         </nav>
         <div className="score" title="Challenges solved and points">
-          <b>{Object.keys(progress.solved).length}</b>/{total} solved · <b>{points}</b> pts
+          <span><b>{Object.keys(progress.solved).length}</b>/{total}</span>
+          <i />
+          <span className="pts"><b>{points}</b> pts</span>
         </div>
       </header>
-      <main className="wrap">{children}</main>
+      <main className={`wrap${/^\/module\/[^/]+\/[^/]+/.test(pathname) || pathname === '/about' ? ' narrow' : ''}`}>{children}</main>
       <footer className="foot">
         Everything on this site runs inside your browser against simulated machines. Only test systems you own or have written permission to test.
       </footer>
