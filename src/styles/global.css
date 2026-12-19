@@ -66,7 +66,7 @@ code, pre, kbd { font-family: var(--mono); font-size: .86em; }
 }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; font-stretch: 80%; font-size: 1.12rem; letter-spacing: .01em; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.brand svg { width: 26px; height: 26px; flex: none; }
+.brand svg { width: 30px; height: 30px; flex: none; }
 .top nav { display: flex; gap: 4px; flex: 1; }
 .top nav a { color: var(--muted); font-size: .92rem; font-weight: 550; padding: 6px 10px; border-radius: var(--radius); }
 .top nav a:hover { color: var(--text); background: var(--panel2); text-decoration: none; }

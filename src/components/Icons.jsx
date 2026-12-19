@@ -1,12 +1,17 @@
 const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }
 
 export const Logo = () => (
-  <svg viewBox="0 0 64 64" aria-hidden="true">
+  <svg viewBox="0 0 512 512" aria-hidden="true">
     <defs>
-      <linearGradient id="lg-shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6ee7b7" /><stop offset="1" stopColor="#22c55e" /></linearGradient>
+      <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0f2a20" /><stop offset="1" stopColor="#060a0d" /></linearGradient>
+      <radialGradient id="lg-glow" cx=".28" cy=".22" r=".75"><stop offset="0" stopColor="#3ee08f" stopOpacity=".36" /><stop offset="1" stopColor="#3ee08f" stopOpacity="0" /></radialGradient>
+      <linearGradient id="lg-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#9af7c6" /><stop offset=".55" stopColor="#3ee08f" /><stop offset="1" stopColor="#ff9f5a" /></linearGradient>
     </defs>
-    <path d="M11 9 H53 V30 C53 44 44 52 32 57 C20 52 11 44 11 30 Z" fill="url(#lg-shield)" />
-    <path d="M25 21 L39 30 L25 39 M25 44 H40" fill="none" stroke="#07090d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    <rect width="512" height="512" rx="112" fill="url(#lg-bg)" />
+    <rect width="512" height="512" rx="112" fill="url(#lg-glow)" />
+    <path d="M256 84L398 134V246C398 338 336 396 256 430C176 396 114 338 114 246V134Z" fill="#11291f" stroke="url(#lg-edge)" strokeWidth="26" strokeLinejoin="round" />
+    <path d="M186 206L262 258L186 310" fill="none" stroke="#3ee08f" strokeWidth="38" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M282 322H334" stroke="#ff9f5a" strokeWidth="38" strokeLinecap="round" />
   </svg>
 )
 
