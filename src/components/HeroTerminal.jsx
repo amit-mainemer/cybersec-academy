@@ -47,7 +47,7 @@ export default function HeroTerminal() {
   const next = SCRIPT[done]
   return (
     <div className="hterm" aria-hidden="true">
-      <div className="hterm-bar"><i /><i /><i /><span>engagement — 10.10.5.20</span></div>
+      <div className="hterm-bar"><i /><i /><i /><span>engagement: 10.10.5.20</span></div>
       <div className="hterm-body">
         {SCRIPT.slice(0, done).map((s, i) => s.cmd
           ? <div key={i}><span className={s.root ? 'root' : 'pr'}>{s.p}</span>{s.cmd}</div>

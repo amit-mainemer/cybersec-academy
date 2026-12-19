@@ -1,4 +1,4 @@
-/* Module 3 — the core web vulnerabilities, from the attacker's side and the
+/* Module 3: the core web vulnerabilities, from the attacker's side and the
    fixing engineer's side. Same lab format as Module 1 (see m01-linux.js).
    Every lab is a simulated site: handler functions below play the server, the
    SQL labs use a real SQLite compiled to WebAssembly. Nothing leaves the page. */
@@ -176,7 +176,7 @@ function guestbookHandler(req, net) {
   return {
     // a session cookie WITHOUT HttpOnly, so page scripts can read it
     cookies: req.cookies.session ? {} : { session: 'guest-7f3a91c2' },
-    body: page('Café Lumen — Guestbook', '#a0522d', `
+    body: page('Café Lumen | Guestbook', '#a0522d', `
 <header><b>Café Lumen</b><span>Guestbook</span></header>
 <main>${posts}
 <form method="POST" action="/post" class="card">
@@ -192,8 +192,8 @@ function guestbookHandler(req, net) {
 
 const WEB_ROOT = '/var/www/reportly/files/'
 const FILES = {
-  '/var/www/reportly/files/q1-report.pdf': '%PDF-1.7\n% Reportly — Q1 summary\nRevenue up 4%. Churn flat. Nothing secret here.\n%%EOF\n',
-  '/var/www/reportly/files/q2-report.pdf': '%PDF-1.7\n% Reportly — Q2 summary\nRevenue up 6%. New office in Lisbon.\n%%EOF\n',
+  '/var/www/reportly/files/q1-report.pdf': '%PDF-1.7\n% Reportly: Q1 summary\nRevenue up 4%. Churn flat. Nothing secret here.\n%%EOF\n',
+  '/var/www/reportly/files/q2-report.pdf': '%PDF-1.7\n% Reportly: Q2 summary\nRevenue up 6%. New office in Lisbon.\n%%EOF\n',
   '/var/www/reportly/files/pricing.csv': 'plan,monthly\nstarter,9\nteam,29\nenterprise,call us\n',
   '/var/www/reportly/app.py': 'from flask import Flask, request, send_file\n\napp = Flask(__name__)\nBASE = "/var/www/reportly/files/"\n# settings + signing key: /etc/reportly/reportly.conf\n\n@app.get("/download")\ndef download():\n    name = request.args.get("file", "").replace("../", "")   # SEC-112\n    return send_file(BASE + name)\n',
   '/etc/passwd': 'root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nreportly:x:1001:1001::/home/reportly:/bin/bash\n',
@@ -481,7 +481,7 @@ Set cookie flags explicitly: \`HttpOnly; Secure; SameSite=Lax\` at least, and th
 Here is a login handler you have probably seen, or written, some version of:
 
 \`\`\`js
-// Node + any SQL driver — VULNERABLE
+// Node + any SQL driver: VULNERABLE
 app.post('/login', async (req, res) => {
   const { username, password } = req.body
   const sql = \`SELECT * FROM users WHERE username = '\${username}' AND password = '\${password}'\`
@@ -543,7 +543,7 @@ The tempting fix is \`username.replace(/'/g, "''")\`. It works for this one quer
 With a parameterized (prepared) query, the SQL text and the values travel **separately**. The database parses the SQL first, with placeholders, and only then binds the values as data. A quote in a value is just a character: it can't change the structure of a query that has already been parsed.
 
 \`\`\`js
-// Node (better-sqlite3) — FIXED
+// Node (better-sqlite3): FIXED
 const user = db.prepare('SELECT id, password_hash FROM users WHERE username = ?').get(username)
 if (!user || !(await argon2.verify(user.password_hash, password))) {
   return res.status(401).send('Invalid username or password')
@@ -551,7 +551,7 @@ if (!user || !(await argon2.verify(user.password_hash, password))) {
 \`\`\`
 
 \`\`\`python
-# Python — FIXED
+# Python: FIXED
 cur.execute("SELECT id, password_hash FROM users WHERE username = ?", (username,))   # sqlite3
 cur.execute("SELECT id, password_hash FROM users WHERE username = %s", (username,))  # psycopg
 \`\`\`
@@ -640,7 +640,7 @@ SELECT username, password, NULL FROM users
 ## The vulnerable code
 
 \`\`\`python
-# Flask — VULNERABLE
+# Flask: VULNERABLE
 @app.get("/search")
 def search():
     q = request.args.get("q", "")
@@ -722,7 +722,7 @@ Tools like **sqlmap** automate all of these. Learn the techniques by hand first,
 The same as before: **parameterize**. A \`LIKE\` pattern is still a value, so bind it:
 
 \`\`\`python
-# Flask — FIXED
+# Flask: FIXED
 like = "%" + q.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%"
 rows = db.execute(
     "SELECT name, description, price FROM products "
@@ -732,7 +732,7 @@ rows = db.execute(
 \`\`\`
 
 \`\`\`js
-// Node (node-postgres) — FIXED
+// Node (node-postgres): FIXED
 const { rows } = await pool.query(
   'SELECT name, description, price FROM products WHERE released AND name ILIKE $1',
   ['%' + q + '%'],
@@ -802,7 +802,7 @@ Bonus: \`' OR 1=1--\` also shows the unreleased prototype, because it cancels th
 Cross-site scripting (XSS) is injection where the interpreter is the **victim's browser**. The server takes input and puts it into an HTML page without encoding it, and the browser can't tell the site's markup from the attacker's.
 
 \`\`\`js
-// Express — VULNERABLE
+// Express: VULNERABLE
 app.get('/search', (req, res) => {
   res.send(\`<h2>Results for: \${req.query.q}</h2>\` + renderResults(req.query.q))
 })
@@ -854,12 +854,12 @@ At the moment the data goes into the page, convert the characters that mean some
 In practice you don't call an escape function by hand. **Use a template engine that auto-escapes**, and don't bypass it:
 
 \`\`\`js
-// Express + an auto-escaping template engine — FIXED
+// Express + an auto-escaping template engine: FIXED
 res.render('search', { q: req.query.q })   // template: <h2>Results for: {{ q }}</h2>
 \`\`\`
 
 \`\`\`python
-# Flask/Jinja2 — FIXED (autoescape is on by default for .html templates)
+# Flask/Jinja2: FIXED (autoescape is on by default for .html templates)
 return render_template("search.html", q=request.args.get("q", ""))
 # The bug comes back if you write {{ q | safe }} or Markup(q)
 \`\`\`
@@ -928,7 +928,7 @@ View source also shows that the copy in \`<input value="...">\` *is* encoded (\`
 In **stored** (persistent) XSS, the payload is saved (in a comment, a profile name, a support ticket) and served to **every** user who views that content. Nobody has to click a crafted link. Often the most valuable viewer is an **administrator** reviewing user content in a back-office panel.
 
 \`\`\`js
-// Express — VULNERABLE
+// Express: VULNERABLE
 app.post('/post', (req, res) => {
   db.insert('posts', { name: req.body.name, msg: stripScripts(req.body.message) })
   res.redirect('/')
@@ -985,7 +985,7 @@ So \`HttpOnly\` is worth setting, but it removes only one consequence of the bug
 **2. If you must accept rich text, use an allowlist sanitizer.** It parses the HTML properly and keeps only elements and attributes known to be safe, instead of trying to remove the dangerous ones.
 
 \`\`\`js
-// Node — FIXED
+// Node: FIXED
 import sanitizeHtml from 'sanitize-html'
 const clean = sanitizeHtml(req.body.message, {
   allowedTags: ['b', 'i', 'em', 'strong', 'a', 'p', 'br'],
@@ -995,7 +995,7 @@ const clean = sanitizeHtml(req.body.message, {
 \`\`\`
 
 \`\`\`python
-# Python — FIXED
+# Python: FIXED
 import nh3
 clean = nh3.clean(message, tags={"b", "i", "em", "strong", "a", "p", "br"},
                   attributes={"a": {"href"}}, url_schemes={"https", "mailto"})
@@ -1060,7 +1060,7 @@ The filter only knows about \`<script>\` and \`javascript:\`, so the tag is stor
 Any feature that builds a file path from user input (downloads, avatars, templates, "export as PDF", language packs) can let a user ask for a file you never meant to serve.
 
 \`\`\`python
-# Flask — VULNERABLE
+# Flask: VULNERABLE
 BASE = "/var/www/reportly/files/"
 
 @app.get("/download")
@@ -1123,7 +1123,7 @@ return send_from_directory(BASE, fname)
 **If you must accept a filename, resolve it first, then check that the resolved path is inside the base directory.**
 
 \`\`\`python
-# Python — FIXED
+# Python: FIXED
 from pathlib import Path
 BASE = Path("/var/www/reportly/files").resolve()
 
@@ -1135,7 +1135,7 @@ return send_file(target)
 \`\`\`
 
 \`\`\`js
-// Node — FIXED
+// Node: FIXED
 import path from 'node:path'
 const BASE = path.resolve('/var/www/reportly/files')
 
@@ -1223,7 +1223,7 @@ If the state change is a **GET**, the attacker doesn't even need a page of their
 A link in an email, an image in a forum post, a chat preview: anything that makes the victim's browser load the URL. HTTP's rule that **GET must be safe** (have no side effects) isn't pedantry; the whole web assumes it. Browsers prefetch links, crawlers follow them, proxies cache them, and, as you'll see below, SameSite cookies let them through.
 
 \`\`\`js
-// Express — VULNERABLE: a state change on GET, authenticated only by the cookie
+// Express, VULNERABLE: a state change on GET, authenticated only by the cookie
 app.get('/account/email', requireSession, (req, res) => {
   db.users.update(req.user.id, { email: req.query.email })
   res.redirect('/account')
@@ -1255,7 +1255,7 @@ SameSite is a strong second layer, not your only one.
 **2. Put a CSRF token on every state-changing request.** It's a random per-session (or per-form) value that the server puts in the form and checks on submit. SOP stops the attacker's page from reading it, so the attacker can't forge a valid request.
 
 \`\`\`js
-// Express — FIXED (synchronizer-token pattern; in practice use your framework's
+// Express: FIXED (synchronizer-token pattern; in practice use your framework's
 // CSRF middleware or a maintained library such as csrf-csrf)
 app.get('/account', requireSession, (req, res) => {
   res.render('account', { csrf: req.session.csrfToken })  // <input type=hidden name=_csrf value="{{csrf}}">

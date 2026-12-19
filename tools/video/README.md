@@ -6,10 +6,10 @@ module matters, then a tour of its lessons. One slide per two narrated sentences
 shows a ▶ chip with the length.
 
 ```
-scripts/<moduleId>.json   narration — 16 scenes, exactly 2 sentences each; optional "say" pronunciation overrides
+scripts/<moduleId>.json   narration: 16 scenes, exactly 2 sentences each; optional "say" pronunciation overrides
 slides/<moduleId>.html    one <section class="slide t-THEME"> (1920×1080) per scene, same order
 slides/base.css           dark "field manual" themes (t-ops, t-alert, t-amber, t-blue, t-violet), headline card,
-                          labels, stats, terminal panels — matched to the site's look
+                          labels, stats, terminal panels, matched to the site's look
 slides/sprites.svg        flat illustration kit (people, devices, icons + hacker, terminal, browser, bug, chip, …)
 slides/fonts/             Archivo + JetBrains Mono, same as the site
 build.py                  renders slides → voices each line → times subtitles → assembles the MP4
@@ -42,12 +42,12 @@ Google Chrome must be installed (override its path with `CHROME=`).
 ```sh
 node tools/video/render-slides.mjs tools/video/slides/m01-linux.html /tmp/slides 1   # preview slides
 tools/video/contact-sheet.sh /tmp/slides                                             # → sheet-N.png
-tools/video/.venv/bin/python tools/video/build.py m01-linux                          # full build (~1–2 min)
+tools/video/.venv/bin/python tools/video/build.py m01-linux                          # full build (~1-2 min)
 node tools/video/sync-videos.mjs
 ```
 
 Timing comes from the audio: ~350 words over 16 scenes ≈ 2:30. If a word is mispronounced, add
-`"say": { "<line index>": "phonetic spelling" }` to the scene — the subtitle keeps the original text.
+`"say": { "<line index>": "phonetic spelling" }` to the scene. The subtitle keeps the original text.
 Builds share a two-slot lock, so several can be started at once.
 
 Incidents are told from public, well-documented reporting only; no invented numbers or quotes.

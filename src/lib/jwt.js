@@ -2,7 +2,7 @@
    browser, so the JWT labs use REAL signatures instead of a toy stand-in.
    The whole point of the module is that these primitives are the real thing:
    a weak secret really is crackable, and a forged "alg":"none" token really
-   does decode. Teaching code — clarity over speed. */
+   does decode. Teaching code: clarity over speed. */
 
 /* ---------- base64 / base64url over byte arrays (numbers 0..255) ---------- */
 
@@ -119,7 +119,7 @@ export function jwtSign(payload, secret, alg = 'HS256') {
   return signingInput + '.' + bytesToB64url(hmacSha256(strToBytes(secret), strToBytes(signingInput)))
 }
 
-/* Decode without verifying — like jwt.io, this just reads the parts. */
+/* Decode without verifying. Like jwt.io, this just reads the parts. */
 export function jwtDecode(token) {
   const parts = String(token).split('.')
   const header = JSON.parse(bytesToStr(b64urlToBytes(parts[0] || '')))
@@ -128,7 +128,7 @@ export function jwtDecode(token) {
 }
 
 /* A correct HS256 verifier: recompute the signature and compare.
-   (The JWT labs' bugs are a missing alg check and a weak secret — never this.) */
+   (The JWT labs' bugs are a missing alg check and a weak secret, never this.) */
 export function jwtVerifyHS256(token, secret) {
   const { signingInput, signature } = jwtDecode(token)
   const expect = bytesToB64url(hmacSha256(strToBytes(secret), strToBytes(signingInput)))

@@ -1,4 +1,4 @@
-/* Modules 5–12: the rest of the roadmap, as an outline. Each lesson carries a
+/* Modules 5 to 12: the rest of the roadmap, as an outline. Each lesson carries a
    one-line challengeIdea so the whole path is visible. These get written out
    (bodies + labs) in later passes, deepest-first. */
 
@@ -19,7 +19,7 @@ export const outlineModules = [
   {
     id: 'm07-crypto', num: 7, status: 'outline', level: 'Intermediate',
     title: 'Applied Crypto Failures',
-    summary: 'You don’t break AES — you break how people use it. Padding, ECB, nonce reuse, length extension.',
+    summary: 'You don’t break AES. You break how people use it. Padding, ECB, nonce reuse, length extension.',
     lessons: [
       { id: 'encoding-vs-crypto', title: 'Encoding, hashing, encryption', summary: 'Telling apart base64, hashes, MACs and ciphers.', challengeIdea: 'Identify and decode a chain of encodings to recover a flag.' },
       { id: 'ecb', title: 'ECB and the penguin', summary: 'Why block patterns leak, and cut-and-paste attacks.', challengeIdea: 'Forge an admin cookie by rearranging ECB blocks.' },
@@ -55,7 +55,7 @@ export const outlineModules = [
   {
     id: 'm10-binary', num: 10, status: 'outline', level: 'Advanced',
     title: 'Memory-Corruption and Binary Exploitation',
-    summary: 'The classic path to RCE in native code: overflows, shellcode, ret2libc and ROP — taught conceptually with guided labs.',
+    summary: 'The classic path to RCE in native code: overflows, shellcode, ret2libc and ROP, taught conceptually with guided labs.',
     lessons: [
       { id: 'buffer-overflow', title: 'Stack buffer overflows', summary: 'Overwriting the saved return address.', challengeIdea: 'Overflow a buffer to redirect execution to a hidden function.' },
       { id: 'shellcode', title: 'Shellcode and format strings', summary: 'What a payload is; %n and info leaks.', challengeIdea: 'Use a format-string leak to defeat ASLR in a lab.' },
@@ -68,7 +68,7 @@ export const outlineModules = [
     title: 'Vulnerability Research: CVEs, N-days and 0-days',
     summary: 'How bugs become CVEs, how to read advisories and patches, how to hunt, and how disclosure works.',
     lessons: [
-      { id: 'cve-ecosystem', title: 'The CVE ecosystem', summary: 'CVE, NVD, CVSS, CWE, KEV — what each is for.', challengeIdea: 'Triage three advisories by real-world risk, not raw CVSS.' },
+      { id: 'cve-ecosystem', title: 'The CVE ecosystem', summary: 'CVE, NVD, CVSS, CWE, KEV: what each is for.', challengeIdea: 'Triage three advisories by real-world risk, not raw CVSS.' },
       { id: 'reading-cves', title: 'Reading a CVE and its patch', summary: 'From advisory to the diff that fixed it.', challengeIdea: 'Locate the vulnerable line from a described patch diff.' },
       { id: 'nday', title: 'N-day analysis and patch diffing', summary: 'Turning a public fix into an understanding of the bug.', challengeIdea: 'Patch-diff two versions to find the removed unsafe call.' },
       { id: 'finding-bugs', title: 'Finding your own bugs', summary: 'Code review, fuzzing, and variant analysis.', challengeIdea: 'Fuzz a parser in-page and find the input that crashes it.' },

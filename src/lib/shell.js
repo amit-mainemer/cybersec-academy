@@ -747,7 +747,7 @@ Tip: most commands accept the common flags (ls -la, grep -rn, find -perm ...).`,
 
   exit: (c) => {
     if (c.sh.frames.length > 1) { const old = c.sh.frames.pop(); return old.m !== c.sh.f.m ? `Connection to ${old.m.host} closed.` : 'exit' }
-    return '(this is the base shell of the lab — there is nothing to exit to)'
+    return '(this is the base shell of the lab; there is nothing to exit to)'
   },
   logout: (c) => BUILTINS.exit(c),
 
@@ -882,7 +882,7 @@ Tip: most commands accept the common flags (ls -la, grep -rn, find -perm ...).`,
 
   nc: async (c, a) => {
     const [f, rest] = flags(a, 'p')
-    if (f.l) return 'Listening is not available in this simulator — nothing can connect back to it.'
+    if (f.l) return 'Listening is not available in this simulator, so nothing can connect back to it.'
     const [hostName, portStr] = rest
     const found = hostName && resolveHost(c, hostName)
     const p = found && found.host.ports?.[Number(portStr)]
@@ -892,7 +892,7 @@ Tip: most commands accept the common flags (ls -la, grep -rn, find -perm ...).`,
     if (!p || (p.localOnly && found.ip !== c.m.ip)) throw new ShErr(`connect to ${hostName} port ${portStr} (tcp) failed: Connection refused`)
     if (f.z) return `Connection to ${hostName} ${portStr} port [tcp/${p.service || '*'}] succeeded!`
     if (p.nc) return p.nc(c.stdin, c.net)
-    return p.banner || (p.version ? p.version : '') || `(connected to ${hostName}:${portStr} — the service sent nothing)`
+    return p.banner || (p.version ? p.version : '') || `(connected to ${hostName}:${portStr}, but the service sent nothing)`
   },
 
   curl: async (c, a) => {

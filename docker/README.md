@@ -1,4 +1,4 @@
-# Docker labs — real software, on your own machine
+# Docker labs: real software, on your own machine
 
 The website teaches with a simulator. These containers let you do the same
 things with real tools against real (deliberately broken) software.
@@ -15,7 +15,7 @@ docker compose up -d --build
 
 Stop and wipe them with `docker compose down`.
 
-## Box 1 — `web-rce` (Module 4: command injection)
+## Box 1: `web-rce` (Module 4: command injection)
 
 Open <http://127.0.0.1:8081>. It's a "ping a host" tool written in Node.
 Get the flag in `/app/flag.txt`.
@@ -24,14 +24,14 @@ Get the flag in `/app/flag.txt`.
 - Then read `docker/web-rce/server.js` and find the line that makes it exploitable.
 - Bonus: rewrite it safely with `execFile` and input validation, rebuild, and prove your payload no longer works.
 
-## Box 2 — `privesc` (Modules 1 and 8: Linux privilege escalation)
+## Box 2: `privesc` (Modules 1 and 8: Linux privilege escalation)
 
 ```bash
 ssh student@127.0.0.1 -p 2222     # password: student
 ```
 
 Read `/root/flag.txt`. There are **three** independent ways to root.
-Find all three — the usual enumeration checklist will reveal them:
+Find all three. The usual enumeration checklist will reveal them:
 
 ```bash
 id; sudo -l

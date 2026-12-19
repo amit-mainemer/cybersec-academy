@@ -67,7 +67,7 @@ backup.ps1   deploy.ps1   <span class="a">pam-sync.ps1</span>
 <!-- 5 · the script -->
 <section class="slide t-alert">
   <div class="cap"><span class="eyebrow">Step 3 · The find</span><h1>Admin creds, <em>in plain text</em></h1></div>
-  <pre class="term" style="left:120px; top:400px; width:1080px"><span class="d"># pam-sync.ps1 — sync accounts nightly</span>
+  <pre class="term" style="left:120px; top:400px; width:1080px"><span class="d"># pam-sync.ps1: sync accounts nightly</span>
 $vault = "https://pam.internal"
 <span class="hl">$user  = "admin"</span>
 <span class="hl">$pass  = "S3cret-Adm1n!"</span>
@@ -139,7 +139,7 @@ Connect-Vault $vault $user $pass</pre>
 
 <!-- 10 · lesson 1.1 -->
 <section class="slide t-amber">
-  <div class="cap"><span class="eyebrow">Lesson 1.1</span><h1>How attackers think — <em>and the rules</em></h1></div>
+  <div class="cap"><span class="eyebrow">Lesson 1.1</span><h1>How attackers think, <em>and the rules</em></h1></div>
   <svg class="art" viewBox="0 0 1920 1080">
     <use href="sprites.svg#flag" x="300" y="430" width="270" height="360" style="--body:#3ee08f"/>
     <use href="sprites.svg#checklist" x="760" y="420" width="300" height="360"/>

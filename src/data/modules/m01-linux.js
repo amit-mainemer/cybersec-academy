@@ -1,4 +1,4 @@
-/* Module 1 — Linux foundations, taught the way an attacker uses them.
+/* Module 1: Linux foundations, taught the way an attacker uses them.
    Lab format (shared by every module):
      challenge: {
        type: 'terminal' | 'browser' | 'quiz',
@@ -32,7 +32,7 @@ As a backend engineer you ask *"how should this work?"* An attacker asks *"what 
 
 ## The attack lifecycle
 
-Almost every engagement — a pentest, a CTF box, a real intrusion — moves through the same stages:
+Almost every engagement (a pentest, a CTF box, a real intrusion) moves through the same stages:
 
 | Stage | Question it answers | Examples |
 |---|---|---|
@@ -46,11 +46,11 @@ Most time goes into **recon and enumeration**. The exploit itself is often one l
 
 ## Common terms
 
-- **RCE (Remote Code Execution)** — making a server run commands you choose. The most severe class of web bug.
-- **PE / privesc (Privilege Escalation)** — going from a user you control to one with more rights (usually root).
-- **Primitive** — a capability a bug gives you, e.g. "arbitrary file read" or "write 8 bytes anywhere". Exploits chain primitives together.
-- **CVE** — a public ID for a known vulnerability, e.g. CVE-2021-44228 (Log4Shell).
-- **0-day / N-day** — a bug unknown to the vendor (no patch yet) vs. one already disclosed (patch exists, but not everyone has applied it).
+- **RCE (Remote Code Execution)**: making a server run commands you choose. The most severe class of web bug.
+- **PE / privesc (Privilege Escalation)**: going from a user you control to one with more rights (usually root).
+- **Primitive**: a capability a bug gives you, e.g. "arbitrary file read" or "write 8 bytes anywhere". Exploits chain primitives together.
+- **CVE**: a public ID for a known vulnerability, e.g. CVE-2021-44228 (Log4Shell).
+- **0-day / N-day**: a bug unknown to the vendor (no patch yet) vs. one already disclosed (patch exists, but not everyone has applied it).
 
 ## Flags
 
@@ -69,7 +69,7 @@ Legal places to practise beyond this site: your own VMs, the Docker labs in this
         questions: [
           {
             q: 'You found a login page on a company website while browsing. What are you allowed to do?',
-            options: ['Try a few default passwords — it is public', 'Nothing beyond normal use unless they have a bug bounty or you have written permission', 'Run a vulnerability scanner as long as you don’t exploit anything', 'Anything, as long as you report it afterwards'],
+            options: ['Try a few default passwords, since it is public', 'Nothing beyond normal use unless they have a bug bounty or you have written permission', 'Run a vulnerability scanner as long as you don’t exploit anything', 'Anything, as long as you report it afterwards'],
             answer: 1,
             why: 'Being publicly reachable is not permission. Scanning and password guessing without authorization are illegal in most places; a bug bounty only covers what its scope says.',
           },
@@ -128,7 +128,7 @@ cat file.txt        # print a file
 
 ## Hidden files
 
-A file whose name starts with a dot — \`.bash_history\`, \`.ssh\`, \`.env\` — is hidden from plain \`ls\`. It is not secret or protected in any way; it's just not shown. **Always use \`ls -la\`.**
+A file whose name starts with a dot (\`.bash_history\`, \`.ssh\`, \`.env\`) is hidden from plain \`ls\`. It is not secret or protected in any way; it's just not shown. **Always use \`ls -la\`.**
 
 The \`-l\` flag shows the long format. Read it left to right:
 
@@ -150,7 +150,7 @@ The next lesson is all about those permission letters.
       challenge: {
         type: 'terminal',
         title: 'Lab: the developer left something behind',
-        brief: `You have a shell on a dev box as **dev**. A previous developer kept notes somewhere in your home directory — some of them hidden. Find the flag.`,
+        brief: `You have a shell on a dev box as **dev**. A previous developer kept notes somewhere in your home directory, some of them hidden. Find the flag.`,
         flag: 'FLAG{dotfiles_are_not_secret}',
         hints: [
           'Plain `ls` hides files whose names start with a dot. Which flag shows them?',
@@ -185,7 +185,7 @@ cat .todo
     {
       id: 'permissions',
       title: 'Users, groups and permissions',
-      summary: 'rwx, owners and groups — and how one wrong bit leaks a file.',
+      summary: 'rwx, owners and groups, and how one wrong bit leaks a file.',
       minutes: 20,
       body: `
 ## Who am I?
@@ -224,8 +224,8 @@ Permissions are often written as octal numbers: r=4, w=2, x=1, added per set.
 
 The classic mistakes:
 
-- A **backup** of a sensitive file (\`shadow.bak\`, \`db.sql.bak\`, \`config.php.old\`) created with default \`644\` permissions — readable by everyone, even though the original was locked down.
-- A **group** with broad read access that more people are in than intended (\`adm\` can read logs, \`docker\` is effectively root — later module).
+- A **backup** of a sensitive file (\`shadow.bak\`, \`db.sql.bak\`, \`config.php.old\`) created with default \`644\` permissions, readable by everyone, even though the original was locked down.
+- A **group** with broad read access that more people are in than intended (\`adm\` can read logs, \`docker\` is effectively root; more in a later module).
 - A **world-writable script** that a privileged user runs.
 
 Look for them with \`ls -la\` in interesting directories like \`/opt\`, \`/var/backups\` and \`/etc\`.
@@ -236,7 +236,7 @@ Look for them with \`ls -la\` in interesting directories like \`/opt\`, \`/var/b
         brief: `You're logged in as **intern**. The flag is in \`/root/flag.txt\`, which you can't read. But an admin has been making backups, and one of the files they touched is readable by a group you belong to. Find a way to the flag.`,
         flag: 'FLAG{group_perms_matter}',
         hints: [
-          'Start with `id` — which groups are you in, besides your own?',
+          'Start with `id`. Which groups are you in, besides your own?',
           'Look around `/var/backups` and `/opt` with `ls -la`. Compare each file’s group to your groups.',
           'One readable file contains the flag directly. `cat` it.',
         ],
@@ -246,7 +246,7 @@ id                      # groups=...,1003(auditors)
 ls -la /var/backups     # flag.txt.bak is rw-r----- root auditors
 cat /var/backups/flag.txt.bak
 \`\`\`
-The original \`/root/flag.txt\` is protected, but the backup was created with group read access for **auditors** — and you're an auditor.`,
+The original \`/root/flag.txt\` is protected, but the backup was created with group read access for **auditors**, and you're an auditor.`,
         scenario: {
           machine: {
             host: 'fileserver',
@@ -273,7 +273,7 @@ The original \`/root/flag.txt\` is protected, but the backup was created with gr
       summary: 'Locate files by name, owner and permission; search contents for secrets.',
       minutes: 20,
       body: `
-## find — search by file attributes
+## find: search by file attributes
 
 \`find\` walks a directory tree and prints every path that matches your tests.
 
@@ -288,7 +288,7 @@ find / -name "*.bak" 2>/dev/null      # hide "Permission denied" noise
 
 \`2>/dev/null\` throws away error messages (stream 2). When you search from \`/\` as a normal user, you'll get hundreds of "Permission denied" lines otherwise.
 
-## grep — search inside files
+## grep: search inside files
 
 \`\`\`
 grep password config.ini           # lines containing "password"
@@ -316,7 +316,7 @@ Credentials leak into predictable places. Search for: \`password\`, \`passwd\`, 
 Once you find a password, **try it everywhere**: other users (\`su\`), SSH, databases, the web admin panel. People reuse passwords, and so do service accounts.
 
 \`\`\`
-su alice            # become alice — asks for alice's password
+su alice            # become alice (asks for alice's password)
 \`\`\`
 `,
       challenge: {
@@ -336,7 +336,7 @@ grep -ri password /var/log 2>/dev/null
 su deploy        # password: Winter2024!
 cat /home/deploy/flag.txt
 \`\`\`
-A deploy script logged the full request — including the password — on a failed login. Logs are a goldmine.`,
+A deploy script logged the full request, including the password, on a failed login. Logs are a goldmine.`,
         scenario: {
           machine: {
             host: 'app01',
@@ -361,7 +361,7 @@ A deploy script logged the full request — including the password — on a fail
     {
       id: 'processes-env',
       title: 'Processes, environment and history',
-      summary: 'What is running, with which arguments — and what users typed before you.',
+      summary: 'What is running, with which arguments, and what users typed before you.',
       minutes: 15,
       body: `
 ## What's running?
@@ -371,7 +371,7 @@ ps aux        # every process, with owner and full command line
 ss -tlnp      # ports this machine listens on
 \`\`\`
 
-Developers pass secrets as **command-line arguments** all the time — \`mysql -u root -pS3cret\`, \`--api-key=...\`. Every user on the machine can see every process's command line with \`ps aux\`. That is a leak.
+Developers pass secrets as **command-line arguments** all the time: \`mysql -u root -pS3cret\`, \`--api-key=...\`. Every user on the machine can see every process's command line with \`ps aux\`. That is a leak.
 
 Services listening only on \`127.0.0.1\` don't show up in an external port scan, but \`ss\` shows them from inside. That's often an admin panel or database nobody hardened "because it's internal".
 
@@ -382,7 +382,7 @@ env           # your environment
 echo $PATH    # one variable
 \`\`\`
 
-The twelve-factor pattern puts config — including secrets — in environment variables. Look for \`DATABASE_URL\`, \`AWS_SECRET_ACCESS_KEY\`, \`*_TOKEN\`.
+The twelve-factor pattern puts config, including secrets, in environment variables. Look for \`DATABASE_URL\`, \`AWS_SECRET_ACCESS_KEY\`, \`*_TOKEN\`.
 
 ## Shell history
 
@@ -397,7 +397,7 @@ cat /home/*/.bash_history 2>/dev/null
 
 - Pass secrets via files with \`600\` permissions or a secret manager, not argv.
 - \`hidepid=2\` on \`/proc\` hides other users' processes.
-- Set \`HISTCONTROL=ignorespace\` and prefix sensitive commands with a space — or better, never type secrets into a shell.
+- Set \`HISTCONTROL=ignorespace\` and prefix sensitive commands with a space. Better yet, never type secrets into a shell.
 `,
       challenge: {
         type: 'terminal',
@@ -406,7 +406,7 @@ cat /home/*/.bash_history 2>/dev/null
         flag: 'FLAG{argv_is_public}',
         hints: [
           'List *every* process on the machine, not just yours.',
-          '`ps aux` — read the full command lines. Look for something that takes a password flag.',
+          '`ps aux`: read the full command lines. Look for something that takes a password flag.',
         ],
         solution: `
 \`\`\`
@@ -447,7 +447,7 @@ cat ~/flag.txt
       summary: 'Programs that run with someone else’s power, and how that goes wrong.',
       minutes: 25,
       body: `
-## sudo — running a command as root, on purpose
+## sudo: running a command as root, on purpose
 
 \`sudo\` lets an admin say "user X may run command Y as root". The rules live in \`/etc/sudoers\`. As a user, you can ask what *you* are allowed to do:
 
@@ -462,7 +462,7 @@ User bob may run the following commands on host:
     (root) NOPASSWD: /usr/bin/find
 \`\`\`
 
-The admin meant "bob can search the whole disk". But \`find\` has an \`-exec\` option that runs **any command** — and under sudo it runs as root:
+The admin meant "bob can search the whole disk". But \`find\` has an \`-exec\` option that runs **any command**, and under sudo it runs as root:
 
 \`\`\`
 sudo find . -exec /bin/sh \\; -quit
@@ -470,7 +470,7 @@ sudo find . -exec /bin/sh \\; -quit
 
 That's a root shell. Many ordinary programs can spawn a shell, read files or write files: \`find\`, \`vim\`, \`less\`, \`awk\`, \`tar\`, \`git\`, \`env\`, \`python\`… The project **GTFOBins** (gtfobins.github.io) catalogues exactly how for each one. Whitelisting a program in sudo is only safe if that program can't do anything else.
 
-## SUID — a program that always runs as its owner
+## SUID: a program that always runs as its owner
 
 A file with the **SUID** bit runs with the *owner's* privileges no matter who starts it. You see it as an \`s\` in the owner's execute slot:
 
@@ -487,7 +487,7 @@ Find every SUID program on the box:
 find / -perm -4000 -type f 2>/dev/null
 \`\`\`
 
-Most results are normal (\`passwd\`, \`su\`, \`mount\`). You're looking for the **unusual** one — a copy of \`find\`, \`bash\`, or a custom tool in \`/usr/local/bin\` or \`/opt\`.
+Most results are normal (\`passwd\`, \`su\`, \`mount\`). You're looking for the **unusual** one: a copy of \`find\`, \`bash\`, or a custom tool in \`/usr/local/bin\` or \`/opt\`.
 
 ## The \`-p\` detail
 
@@ -502,21 +502,21 @@ When bash or sh starts as a SUID program, it deliberately **drops** the borrowed
       challenge: {
         type: 'terminal',
         title: 'Lab: root via a "harmless" tool',
-        brief: `You're **support** on a helpdesk box. Read \`/root/flag.txt\`. There are two separate ways to root on this machine — finding either one is enough.`,
+        brief: `You're **support** on a helpdesk box. Read \`/root/flag.txt\`. There are two separate ways to root on this machine. Finding either one is enough.`,
         flag: 'FLAG{gtfobins_ftw}',
         hints: [
           'Two questions to ask on any box: "what may I run with sudo?" and "which programs run as root no matter who starts them?"',
-          '`sudo -l` shows a rule. `find / -perm -4000 2>/dev/null` shows the SUID programs — one is not normal.',
+          '`sudo -l` shows a rule. `find / -perm -4000 2>/dev/null` shows the SUID programs. One is not normal.',
           'For the sudo rule: `sudo less /root/flag.txt` works because less reads files as root. For the SUID `find`: `find . -exec /bin/sh -p \\;` then `id` and `cat /root/flag.txt`.',
         ],
         solution: `
-**Path 1 — sudo:**
+**Path 1, sudo:**
 \`\`\`
 sudo -l                    # (root) NOPASSWD: /usr/bin/less
 sudo less /root/flag.txt   # less runs as root, so it can read it
 \`\`\`
 
-**Path 2 — SUID:**
+**Path 2, SUID:**
 \`\`\`
 find / -perm -4000 2>/dev/null   # /usr/local/bin/find stands out
 /usr/local/bin/find . -exec /bin/sh -p \\;

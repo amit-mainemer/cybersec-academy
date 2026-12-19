@@ -1,6 +1,6 @@
 /* A tiny simulated Linux machine: an in-memory filesystem with owners and
    permission bits, users, and a few bits of system state. Nothing here touches
-   the real computer — every lab runs against these objects only. */
+   the real computer. Every lab runs against these objects only. */
 
 export class ShErr extends Error {}
 

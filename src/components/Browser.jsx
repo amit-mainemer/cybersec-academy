@@ -203,7 +203,7 @@ export default function Browser({ net, startUrl }) {
         )}
         {tab === 'builder' && (
           <div className="devpane builder">
-            <p className="muted">Send any request by hand — the browser’s cookies for the host are attached automatically. This is what tools like Burp Repeater or <code>curl</code> do.</p>
+            <p className="muted">Send any request by hand. The browser’s cookies for the host are attached automatically. This is what tools like Burp Repeater or <code>curl</code> do.</p>
             <div className="builder-row">
               <select value={rb.method} onChange={(e) => setRb({ ...rb, method: e.target.value })} aria-label="Method">
                 {['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((m) => <option key={m}>{m}</option>)}

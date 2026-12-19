@@ -67,7 +67,7 @@ export default function Lab({ challenge, solved, hintsUsed, onSolve, onHint }) {
                     <button role="tab" aria-selected={active === 'browser'} className={active === 'browser' ? 'on' : ''} onClick={() => setView('browser')}>Browser</button>
                     <button role="tab" aria-selected={active === 'terminal'} className={active === 'terminal' ? 'on' : ''} onClick={() => setView('terminal')}>Terminal</button>
                   </div>
-                ) : <span className="muted">{hasTerm ? 'Type help for the command list. Tab completes, ↑ recalls.' : 'A simulated browser — nothing here touches the real internet.'}</span>}
+                ) : <span className="muted">{hasTerm ? 'Type help for the command list. Tab completes, ↑ recalls.' : 'A simulated browser. Nothing here touches the real internet.'}</span>}
                 <button className="btn small ghost" onClick={() => { setResetKey((k) => k + 1); setNotices([]) }}>Reset lab</button>
               </div>
               {hasBrowser && <div style={{ display: active === 'browser' ? 'block' : 'none' }}><Browser key={`b${resetKey}`} net={net} startUrl={sc.startUrl} /></div>}
@@ -79,7 +79,7 @@ export default function Lab({ challenge, solved, hintsUsed, onSolve, onHint }) {
             <label htmlFor="flag">Flag</label>
             <input id="flag" value={flag} onChange={(e) => { setFlag(e.target.value); setWrong(false) }} placeholder="FLAG{...}" spellCheck={false} autoComplete="off" />
             <button className="btn">Submit</button>
-            {wrong && <span className="bad" role="alert">Not the flag — check for typos and the full FLAG&#123;…&#125; form.</span>}
+            {wrong && <span className="bad" role="alert">Not the flag. Check for typos and the full FLAG&#123;…&#125; form.</span>}
             {solved && !wrong && <span className="ok">Correct.</span>}
           </form>
         </>

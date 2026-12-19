@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      /* iOS Safari zooms the page when a field under 16px gets focus (terminal, flag box, lab address bar).
+         maximum-scale stops that auto-zoom; iOS still lets people pinch-zoom, so nothing is lost. */
+      if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+        document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1')
+    </script>
     <title>Security Academy for Engineers</title>
     <meta name="description" content="A hands-on security roadmap for backend and full-stack engineers, with in-browser labs." />
     <link rel="icon" type="image/svg+xml" href="/cybersec-academy/favicon.svg" />

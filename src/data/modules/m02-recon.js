@@ -1,4 +1,4 @@
-/* Module 2 — Networking and reconnaissance.
+/* Module 2: Networking and reconnaissance.
    Same lab format as Module 1 (see m01-linux.js). Every host, port, DNS record
    and web server below is a JavaScript object or handler function inside the
    simulator: no packet ever leaves the page. */
@@ -47,7 +47,7 @@ Every TCP or UDP conversation is identified by four things: **source IP, source 
 client                          server
   │ ── SYN ───────────────────▶ │   "I'd like to talk, my seq is x"
   │ ◀──────────────── SYN/ACK ── │   "OK, mine is y, I got x"
-  │ ── ACK ───────────────────▶ │   "got y" — connection established
+  │ ── ACK ───────────────────▶ │   "got y", connection established
 \`\`\`
 
 How a host answers that first SYN is how scanners tell port states apart:
@@ -89,8 +89,8 @@ Port numbers are a convention, not a rule. Anything can listen anywhere, which i
 When a server listens, it picks an address to listen on:
 
 \`\`\`
-0.0.0.0:6379     # every interface — reachable from the network
-127.0.0.1:6379   # loopback only — reachable from this machine only
+0.0.0.0:6379     # every interface, reachable from the network
+127.0.0.1:6379   # loopback only, reachable from this machine only
 \`\`\`
 
 You've probably shipped this bug without noticing: a dev server or a Docker port mapping like \`-p 6379:6379\` binds to \`0.0.0.0\` by default, and your "local" Redis is now on the network. The reverse is also true: a service bound to \`127.0.0.1\` is invisible to an outside scan but reachable once you have a shell on that box, which is why \`ss -tlnp\` is one of the first commands after a foothold (Module 1).
@@ -154,7 +154,7 @@ You've probably shipped this bug without noticing: a dev server or a Docker port
 \`\`\`
 nmap 10.10.10.0/24              # which hosts are up, common ports on each
 nmap -sV 10.10.10.23            # ask each open port what software it is
-nmap -p- 10.10.10.23            # every port, 1–65535
+nmap -p- 10.10.10.23            # every port, 1-65535
 nmap -p 22,80,8080 10.10.10.23  # only these ports
 nmap -sV -sC -p- -oA full 10.10.10.23   # versions + default scripts, save all formats
 \`\`\`
@@ -184,7 +184,7 @@ On a real network \`-p-\` against a /24 is slow; tools like **masscan** and **Ru
 
 ## Sweeping a subnet
 
-\`10.10.10.0/24\` is CIDR notation for 10.10.10.0–10.10.10.255. nmap first checks which hosts are alive (ping, plus TCP probes to 80/443), then port-scans the live ones. If a host is up but drops ping, it looks dead; \`-Pn\` fixes that.
+\`10.10.10.0/24\` is CIDR notation for 10.10.10.0 to 10.10.10.255. nmap first checks which hosts are alive (ping, plus TCP probes to 80/443), then port-scans the live ones. If a host is up but drops ping, it looks dead; \`-Pn\` fixes that.
 
 ## Banner grabbing with nc
 
@@ -521,7 +521,7 @@ If the proxy *appends* to an existing header instead of replacing it, and the ap
       challenge: {
         type: 'terminal',
         title: 'Lab: localhost, says who?',
-        brief: `Target: **http://portal.initech.lab/** — a customer portal behind a load balancer. Find a path they'd rather keep out of search engines, then get past the rule protecting it.`,
+        brief: `Target: **http://portal.initech.lab/** is a customer portal behind a load balancer. Find a path they'd rather keep out of search engines, then get past the rule protecting it.`,
         flag: 'FLAG{headers_are_user_input}',
         hints: [
           'Search engines are told what *not* to index. Where? Also look at the response headers with `curl -I`: what sits in front of the app?',
@@ -530,7 +530,7 @@ If the proxy *appends* to an existing header instead of replacing it, and the ap
         ],
         solution: `
 \`\`\`
-curl -I http://portal.initech.lab/                 # Via: 1.1 lb01 — there is a proxy
+curl -I http://portal.initech.lab/                 # Via: 1.1 lb01 means there is a proxy
 curl http://portal.initech.lab/robots.txt          # Disallow: /internal/status
 curl -i http://portal.initech.lab/internal/status  # 403: only from localhost, client=10.10.14.7
 curl -H 'X-Forwarded-For: 127.0.0.1' http://portal.initech.lab/internal/status
@@ -676,7 +676,7 @@ Anything in a JavaScript bundle is public, keys included.`,
                         '<p>Fresh deals every day.</p>',
                         '<ul id="products"><li>Loading products…</li></ul>',
                         '<script src="/static/js/main.4f9c2a.js"></script>',
-                        '<script>fetch("/api/v1/products").then(function(r){return r.json()}).then(function(d){document.getElementById("products").innerHTML=d.products.map(function(x){return "<li>"+x.name+" — $"+x.price+"</li>"}).join("")})</script>',
+                        '<script>fetch("/api/v1/products").then(function(r){return r.json()}).then(function(d){document.getElementById("products").innerHTML=d.products.map(function(x){return "<li>"+x.name+": $"+x.price+"</li>"}).join("")})</script>',
                       ].join('\n'))
                     }
                     if (p === '/static/js/main.4f9c2a.js') {
@@ -686,7 +686,7 @@ Anything in a JavaScript bundle is public, keys included.`,
                           '/*! northwind-web v3.8.1 | (c) Northwind */',
                           '"use strict";(function(){',
                           'var API={products:"/api/v1/products",me:"/api/v1/me",',
-                          '/* internal dashboard — not in partner docs */',
+                          '/* internal dashboard, not in partner docs */',
                           'adminStats:"/api/v1/internal/admin-stats"};',
                           'var INTERNAL_KEY="' + KEY + '";',
                           'function get(u,h){return fetch(u,{headers:h||{}}).then(function(r){return r.json()})}',
@@ -873,7 +873,7 @@ The ops console has no authentication because it "can only be reached internally
                 8080: {
                   service: 'http-proxy', version: 'Jetty 9.4.51 (Corp Ops Console)',
                   http: (req) => {
-                    if (req.path === '/') return html('Ops Console', '<h1>Corp Ops Console</h1><p>Authentication: <b>disabled</b> (trusted network)</p><ul><li><a href="/admin">/admin</a> — service controls</li><li><a href="/health">/health</a></li></ul>')
+                    if (req.path === '/') return html('Ops Console', '<h1>Corp Ops Console</h1><p>Authentication: <b>disabled</b> (trusted network)</p><ul><li><a href="/admin">/admin</a>: service controls</li><li><a href="/health">/health</a></li></ul>')
                     if (req.path === '/health') return { body: { status: 'ok' } }
                     if (req.path === '/admin') return html('Ops admin', '<h1>Service controls</h1><p>Restart, deploy, rotate secrets.</p><p>Vault unseal hint: FLAG{the_dmz_is_a_doorway}</p>')
                     return { status: 404, body: html('404', '<h1>404 Not Found</h1>') }
